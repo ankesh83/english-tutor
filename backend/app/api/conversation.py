@@ -1,0 +1,259 @@
+"""Conversation endpoint for Level 8 (free conversation practice).
+
+POST /conversation/turn  — process one conversational turn
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import os
+import tempfile
+from pathlib import Path
+from typing import Optional
+
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from pydantic import BaseModel
+
+from app.config import get_settings
+
+logger = logging.getLogger(__name__)
+router = APIRouter()
+
+# Path to scenario definitions (may not exist yet — handled gracefully)
+_DATA_DIR = Path(__file__).resolve().parent.parent.parent.parent / "data"
+_SCENARIOS_FILE = _DATA_DIR / "conversation_scenarios.json"
+
+# Default Tara persona used when no scenario is found
+_DEFAULT_PERSONA = (
+    "You are Tara, a friendly English teacher for children aged 5-14 "
+    "learning English in India. The student's first language is Hindi. "
+    "Keep responses short (1-3 sentences), warm, and at a Grade 2 reading level."
+)
+
+
+# ── Helpers ───────────────────────────────────────────────────────────────────
+
+def _load_scenario(scenario_id: str) -> dict:
+    """Load a scenario dict from conversation_scenarios.json.
+
+    Returns a default scenario if the file is missing or the ID is not found.
+    """
+    if _SCENARIOS_FILE.exists():
+        try:
+            data = json.loads(_SCENARIOS_FILE.read_text(encoding="utf-8"))
+            scenarios: list[dict] = data.get("scenarios", data if isinstance(data, list) else [])
+            for s in scenarios:
+                if str(s.get("id", "")) == str(scenario_id):
+                    return s
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Failed to load scenarios file: %s", exc)
+
+    # Default fallback scenario
+    return {
+        "id": scenario_id,
+        "title": "General Conversation",
+        "persona": _DEFAULT_PERSONA,
+        "context": "Have a friendly, simple conversation with the child in English.",
+    }
+
+
+def _transcribe_audio(audio_path: str) -> str:
+    """Transcribe audio using Whisper.  Returns empty string on failure."""
+    try:
+        import whisper  # noqa: PLC0415
+
+        settings = get_settings()
+        model = whisper.load_model(settings.whisper_model)
+        result = model.transcribe(audio_path, language="en")
+        return result.get("text", "").strip()
+    except ImportError:
+        logger.warning("whisper not installed; cannot transcribe audio.")
+        return ""
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Whisper transcription failed: %s", exc)
+        return ""
+
+
+def _score_audio(audio_path: str, target_text: str) -> Optional[float]:
+    """Score pronunciation; returns None if scorer unavailable."""
+    try:
+        from app.services.assessment import PronunciationScorer  # noqa: PLC0415
+
+        scorer = PronunciationScorer()
+        result = scorer.score(audio_path=audio_path, target_text=target_text)
+        if result is not None:
+            return result.phoneme_score
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Pronunciation scoring failed: %s", exc)
+    return None
+
+
+def _build_conversation_prompt(
+    scenario: dict,
+    history: list[dict],
+    user_turn: str,
+) -> str:
+    """Build a prompt for Tara that includes scenario context and history."""
+    persona = scenario.get("persona", _DEFAULT_PERSONA)
+    context = scenario.get("context", "")
+
+    lines = [f"{persona}"]
+    if context:
+        lines.append(f"Scenario: {context}")
+    lines.append("")
+
+    for turn in history:
+        role = turn.get("role", "user")
+        content = turn.get("content", "")
+        if role == "user":
+            lines.append(f"Child: {content}")
+        else:
+            lines.append(f"Tara: {content}")
+
+    lines.append(f"Child: {user_turn}")
+    lines.append("Tara:")
+    return "\n".join(lines)
+
+
+def _call_llm(prompt: str) -> str:
+    """Try Ollama, then OpenAI, then a canned response."""
+    settings = get_settings()
+
+    # Try Ollama
+    try:
+        import httpx  # noqa: PLC0415
+
+        response = httpx.post(
+            f"{settings.ollama_base_url}/api/generate",
+            json={"model": settings.ollama_model, "prompt": prompt, "stream": False},
+            timeout=20,
+        )
+        response.raise_for_status()
+        text = response.json().get("response", "").strip()
+        if text:
+            return text
+    except Exception as exc:  # noqa: BLE001
+        logger.debug("Ollama conversation call failed: %s", exc)
+
+    # Try OpenAI
+    if settings.openai_api_key:
+        try:
+            import openai  # noqa: PLC0415
+
+            client = openai.OpenAI(api_key=settings.openai_api_key)
+            completion = client.chat.completions.create(
+                model=settings.openai_model,
+                messages=[{"role": "user", "content": prompt}],
+                max_tokens=100,
+                temperature=0.7,
+            )
+            text = completion.choices[0].message.content.strip()
+            if text:
+                return text
+        except Exception as exc:  # noqa: BLE001
+            logger.debug("OpenAI conversation call failed: %s", exc)
+
+    # Canned fallback
+    return "That is wonderful! Keep going — you are doing great! What would you like to say next?"
+
+
+def _get_suggestion(user_text: str) -> str:
+    """Return a simple vocabulary / grammar suggestion for the user's turn."""
+    if not user_text:
+        return "Try to say a full sentence, like 'I like apples.'"
+    words = user_text.lower().split()
+    if len(words) < 3:
+        return "Try to say a longer sentence with a subject and a verb!"
+    return "Well done! Keep practising to speak more fluently."
+
+
+# ── Response model ────────────────────────────────────────────────────────────
+
+class ConversationTurnResponse(BaseModel):
+    tara_response: str
+    transcribed: str
+    pronunciation_score: Optional[float]
+    suggestion: str
+    turn_number: int
+
+
+# ── Endpoint ──────────────────────────────────────────────────────────────────
+
+@router.post("/turn", response_model=ConversationTurnResponse)
+async def conversation_turn(
+    audio: Optional[UploadFile] = File(None),
+    text_input: Optional[str] = Form(None),
+    scenario_id: str = Form(...),
+    turn_number: int = Form(1),
+    conversation_history: str = Form("[]"),
+    user_id: int = Form(...),
+) -> ConversationTurnResponse:
+    """Process one conversational turn.
+
+    Either ``audio`` or ``text_input`` must be provided.
+    Returns Tara's response, the transcription, and a pronunciation score.
+    """
+    if audio is None and not text_input:
+        raise HTTPException(
+            status_code=400,
+            detail="Either an audio file or text_input must be provided.",
+        )
+
+    # Parse conversation history
+    try:
+        history: list[dict] = json.loads(conversation_history)
+        if not isinstance(history, list):
+            history = []
+    except (json.JSONDecodeError, TypeError):
+        history = []
+
+    transcribed = text_input or ""
+    pronunciation_score: Optional[float] = None
+    tmp_path: Optional[str] = None
+
+    # 1. Transcribe audio (if provided)
+    if audio is not None and audio.filename:
+        try:
+            suffix = ".wav"
+            with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
+                content = await audio.read()
+                tmp.write(content)
+                tmp_path = tmp.name
+
+            if not transcribed:
+                transcribed = _transcribe_audio(tmp_path)
+
+            # 2. Score pronunciation against transcribed text (if we got one)
+            if transcribed and tmp_path:
+                pronunciation_score = _score_audio(tmp_path, transcribed)
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Audio processing error: %s", exc)
+        finally:
+            if tmp_path:
+                try:
+                    os.unlink(tmp_path)
+                except OSError:
+                    pass
+
+    user_text = transcribed or text_input or ""
+
+    # 3. Load scenario
+    scenario = _load_scenario(scenario_id)
+
+    # 4. Build prompt and call LLM
+    prompt = _build_conversation_prompt(scenario, history, user_text)
+    tara_response = _call_llm(prompt)
+
+    # 5. Generate suggestion
+    suggestion = _get_suggestion(user_text)
+
+    return ConversationTurnResponse(
+        tara_response=tara_response,
+        transcribed=transcribed,
+        pronunciation_score=(
+            round(pronunciation_score, 1) if pronunciation_score is not None else None
+        ),
+        suggestion=suggestion,
+        turn_number=turn_number,
+    )

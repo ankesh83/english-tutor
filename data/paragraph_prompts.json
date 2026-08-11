@@ -1,0 +1,170 @@
+{
+  "version": "1.0",
+  "prompts": [
+    {
+      "id": "para_001",
+      "prompt": "Tell me about your morning. What do you eat? What do you drink?",
+      "hindi_prompt": "अपनी सुबह के बारे में बताओ। तुम क्या खाते हो? क्या पीते हो?",
+      "expected_themes": ["eat", "drink", "morning", "wake up"],
+      "sample_answer": "I wake up in the morning. I eat an egg. I drink water. Then I go to school.",
+      "min_sentences": 3,
+      "max_sentences": 5,
+      "difficulty": 1,
+      "image": "🌅"
+    },
+    {
+      "id": "para_002",
+      "prompt": "Tell me about your family. Who is in your family? What do they do?",
+      "hindi_prompt": "अपने परिवार के बारे में बताओ। परिवार में कौन-कौन है?",
+      "expected_themes": ["mother", "father", "family", "home"],
+      "sample_answer": "My family is big. My mother cooks food. My father goes to work. My sister plays with me. We are happy.",
+      "min_sentences": 3,
+      "max_sentences": 5,
+      "difficulty": 1,
+      "image": "👨‍👩‍👧‍👦"
+    },
+    {
+      "id": "para_003",
+      "prompt": "Tell me about colors. What colors do you see around you? What is your favorite color?",
+      "hindi_prompt": "रंगों के बारे में बताओ। तुम्हारे आसपास कौन-से रंग हैं? तुम्हारा पसंदीदा रंग कौन सा है?",
+      "expected_themes": ["color", "red", "blue", "green", "yellow", "favorite"],
+      "sample_answer": "I see many colors. The sky is blue. The grass is green. I like red color. My bag is red.",
+      "min_sentences": 3,
+      "max_sentences": 5,
+      "difficulty": 1,
+      "image": "🌈"
+    },
+    {
+      "id": "para_004",
+      "prompt": "Tell me about animals. What animals do you know? Do you have a pet?",
+      "hindi_prompt": "जानवरों के बारे में बताओ। तुम कौन-कौन से जानवर जानते हो? क्या तुम्हारे पास कोई पालतू जानवर है?",
+      "expected_themes": ["animal", "cat", "dog", "pet", "eat"],
+      "sample_answer": "I know many animals. A cat says meow. A dog says bow-wow. I have a cat at home. My cat drinks milk.",
+      "min_sentences": 3,
+      "max_sentences": 5,
+      "difficulty": 1,
+      "image": "🐾"
+    },
+    {
+      "id": "para_005",
+      "prompt": "Tell me about food you like. What do you eat for lunch? What is your favorite food?",
+      "hindi_prompt": "खाने के बारे में बताओ। तुम दोपहर में क्या खाते हो? तुम्हारा पसंदीदा खाना क्या है?",
+      "expected_themes": ["food", "eat", "lunch", "like", "favorite"],
+      "sample_answer": "I eat rice and dal for lunch. I like mango very much. My mother makes good food. I drink water with food.",
+      "min_sentences": 3,
+      "max_sentences": 5,
+      "difficulty": 1,
+      "image": "🍽️"
+    },
+    {
+      "id": "para_006",
+      "prompt": "Tell me about your school day. What time do you go to school? What do you learn?",
+      "hindi_prompt": "अपने स्कूल के दिन के बारे में बताओ। तुम किस समय स्कूल जाते हो? क्या सीखते हो?",
+      "expected_themes": ["school", "learn", "teacher", "friend", "book"],
+      "sample_answer": "I go to school in the morning. I study English and Maths. My teacher is very kind. I eat lunch at school. I come home in the afternoon.",
+      "min_sentences": 3,
+      "max_sentences": 5,
+      "difficulty": 2,
+      "image": "🏫"
+    },
+    {
+      "id": "para_007",
+      "prompt": "Count things around you! How many chairs are in your room? How many windows? Tell me about the numbers you see.",
+      "hindi_prompt": "अपने आसपास की चीजें गिनो! तुम्हारे कमरे में कितनी कुर्सियाँ हैं? कितनी खिड़कियाँ?",
+      "expected_themes": ["count", "number", "one", "two", "three", "room"],
+      "sample_answer": "There are two windows in my room. I have four books on my table. I see one fan on the ceiling. There are three chairs in my house.",
+      "min_sentences": 3,
+      "max_sentences": 5,
+      "difficulty": 2,
+      "image": "🔢"
+    },
+    {
+      "id": "para_008",
+      "prompt": "What is the weather like today? Is it hot or cold? What do you do in this weather?",
+      "hindi_prompt": "आज मौसम कैसा है? गर्मी है या सर्दी? इस मौसम में तुम क्या करते हो?",
+      "expected_themes": ["weather", "hot", "cold", "rain", "sun", "play"],
+      "sample_answer": "Today the weather is sunny and warm. The sun is bright in the sky. I like to play outside when it is sunny. I drink cold water in the hot weather.",
+      "min_sentences": 3,
+      "max_sentences": 5,
+      "difficulty": 2,
+      "image": "⛅"
+    },
+    {
+      "id": "para_009",
+      "prompt": "Tell me about the playground. What games do you play? Who do you play with?",
+      "hindi_prompt": "खेल के मैदान के बारे में बताओ। तुम कौन-से खेल खेलते हो? किसके साथ खेलते हो?",
+      "expected_themes": ["play", "game", "friend", "run", "ball", "jump"],
+      "sample_answer": "I go to the playground in the evening. I play with my friends. We run and jump together. I like to kick the ball. My best friend comes every day.",
+      "min_sentences": 3,
+      "max_sentences": 5,
+      "difficulty": 2,
+      "image": "🛝"
+    },
+    {
+      "id": "para_010",
+      "prompt": "Tell me about your home. How many rooms does it have? What do you like about your home?",
+      "hindi_prompt": "अपने घर के बारे में बताओ। उसमें कितने कमरे हैं? तुम्हें अपने घर में क्या पसंद है?",
+      "expected_themes": ["home", "room", "kitchen", "bedroom", "like", "family"],
+      "sample_answer": "My home has three rooms. We have a kitchen and a hall. My room is small but I like it very much. My family eats together in the hall. My home is near a big tree.",
+      "min_sentences": 3,
+      "max_sentences": 5,
+      "difficulty": 2,
+      "image": "🏠"
+    },
+    {
+      "id": "para_011",
+      "prompt": "Tell me about your best friend. What does your friend look like? What do you both like to do?",
+      "hindi_prompt": "अपने सबसे अच्छे दोस्त के बारे में बताओ। वह कैसा दिखता/दिखती है? तुम दोनों क्या करना पसंद करते हो?",
+      "expected_themes": ["friend", "play", "like", "school", "together", "fun"],
+      "sample_answer": "My best friend is Aryan. He is tall and funny. We sit together in school. We both like to draw pictures. He is very kind and shares his food with me.",
+      "min_sentences": 3,
+      "max_sentences": 5,
+      "difficulty": 3,
+      "image": "👫"
+    },
+    {
+      "id": "para_012",
+      "prompt": "Which season do you like most — summer, winter, or the rainy season? Tell me why. What do you do in that season?",
+      "hindi_prompt": "तुम्हें कौन-सा मौसम सबसे ज्यादा पसंद है — गर्मी, सर्दी या बारिश? क्यों? उस मौसम में तुम क्या करते हो?",
+      "expected_themes": ["season", "summer", "winter", "rain", "like", "because"],
+      "sample_answer": "I like the rainy season the most. The trees become green and the air feels cool. I like to watch the rain from my window. My mother makes hot soup on rainy days. The frogs sing in the garden.",
+      "min_sentences": 3,
+      "max_sentences": 5,
+      "difficulty": 3,
+      "image": "🌦️"
+    },
+    {
+      "id": "para_013",
+      "prompt": "Imagine you visit a market with your mother. What do you see? What do you buy? How is it different from a shop?",
+      "hindi_prompt": "कल्पना करो कि तुम माँ के साथ बाज़ार गए। तुमने क्या देखा? क्या खरीदा? यह दुकान से कैसे अलग है?",
+      "expected_themes": ["market", "buy", "sell", "vegetable", "fruit", "people", "money"],
+      "sample_answer": "Yesterday I went to the market with my mother. The market was big and very noisy. I saw many vegetables and fruits. My mother bought tomatoes and onions. I liked the red apples the most and she bought two for me.",
+      "min_sentences": 3,
+      "max_sentences": 5,
+      "difficulty": 3,
+      "image": "🛒"
+    },
+    {
+      "id": "para_014",
+      "prompt": "Tell me about a day at the park. What did you do? What did you see? How did you feel?",
+      "hindi_prompt": "पार्क में एक दिन के बारे में बताओ। तुमने क्या किया? क्या देखा? कैसा महसूस हुआ?",
+      "expected_themes": ["park", "play", "tree", "flower", "feel", "happy", "run"],
+      "sample_answer": "Last Sunday I went to the park with my family. The park had many tall trees and colorful flowers. I ran on the green grass and fed some birds. My little sister played on the swings. I felt very happy and free.",
+      "min_sentences": 3,
+      "max_sentences": 5,
+      "difficulty": 3,
+      "image": "🌳"
+    },
+    {
+      "id": "para_015",
+      "prompt": "What are your three favourite things in the world? They can be objects, places, or activities. Tell me why you love them.",
+      "hindi_prompt": "दुनिया में तुम्हारी तीन सबसे पसंदीदा चीजें कौन-सी हैं? वे चीजें, जगहें, या काम हो सकते हैं। बताओ क्यों पसंद हैं।",
+      "expected_themes": ["favorite", "love", "like", "because", "feel", "happy"],
+      "sample_answer": "My three favourite things are mangoes, books, and the park. I love mangoes because they are sweet and yellow. I like books because I learn new words. The park makes me feel free and happy.",
+      "min_sentences": 3,
+      "max_sentences": 5,
+      "difficulty": 3,
+      "image": "⭐"
+    }
+  ]
+}

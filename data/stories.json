@@ -1,0 +1,649 @@
+{
+  "version": "1.0",
+  "stories": [
+    {
+      "id": "story_001",
+      "title": "The Red Apple",
+      "image": "🍎",
+      "difficulty": 1,
+      "theme": "food",
+      "sentence_count": 10,
+      "sentences": [
+        {
+          "order": 1,
+          "text": "Riya sees a red apple on the tree.",
+          "pause_after": "sentence",
+          "focus_word": "apple",
+          "hindi_context": "रिया पेड़ पर एक लाल सेब देखती है।"
+        },
+        {
+          "order": 2,
+          "text": "She runs to the tree.",
+          "pause_after": "sentence",
+          "focus_word": "runs",
+          "hindi_context": "वह पेड़ की ओर दौड़ती है।"
+        },
+        {
+          "order": 3,
+          "text": "She reaches up and picks the apple.",
+          "pause_after": "sentence",
+          "focus_word": "picks",
+          "hindi_context": "वह ऊपर हाथ बढ़ाकर सेब तोड़ती है।"
+        },
+        {
+          "order": 4,
+          "text": "The apple is big and round.",
+          "pause_after": "sentence",
+          "focus_word": "round",
+          "hindi_context": "सेब बड़ा और गोल है।"
+        },
+        {
+          "order": 5,
+          "text": "Riya smells the apple.",
+          "pause_after": "sentence",
+          "focus_word": "smells",
+          "hindi_context": "रिया सेब को सूंघती है।"
+        },
+        {
+          "order": 6,
+          "text": "It smells sweet and good.",
+          "pause_after": "sentence",
+          "focus_word": "sweet",
+          "hindi_context": "यह मीठी और अच्छी खुशबू देता है।"
+        },
+        {
+          "order": 7,
+          "text": "She bites into the apple.",
+          "pause_after": "sentence",
+          "focus_word": "bites",
+          "hindi_context": "वह सेब में काटती है।"
+        },
+        {
+          "order": 8,
+          "text": "The juice runs down her chin.",
+          "pause_after": "sentence",
+          "focus_word": "juice",
+          "hindi_context": "रस उसकी ठुड्डी पर बह जाता है।"
+        },
+        {
+          "order": 9,
+          "text": "Riya eats the whole apple.",
+          "pause_after": "sentence",
+          "focus_word": "eats",
+          "hindi_context": "रिया पूरा सेब खा लेती है।"
+        },
+        {
+          "order": 10,
+          "text": "It is the best apple she has ever had.",
+          "pause_after": "sentence",
+          "focus_word": "best",
+          "hindi_context": "यह उसने अब तक खाया सबसे अच्छा सेब है।"
+        }
+      ]
+    },
+    {
+      "id": "story_002",
+      "title": "My Family",
+      "image": "👨‍👩‍👧‍👦",
+      "difficulty": 1,
+      "theme": "family",
+      "sentence_count": 12,
+      "sentences": [
+        {
+          "order": 1,
+          "text": "My name is Arjun and I have a big family.",
+          "pause_after": "sentence",
+          "focus_word": "family",
+          "hindi_context": "मेरा नाम अर्जुन है और मेरे पास एक बड़ा परिवार है।"
+        },
+        {
+          "order": 2,
+          "text": "My mother is kind and she loves to cook.",
+          "pause_after": "comma",
+          "focus_word": "mother",
+          "hindi_context": "मेरी माँ दयालु है और उन्हें खाना बनाना पसंद है।"
+        },
+        {
+          "order": 3,
+          "text": "She makes warm roti every morning.",
+          "pause_after": "sentence",
+          "focus_word": "roti",
+          "hindi_context": "वह हर सुबह गरम रोटी बनाती है।"
+        },
+        {
+          "order": 4,
+          "text": "My father is tall and strong.",
+          "pause_after": "sentence",
+          "focus_word": "father",
+          "hindi_context": "मेरे पिता लंबे और मजबूत हैं।"
+        },
+        {
+          "order": 5,
+          "text": "He goes to work every day.",
+          "pause_after": "sentence",
+          "focus_word": "work",
+          "hindi_context": "वह हर दिन काम पर जाते हैं।"
+        },
+        {
+          "order": 6,
+          "text": "My baby sister is very small.",
+          "pause_after": "sentence",
+          "focus_word": "baby",
+          "hindi_context": "मेरी छोटी बहन बहुत छोटी है।"
+        },
+        {
+          "order": 7,
+          "text": "She laughs and claps her little hands.",
+          "pause_after": "sentence",
+          "focus_word": "claps",
+          "hindi_context": "वह हँसती है और अपने छोटे हाथ बजाती है।"
+        },
+        {
+          "order": 8,
+          "text": "My grandfather sits in his big chair.",
+          "pause_after": "sentence",
+          "focus_word": "grandfather",
+          "hindi_context": "मेरे दादाजी अपनी बड़ी कुर्सी पर बैठते हैं।"
+        },
+        {
+          "order": 9,
+          "text": "He tells me stories at night.",
+          "pause_after": "sentence",
+          "focus_word": "stories",
+          "hindi_context": "वह रात को मुझे कहानियाँ सुनाते हैं।"
+        },
+        {
+          "order": 10,
+          "text": "My grandmother makes sweet chai for everyone.",
+          "pause_after": "sentence",
+          "focus_word": "grandmother",
+          "hindi_context": "मेरी दादीजी सबके लिए मीठी चाय बनाती हैं।"
+        },
+        {
+          "order": 11,
+          "text": "We all eat dinner together at our table.",
+          "pause_after": "sentence",
+          "focus_word": "together",
+          "hindi_context": "हम सब मिलकर अपनी मेज पर रात का खाना खाते हैं।"
+        },
+        {
+          "order": 12,
+          "text": "I love my family very much.",
+          "pause_after": "sentence",
+          "focus_word": "love",
+          "hindi_context": "मैं अपने परिवार से बहुत प्यार करता हूँ।"
+        }
+      ]
+    },
+    {
+      "id": "story_003",
+      "title": "Colors in the Garden",
+      "image": "🌸",
+      "difficulty": 2,
+      "theme": "nature",
+      "sentence_count": 10,
+      "sentences": [
+        {
+          "order": 1,
+          "text": "Priya walks into the garden in the morning.",
+          "pause_after": "sentence",
+          "focus_word": "garden",
+          "hindi_context": "प्रिया सुबह बगीचे में चलती है।"
+        },
+        {
+          "order": 2,
+          "text": "She sees red roses near the gate.",
+          "pause_after": "sentence",
+          "focus_word": "roses",
+          "hindi_context": "वह गेट के पास लाल गुलाब देखती है।"
+        },
+        {
+          "order": 3,
+          "text": "The yellow sunflowers stand tall in the sun.",
+          "pause_after": "sentence",
+          "focus_word": "sunflowers",
+          "hindi_context": "पीले सूरजमुखी धूप में लंबे खड़े हैं।"
+        },
+        {
+          "order": 4,
+          "text": "Small purple flowers grow along the path.",
+          "pause_after": "sentence",
+          "focus_word": "purple",
+          "hindi_context": "रास्ते के किनारे छोटे बैंगनी फूल उगते हैं।"
+        },
+        {
+          "order": 5,
+          "text": "Priya touches a soft white petal.",
+          "pause_after": "sentence",
+          "focus_word": "petal",
+          "hindi_context": "प्रिया एक नरम सफेद पंखुड़ी को छूती है।"
+        },
+        {
+          "order": 6,
+          "text": "A green frog jumps into a puddle.",
+          "pause_after": "sentence",
+          "focus_word": "frog",
+          "hindi_context": "एक हरा मेंढक एक गड्ढे में कूदता है।"
+        },
+        {
+          "order": 7,
+          "text": "Orange butterflies fly from flower to flower.",
+          "pause_after": "sentence",
+          "focus_word": "butterflies",
+          "hindi_context": "नारंगी तितलियाँ एक फूल से दूसरे फूल पर उड़ती हैं।"
+        },
+        {
+          "order": 8,
+          "text": "Priya picks a blue flower for her mother.",
+          "pause_after": "sentence",
+          "focus_word": "blue",
+          "hindi_context": "प्रिया अपनी माँ के लिए एक नीला फूल तोड़ती है।"
+        },
+        {
+          "order": 9,
+          "text": "She smells the pink flower near the well.",
+          "pause_after": "sentence",
+          "focus_word": "pink",
+          "hindi_context": "वह कुएं के पास गुलाबी फूल को सूंघती है।"
+        },
+        {
+          "order": 10,
+          "text": "The garden is full of beautiful colors.",
+          "pause_after": "sentence",
+          "focus_word": "colors",
+          "hindi_context": "बगीचा सुंदर रंगों से भरा हुआ है।"
+        }
+      ]
+    },
+    {
+      "id": "story_004",
+      "title": "The School Day",
+      "image": "🏫",
+      "difficulty": 2,
+      "theme": "school",
+      "sentence_count": 12,
+      "sentences": [
+        {
+          "order": 1,
+          "text": "Kavya wakes up early in the morning.",
+          "pause_after": "sentence",
+          "focus_word": "wakes",
+          "hindi_context": "काव्या सुबह जल्दी उठती है।"
+        },
+        {
+          "order": 2,
+          "text": "She brushes her teeth and washes her face.",
+          "pause_after": "comma",
+          "focus_word": "brushes",
+          "hindi_context": "वह दाँत साफ करती है और चेहरा धोती है।"
+        },
+        {
+          "order": 3,
+          "text": "She puts on her school uniform.",
+          "pause_after": "sentence",
+          "focus_word": "uniform",
+          "hindi_context": "वह अपनी स्कूल यूनिफॉर्म पहनती है।"
+        },
+        {
+          "order": 4,
+          "text": "Kavya eats her breakfast quickly.",
+          "pause_after": "sentence",
+          "focus_word": "breakfast",
+          "hindi_context": "काव्या जल्दी से नाश्ता खाती है।"
+        },
+        {
+          "order": 5,
+          "text": "She picks up her bag and runs to the bus.",
+          "pause_after": "comma",
+          "focus_word": "bag",
+          "hindi_context": "वह अपना बैग उठाती है और बस की ओर दौड़ती है।"
+        },
+        {
+          "order": 6,
+          "text": "At school, her teacher writes on the board.",
+          "pause_after": "comma",
+          "focus_word": "teacher",
+          "hindi_context": "स्कूल में, उनकी शिक्षिका बोर्ड पर लिखती है।"
+        },
+        {
+          "order": 7,
+          "text": "Kavya opens her notebook and listens carefully.",
+          "pause_after": "sentence",
+          "focus_word": "notebook",
+          "hindi_context": "काव्या अपनी कॉपी खोलती है और ध्यान से सुनती है।"
+        },
+        {
+          "order": 8,
+          "text": "She raises her hand to answer a question.",
+          "pause_after": "sentence",
+          "focus_word": "raises",
+          "hindi_context": "वह एक सवाल का जवाब देने के लिए हाथ उठाती है।"
+        },
+        {
+          "order": 9,
+          "text": "At lunch, she sits with her friends.",
+          "pause_after": "comma",
+          "focus_word": "lunch",
+          "hindi_context": "दोपहर के खाने पर, वह अपने दोस्तों के साथ बैठती है।"
+        },
+        {
+          "order": 10,
+          "text": "They share food and talk and laugh.",
+          "pause_after": "sentence",
+          "focus_word": "share",
+          "hindi_context": "वे खाना बाँटते हैं, बात करते हैं और हँसते हैं।"
+        },
+        {
+          "order": 11,
+          "text": "After school, Kavya draws a picture in her book.",
+          "pause_after": "comma",
+          "focus_word": "draws",
+          "hindi_context": "स्कूल के बाद, काव्या अपनी किताब में एक चित्र बनाती है।"
+        },
+        {
+          "order": 12,
+          "text": "She shows it to her mother and feels very proud.",
+          "pause_after": "sentence",
+          "focus_word": "proud",
+          "hindi_context": "वह अपनी माँ को दिखाती है और बहुत गर्व महसूस करती है।"
+        }
+      ]
+    },
+    {
+      "id": "story_005",
+      "title": "Counting at the Market",
+      "image": "🛒",
+      "difficulty": 2,
+      "theme": "numbers",
+      "sentence_count": 11,
+      "sentences": [
+        {
+          "order": 1,
+          "text": "Rohan goes to the market with his mother.",
+          "pause_after": "sentence",
+          "focus_word": "market",
+          "hindi_context": "रोहन अपनी माँ के साथ बाज़ार जाता है।"
+        },
+        {
+          "order": 2,
+          "text": "He sees one big watermelon at the first stall.",
+          "pause_after": "sentence",
+          "focus_word": "one",
+          "hindi_context": "वह पहले स्टॉल पर एक बड़ा तरबूज देखता है।"
+        },
+        {
+          "order": 3,
+          "text": "There are two baskets of yellow bananas.",
+          "pause_after": "sentence",
+          "focus_word": "two",
+          "hindi_context": "पीले केलों की दो टोकरियाँ हैं।"
+        },
+        {
+          "order": 4,
+          "text": "He counts three red tomatoes in his mother's hand.",
+          "pause_after": "sentence",
+          "focus_word": "three",
+          "hindi_context": "वह अपनी माँ के हाथ में तीन लाल टमाटर गिनता है।"
+        },
+        {
+          "order": 5,
+          "text": "The shopkeeper puts four green mangoes in a bag.",
+          "pause_after": "sentence",
+          "focus_word": "four",
+          "hindi_context": "दुकानदार एक थैले में चार हरे आम रखता है।"
+        },
+        {
+          "order": 6,
+          "text": "Rohan picks up five small oranges.",
+          "pause_after": "sentence",
+          "focus_word": "five",
+          "hindi_context": "रोहन पाँच छोटे संतरे उठाता है।"
+        },
+        {
+          "order": 7,
+          "text": "He sees six carrots next to the potatoes.",
+          "pause_after": "sentence",
+          "focus_word": "six",
+          "hindi_context": "वह आलू के पास छह गाजर देखता है।"
+        },
+        {
+          "order": 8,
+          "text": "His mother buys seven round onions.",
+          "pause_after": "sentence",
+          "focus_word": "seven",
+          "hindi_context": "उसकी माँ सात गोल प्याज खरीदती है।"
+        },
+        {
+          "order": 9,
+          "text": "Rohan counts eight coins in his pocket.",
+          "pause_after": "sentence",
+          "focus_word": "eight",
+          "hindi_context": "रोहन अपनी जेब में आठ सिक्के गिनता है।"
+        },
+        {
+          "order": 10,
+          "text": "Together they have nine bags of food.",
+          "pause_after": "sentence",
+          "focus_word": "nine",
+          "hindi_context": "मिलकर उनके पास खाने के नौ थैले हैं।"
+        },
+        {
+          "order": 11,
+          "text": "Rohan says, ten things, and his mother smiles.",
+          "pause_after": "comma",
+          "focus_word": "ten",
+          "hindi_context": "रोहन कहता है, दस चीज़ें, और उसकी माँ मुस्कुराती है।"
+        }
+      ]
+    },
+    {
+      "id": "story_006",
+      "title": "The Rain and the Sun",
+      "image": "🌦️",
+      "difficulty": 3,
+      "theme": "weather",
+      "sentence_count": 13,
+      "sentences": [
+        {
+          "order": 1,
+          "text": "There are dark clouds in the sky today.",
+          "pause_after": "sentence",
+          "focus_word": "there",
+          "hindi_context": "आज आसमान में काले बादल हैं।"
+        },
+        {
+          "order": 2,
+          "text": "The rain begins with three big drops on the window.",
+          "pause_after": "sentence",
+          "focus_word": "three",
+          "hindi_context": "बारिश खिड़की पर तीन बड़ी बूँदों से शुरू होती है।"
+        },
+        {
+          "order": 3,
+          "text": "The rain falls harder and the wind begins to blow.",
+          "pause_after": "comma",
+          "focus_word": "rain",
+          "hindi_context": "बारिश तेज होती है और हवा चलने लगती है।"
+        },
+        {
+          "order": 4,
+          "text": "There is a red umbrella by the door.",
+          "pause_after": "sentence",
+          "focus_word": "red",
+          "hindi_context": "दरवाजे के पास एक लाल छाता है।"
+        },
+        {
+          "order": 5,
+          "text": "Asha picks it up and steps outside.",
+          "pause_after": "sentence",
+          "focus_word": "steps",
+          "hindi_context": "आशा उसे उठाती है और बाहर निकलती है।"
+        },
+        {
+          "order": 6,
+          "text": "She loves the rain and she loves to run in it.",
+          "pause_after": "comma",
+          "focus_word": "run",
+          "hindi_context": "उसे बारिश पसंद है और वह उसमें दौड़ना पसंद करती है।"
+        },
+        {
+          "order": 7,
+          "text": "She runs through the puddles with a big smile.",
+          "pause_after": "sentence",
+          "focus_word": "runs",
+          "hindi_context": "वह मुस्कुराते हुए पानी के गड्ढों से दौड़ती है।"
+        },
+        {
+          "order": 8,
+          "text": "The green leaves on the trees catch the rain.",
+          "pause_after": "sentence",
+          "focus_word": "green",
+          "hindi_context": "पेड़ों पर हरी पत्तियाँ बारिश को पकड़ती हैं।"
+        },
+        {
+          "order": 9,
+          "text": "There is a small frog sitting under a leaf.",
+          "pause_after": "sentence",
+          "focus_word": "frog",
+          "hindi_context": "एक पत्ते के नीचे एक छोटा मेंढक बैठा है।"
+        },
+        {
+          "order": 10,
+          "text": "Then the rain stops and the sun comes out.",
+          "pause_after": "sentence",
+          "focus_word": "sun",
+          "hindi_context": "फिर बारिश रुक जाती है और धूप निकल आती है।"
+        },
+        {
+          "order": 11,
+          "text": "There is a rainbow with red and green and many colors.",
+          "pause_after": "sentence",
+          "focus_word": "rainbow",
+          "hindi_context": "एक इंद्रधनुष है जिसमें लाल और हरा और कई रंग हैं।"
+        },
+        {
+          "order": 12,
+          "text": "Asha walks with the sun warm on her face.",
+          "pause_after": "sentence",
+          "focus_word": "with",
+          "hindi_context": "आशा चलती है, धूप उसके चेहरे को गर्म करती है।"
+        },
+        {
+          "order": 13,
+          "text": "The world is fresh and beautiful after the rain.",
+          "pause_after": "sentence",
+          "focus_word": "fresh",
+          "hindi_context": "बारिश के बाद दुनिया ताज़ी और सुंदर होती है।"
+        }
+      ]
+    },
+    {
+      "id": "story_007",
+      "title": "Friends at Play",
+      "image": "🤸",
+      "difficulty": 3,
+      "theme": "play",
+      "sentence_count": 14,
+      "sentences": [
+        {
+          "order": 1,
+          "text": "It is a bright Saturday morning.",
+          "pause_after": "sentence",
+          "focus_word": "Saturday",
+          "hindi_context": "यह एक चमकदार शनिवार की सुबह है।"
+        },
+        {
+          "order": 2,
+          "text": "Meera and Dev and Sona meet at the park.",
+          "pause_after": "sentence",
+          "focus_word": "meet",
+          "hindi_context": "मीरा और देव और सोना पार्क में मिलते हैं।"
+        },
+        {
+          "order": 3,
+          "text": "They run to the swings as fast as they can.",
+          "pause_after": "sentence",
+          "focus_word": "swings",
+          "hindi_context": "वे जितनी जल्दी हो सके झूले की ओर दौड़ते हैं।"
+        },
+        {
+          "order": 4,
+          "text": "Meera swings high and shouts, I can touch the sky!",
+          "pause_after": "comma",
+          "focus_word": "high",
+          "hindi_context": "मीरा ऊँचा झूलती है और चिल्लाती है, मैं आसमान छू सकती हूँ!"
+        },
+        {
+          "order": 5,
+          "text": "Dev finds a big red ball under the tree.",
+          "pause_after": "sentence",
+          "focus_word": "ball",
+          "hindi_context": "देव को पेड़ के नीचे एक बड़ी लाल गेंद मिलती है।"
+        },
+        {
+          "order": 6,
+          "text": "He kicks the ball and it rolls far away.",
+          "pause_after": "comma",
+          "focus_word": "kicks",
+          "hindi_context": "वह गेंद को लात मारता है और वह दूर लुढ़क जाती है।"
+        },
+        {
+          "order": 7,
+          "text": "Sona runs after it and brings it back.",
+          "pause_after": "sentence",
+          "focus_word": "brings",
+          "hindi_context": "सोना उसके पीछे दौड़ती है और उसे वापस लाती है।"
+        },
+        {
+          "order": 8,
+          "text": "They count to three and then kick it together.",
+          "pause_after": "sentence",
+          "focus_word": "count",
+          "hindi_context": "वे तीन तक गिनते हैं और फिर मिलकर उसे लात मारते हैं।"
+        },
+        {
+          "order": 9,
+          "text": "Meera finds flowers near the garden wall.",
+          "pause_after": "sentence",
+          "focus_word": "flowers",
+          "hindi_context": "मीरा को बगीचे की दीवार के पास फूल मिलते हैं।"
+        },
+        {
+          "order": 10,
+          "text": "She picks yellow and purple ones for her friends.",
+          "pause_after": "sentence",
+          "focus_word": "picks",
+          "hindi_context": "वह अपने दोस्तों के लिए पीले और बैंगनी फूल तोड़ती है।"
+        },
+        {
+          "order": 11,
+          "text": "Dev sees a cat sleeping on a warm stone.",
+          "pause_after": "sentence",
+          "focus_word": "sleeping",
+          "hindi_context": "देव एक गर्म पत्थर पर सो रही बिल्ली देखता है।"
+        },
+        {
+          "order": 12,
+          "text": "They sit down next to the cat and rest.",
+          "pause_after": "sentence",
+          "focus_word": "rest",
+          "hindi_context": "वे बिल्ली के पास बैठ जाते हैं और आराम करते हैं।"
+        },
+        {
+          "order": 13,
+          "text": "Sona says, I am happy today.",
+          "pause_after": "comma",
+          "focus_word": "happy",
+          "hindi_context": "सोना कहती है, मैं आज खुश हूँ।"
+        },
+        {
+          "order": 14,
+          "text": "Meera and Dev both smile and say, Me too.",
+          "pause_after": "sentence",
+          "focus_word": "smile",
+          "hindi_context": "मीरा और देव दोनों मुस्कुराते हैं और कहते हैं, मैं भी।"
+        }
+      ]
+    }
+  ]
+}

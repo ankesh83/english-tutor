@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "description": "Level 2 — A-for-Apple word pronunciation pairs with IPA and Hindi hints",
+  "words": [
+    { "letter": "A", "word": "Apple",    "ipa": "/ˈæp.əl/",    "hindi": "सेब",       "hindi_hint": "'ऐ-पल' — पहला 'ऐ' छोटा बोलें", "image": "🍎", "difficulty": 1 },
+    { "letter": "B", "word": "Ball",     "ipa": "/bɔːl/",      "hindi": "गेंद",      "hindi_hint": "'बॉल' — 'ऑ' लंबा बोलें",        "image": "⚽", "difficulty": 1 },
+    { "letter": "C", "word": "Cat",      "ipa": "/kæt/",       "hindi": "बिल्ली",    "hindi_hint": "'कैट' — 'ऐ' छोटा बोलें",        "image": "🐱", "difficulty": 1 },
+    { "letter": "D", "word": "Dog",      "ipa": "/dɒɡ/",       "hindi": "कुत्ता",    "hindi_hint": "'डॉग' — 'ओ' छोटा बोलें",        "image": "🐶", "difficulty": 1 },
+    { "letter": "E", "word": "Egg",      "ipa": "/ɛɡ/",        "hindi": "अंडा",      "hindi_hint": "'एग' — 'ए' छोटा बोलें",         "image": "🥚", "difficulty": 1 },
+    { "letter": "F", "word": "Fish",     "ipa": "/fɪʃ/",       "hindi": "मछली",      "hindi_hint": "'फ़िश' — दाँत होंठ पर रखें",    "image": "🐟", "difficulty": 1 },
+    { "letter": "G", "word": "Goat",     "ipa": "/ɡoʊt/",      "hindi": "बकरी",      "hindi_hint": "'गोट' — 'ओ' लंबा बोलें",        "image": "🐐", "difficulty": 1 },
+    { "letter": "H", "word": "Hat",      "ipa": "/hæt/",       "hindi": "टोपी",      "hindi_hint": "'हैट' — साँस छोड़ते हुए 'ह'",   "image": "🎩", "difficulty": 1 },
+    { "letter": "I", "word": "Ink",      "ipa": "/ɪŋk/",       "hindi": "स्याही",    "hindi_hint": "'इंक' — 'इ' छोटा बोलें",        "image": "🖊️", "difficulty": 1 },
+    { "letter": "J", "word": "Jar",      "ipa": "/dʒɑːr/",     "hindi": "मर्तबान",   "hindi_hint": "'जार' — 'आर' लंबा बोलें",       "image": "🫙", "difficulty": 1 },
+    { "letter": "K", "word": "Kite",     "ipa": "/kaɪt/",      "hindi": "पतंग",      "hindi_hint": "'काइट' — 'आई' बोलें",           "image": "🪁", "difficulty": 1 },
+    { "letter": "L", "word": "Lion",     "ipa": "/ˈlaɪ.ən/",   "hindi": "शेर",       "hindi_hint": "'लाइ-अन' — दो हिस्से",          "image": "🦁", "difficulty": 2 },
+    { "letter": "M", "word": "Mango",    "ipa": "/ˈmæŋ.ɡoʊ/",  "hindi": "आम",        "hindi_hint": "'मैंग-गो' — 'ऐं' नाक से",       "image": "🥭", "difficulty": 1 },
+    { "letter": "N", "word": "Nest",     "ipa": "/nɛst/",      "hindi": "घोंसला",    "hindi_hint": "'नेस्ट' — 'ए' छोटा",            "image": "🪺", "difficulty": 1 },
+    { "letter": "O", "word": "Orange",   "ipa": "/ˈɒr.ɪndʒ/",  "hindi": "संतरा",     "hindi_hint": "'ऑ-रिंज' — दो हिस्से",          "image": "🍊", "difficulty": 2 },
+    { "letter": "P", "word": "Pen",      "ipa": "/pɛn/",       "hindi": "कलम",       "hindi_hint": "'पेन' — 'पे' + 'न'",             "image": "🖊️", "difficulty": 1 },
+    { "letter": "Q", "word": "Queen",    "ipa": "/kwiːn/",     "hindi": "रानी",      "hindi_hint": "'क्वीन' — 'क्व' एक साथ",        "image": "👑", "difficulty": 2 },
+    { "letter": "R", "word": "Rain",     "ipa": "/reɪn/",      "hindi": "बारिश",     "hindi_hint": "'रेन' — 'र' हल्का अमेरिकन 'r'", "image": "🌧️", "difficulty": 2 },
+    { "letter": "S", "word": "Sun",      "ipa": "/sʌn/",       "hindi": "सूरज",      "hindi_hint": "'सन' — 'अ' छोटा बोलें",         "image": "☀️", "difficulty": 1 },
+    { "letter": "T", "word": "Tree",     "ipa": "/triː/",      "hindi": "पेड़",       "hindi_hint": "'ट्री' — 'ट्र' एक साथ",         "image": "🌳", "difficulty": 2 },
+    { "letter": "U", "word": "Umbrella", "ipa": "/ʌmˈbrɛl.ə/","hindi": "छाता",      "hindi_hint": "'अम-ब्रेल-अ' — तीन हिस्से",    "image": "☂️", "difficulty": 3 },
+    { "letter": "V", "word": "Van",      "ipa": "/væn/",       "hindi": "गाड़ी",     "hindi_hint": "'वैन' — 'V' से शुरू, 'B' नहीं", "image": "🚐", "difficulty": 2 },
+    { "letter": "W", "word": "Water",    "ipa": "/ˈwɔː.tər/",  "hindi": "पानी",      "hindi_hint": "'वॉ-टर' — गोल होंठ से शुरू",    "image": "💧", "difficulty": 2 },
+    { "letter": "X", "word": "X-ray",    "ipa": "/ˈɛks.reɪ/",  "hindi": "एक्स-रे",   "hindi_hint": "'एक्स-रे' — दोनों हिस्से",      "image": "🩻", "difficulty": 2 },
+    { "letter": "Y", "word": "Yak",      "ipa": "/jæk/",       "hindi": "याक",       "hindi_hint": "'यैक' — 'य' से शुरू",            "image": "🐃", "difficulty": 1 },
+    { "letter": "Z", "word": "Zebra",    "ipa": "/ˈziː.brə/",  "hindi": "ज़ेबरा",    "hindi_hint": "'ज़ी-ब्रा' — 'ज़' गुनगुनाते हुए","image": "🦓", "difficulty": 1 }
+  ]
+}

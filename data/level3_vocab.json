@@ -1,0 +1,62 @@
+{
+  "version": "1.0",
+  "description": "Level 3 — Ladder vocabulary: primitive English words for beginners, grouped by difficulty tier",
+  "tiers": [
+    {
+      "tier": 1,
+      "label": "Action Words",
+      "words": [
+        { "word": "Go",    "ipa": "/ɡoʊ/",    "hindi": "जाओ",     "sentence": "Go to school.",      "image": "🚶" },
+        { "word": "Come",  "ipa": "/kʌm/",    "hindi": "आओ",      "sentence": "Come here.",         "image": "🙋" },
+        { "word": "Sit",   "ipa": "/sɪt/",    "hindi": "बैठो",    "sentence": "Sit down please.",   "image": "🪑" },
+        { "word": "Stand", "ipa": "/stænd/",  "hindi": "खड़े हो", "sentence": "Stand up.",          "image": "🧍" },
+        { "word": "Run",   "ipa": "/rʌn/",    "hindi": "दौड़ो",   "sentence": "Run fast!",          "image": "🏃" },
+        { "word": "Stop",  "ipa": "/stɒp/",   "hindi": "रुको",    "sentence": "Stop here.",         "image": "🛑" },
+        { "word": "Eat",   "ipa": "/iːt/",    "hindi": "खाओ",     "sentence": "Eat your food.",     "image": "🍽️" },
+        { "word": "Drink", "ipa": "/drɪŋk/",  "hindi": "पियो",    "sentence": "Drink water.",       "image": "🥤" },
+        { "word": "Sleep", "ipa": "/sliːp/",  "hindi": "सोओ",     "sentence": "Sleep early.",       "image": "😴" },
+        { "word": "Play",  "ipa": "/pleɪ/",   "hindi": "खेलो",    "sentence": "Play outside.",      "image": "🎮" }
+      ]
+    },
+    {
+      "tier": 2,
+      "label": "People & Family",
+      "words": [
+        { "word": "Mother", "ipa": "/ˈmʌð.ər/", "hindi": "माँ",    "sentence": "My mother is kind.", "image": "👩" },
+        { "word": "Father", "ipa": "/ˈfɑː.ðər/","hindi": "पिताजी", "sentence": "My father is tall.", "image": "👨" },
+        { "word": "Baby",   "ipa": "/ˈbeɪ.bi/", "hindi": "बच्चा",  "sentence": "The baby is cute.",  "image": "👶" },
+        { "word": "Boy",    "ipa": "/bɔɪ/",     "hindi": "लड़का",  "sentence": "The boy runs.",      "image": "👦" },
+        { "word": "Girl",   "ipa": "/ɡɜːrl/",   "hindi": "लड़की",  "sentence": "The girl sings.",    "image": "👧" },
+        { "word": "Friend", "ipa": "/frɛnd/",   "hindi": "दोस्त",  "sentence": "She is my friend.",  "image": "🤝" }
+      ]
+    },
+    {
+      "tier": 3,
+      "label": "Colors",
+      "words": [
+        { "word": "Red",    "ipa": "/rɛd/",    "hindi": "लाल",    "sentence": "The apple is red.",   "image": "🔴" },
+        { "word": "Blue",   "ipa": "/bluː/",   "hindi": "नीला",   "sentence": "The sky is blue.",    "image": "🔵" },
+        { "word": "Green",  "ipa": "/ɡriːn/",  "hindi": "हरा",    "sentence": "Grass is green.",     "image": "🟢" },
+        { "word": "Yellow", "ipa": "/ˈjɛl.oʊ/","hindi": "पीला",   "sentence": "The sun is yellow.",  "image": "🟡" },
+        { "word": "White",  "ipa": "/waɪt/",   "hindi": "सफेद",   "sentence": "Milk is white.",      "image": "⬜" },
+        { "word": "Black",  "ipa": "/blæk/",   "hindi": "काला",   "sentence": "The night is black.", "image": "⬛" }
+      ]
+    },
+    {
+      "tier": 4,
+      "label": "Numbers 1–10",
+      "words": [
+        { "word": "One",   "ipa": "/wʌn/",    "hindi": "एक",  "sentence": "I have one book.",    "image": "1️⃣" },
+        { "word": "Two",   "ipa": "/tuː/",    "hindi": "दो",   "sentence": "I see two birds.",    "image": "2️⃣" },
+        { "word": "Three", "ipa": "/θriː/",   "hindi": "तीन",  "sentence": "Three cats sit.",     "image": "3️⃣" },
+        { "word": "Four",  "ipa": "/fɔːr/",   "hindi": "चार",  "sentence": "Four apples here.",   "image": "4️⃣" },
+        { "word": "Five",  "ipa": "/faɪv/",   "hindi": "पाँच", "sentence": "Five fingers.",       "image": "5️⃣" },
+        { "word": "Six",   "ipa": "/sɪks/",   "hindi": "छः",   "sentence": "Six eggs in a nest.", "image": "6️⃣" },
+        { "word": "Seven", "ipa": "/ˈsɛv.ən/","hindi": "सात",  "sentence": "Seven days a week.",  "image": "7️⃣" },
+        { "word": "Eight", "ipa": "/eɪt/",    "hindi": "आठ",   "sentence": "Eight legs on a spider.","image": "8️⃣" },
+        { "word": "Nine",  "ipa": "/naɪn/",   "hindi": "नौ",   "sentence": "Nine planets.",       "image": "9️⃣" },
+        { "word": "Ten",   "ipa": "/tɛn/",    "hindi": "दस",   "sentence": "Ten fingers.",        "image": "🔟" }
+      ]
+    }
+  ]
+}

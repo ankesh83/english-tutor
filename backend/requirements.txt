@@ -1,0 +1,43 @@
+# ── Web framework ─────────────────────────────────────────────────────────────
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9          # audio file upload
+
+# ── Audio I/O ─────────────────────────────────────────────────────────────────
+sounddevice>=0.4.6
+soundfile>=0.12.1
+numpy>=1.26.0
+
+# ── Speech-to-Text (local, free) ──────────────────────────────────────────────
+openai-whisper>=20231117
+torch>=2.2.0                     # Whisper dependency (CPU build OK for dev)
+
+# ── Phoneme Analysis (free) ───────────────────────────────────────────────────
+phonemizer>=3.2.1
+# NOTE: also requires OS-level: brew install espeak-ng  OR  apt-get install espeak-ng
+
+# ── Pronunciation Scoring ─────────────────────────────────────────────────────
+speechbrain>=0.5.16              # offline fallback scorer (free)
+azure-cognitiveservices-speech>=1.37.0  # best-in-class; FREE tier = 5 hrs/month
+gTTS>=2.5.0                      # TTS reference audio for SpeechBrain fallback
+pydub>=0.25.1                    # MP3 → WAV conversion for TTS output
+# NOTE: pydub requires OS-level ffmpeg: brew install ffmpeg  OR  apt-get install ffmpeg
+
+# ── LLM feedback ──────────────────────────────────────────────────────────────
+openai>=1.40.0                   # GPT-4o for dynamic feedback
+httpx>=0.27.0                    # Ollama local LLM calls (free alternative)
+
+# ── Database ──────────────────────────────────────────────────────────────────
+sqlalchemy>=2.0.0
+alembic>=1.13.0
+aiosqlite>=0.20.0                # async SQLite driver
+
+# ── Auth & Security ───────────────────────────────────────────────────────────
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# ── Frontend ──────────────────────────────────────────────────────────────────
+streamlit>=1.36.0
+# streamlit-webrtc removed — using st.audio_input() (built-in since Streamlit 1.36, zero extra deps)

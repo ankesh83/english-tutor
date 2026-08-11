@@ -1,0 +1,169 @@
+{
+  "version": "1.0",
+  "rules": [
+    {
+      "id": "rule_svo_basic",
+      "label": "Subject + Verb + Object",
+      "example": "The cat drinks milk.",
+      "hindi_note": "हिंदी में SOV (Subject-Object-Verb) — English में SVO है — उल्टा क्रम! जैसे: बिल्ली दूध पीती है → The cat drinks milk.",
+      "slots": ["subject", "verb", "object"],
+      "word_bank": {
+        "subject": ["The cat", "The dog", "My mother", "The boy", "The girl", "My friend"],
+        "verb": ["drinks", "eats", "sees", "runs", "plays", "has"],
+        "object": ["milk", "an apple", "a ball", "the mango", "water", "an egg"]
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "rule_svo_adjective_subject",
+      "label": "Subject with Adjective + Verb + Object",
+      "example": "The big dog runs fast.",
+      "hindi_note": "English में adjective noun से पहले आता है। 'बड़ा कुत्ता' = 'the big dog' — क्रम एक जैसा है, पर Hindi में adjective बाद में भी आ सकता है।",
+      "slots": ["subject", "verb", "object"],
+      "word_bank": {
+        "subject": ["The big dog", "The small cat", "The tall boy", "The little girl", "The red kite", "The black goat"],
+        "verb": ["runs", "eats", "sees", "plays", "drinks", "has"],
+        "object": ["a ball", "an apple", "water", "a mango", "a fish", "an egg"]
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "rule_negation",
+      "label": "Negation: does not + verb",
+      "example": "The cat does not eat fish.",
+      "hindi_note": "नकारात्मक वाक्य: 'does not' verb से पहले आता है। हिंदी में 'नहीं' verb के बाद आता है। जैसे: बिल्ली मछली नहीं खाती → The cat does not eat fish.",
+      "slots": ["subject", "negation", "verb", "object"],
+      "word_bank": {
+        "subject": ["The cat", "The dog", "The boy", "The girl", "My friend", "The goat"],
+        "negation": ["does not", "does not", "does not", "does not", "does not", "does not"],
+        "verb": ["eat", "drink", "see", "play", "run", "have"],
+        "object": ["fish", "milk", "a ball", "water", "an apple", "a mango"]
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "rule_yes_no_question",
+      "label": "Yes/No Question: Does … ?",
+      "example": "Does the cat eat fish?",
+      "hindi_note": "प्रश्न बनाने के लिए 'Does' को सबसे पहले रखो। हिंदी में वाक्य के अंत में 'क्या' या '?' लगाते हैं, पर English में 'Does' शुरू में आता है।",
+      "slots": ["question_word", "subject", "verb", "object"],
+      "word_bank": {
+        "question_word": ["Does", "Does", "Does", "Does", "Does", "Does"],
+        "subject": ["the cat", "the dog", "the boy", "the girl", "my friend", "the goat"],
+        "verb": ["eat", "drink", "see", "play", "run", "have"],
+        "object": ["fish", "milk", "a ball", "water", "an apple", "a mango"]
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "rule_wh_question",
+      "label": "Wh-Question: What does … ?",
+      "example": "What does the cat eat?",
+      "hindi_note": "'What' जैसे प्रश्न-शब्द वाक्य की शुरुआत में आते हैं। हिंदी में 'क्या खाती है बिल्ली?' — पर English में What → does → subject → verb का क्रम है।",
+      "slots": ["wh_word", "helper", "subject", "verb"],
+      "word_bank": {
+        "wh_word": ["What", "What", "What", "What", "What", "What"],
+        "helper": ["does", "does", "does", "does", "does", "does"],
+        "subject": ["the cat", "the dog", "the boy", "the girl", "my friend", "the goat"],
+        "verb": ["eat", "drink", "see", "play", "run", "have"]
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "rule_plural_are",
+      "label": "Plural Nouns with 'are'",
+      "example": "The boys are tall.",
+      "hindi_note": "बहुवचन (plural) के साथ 'are' use होता है, 'is' नहीं। जैसे: लड़के लंबे हैं → The boys are tall. हिंदी 'हैं' = English 'are'।",
+      "slots": ["subject", "verb", "adjective"],
+      "word_bank": {
+        "subject": ["The boys", "The girls", "The dogs", "The cats", "The goats", "The trees"],
+        "verb": ["are", "are", "are", "are", "are", "are"],
+        "adjective": ["tall", "small", "big", "black", "white", "green"]
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "rule_simple_present_third_person",
+      "label": "Simple Present: Third-Person Singular (–s)",
+      "example": "The girl plays every day.",
+      "hindi_note": "He / She / It के साथ verb में 's' जोड़ते हैं। जैसे: वह खेलती है → She plays. यह हिंदी में नहीं होता — इसलिए ध्यान दो!",
+      "slots": ["subject", "verb", "object"],
+      "word_bank": {
+        "subject": ["The girl", "The boy", "My mother", "The cat", "The dog", "My friend"],
+        "verb": ["plays", "eats", "drinks", "runs", "sits", "sleeps"],
+        "object": ["every day", "an apple", "water", "a ball", "in the sun", "at home"]
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "rule_possessive",
+      "label": "Possessive: My / His / Her + Noun",
+      "example": "My friend has a red ball.",
+      "hindi_note": "Possessive pronoun noun से पहले आता है। 'मेरे दोस्त के पास लाल गेंद है' → My friend has a red ball. 'My' हमेशा noun से पहले रहता है।",
+      "slots": ["subject", "verb", "object"],
+      "word_bank": {
+        "subject": ["My friend", "My mother", "Her cat", "His dog", "My father", "Her sister"],
+        "verb": ["has", "has", "has", "has", "has", "has"],
+        "object": ["a red ball", "a blue pen", "a yellow hat", "a green kite", "a white umbrella", "a black bag"]
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "rule_adjective_object",
+      "label": "Adjective Before Object",
+      "example": "I see a big tree.",
+      "hindi_note": "Object में adjective noun से पहले आता है। 'मैं एक बड़ा पेड़ देखता हूँ' → I see a big tree. English और Hindi दोनों में यहाँ क्रम एक जैसा है।",
+      "slots": ["subject", "verb", "object"],
+      "word_bank": {
+        "subject": ["I", "The boy", "The girl", "My mother", "My friend", "We"],
+        "verb": ["see", "eat", "have", "find", "like", "want"],
+        "object": ["a big tree", "a red apple", "a yellow mango", "a small egg", "a green leaf", "a blue kite"]
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "rule_two_objects_and",
+      "label": "Two Objects Joined by 'and'",
+      "example": "She eats an apple and a mango.",
+      "hindi_note": "'और' = 'and' — दो चीजें जोड़ने के लिए। 'वह एक सेब और एक आम खाती है' → She eats an apple and a mango. English में verb पहले, फिर दोनों objects।",
+      "slots": ["subject", "verb", "object1", "conjunction", "object2"],
+      "word_bank": {
+        "subject": ["She", "He", "The boy", "The girl", "My mother", "My friend"],
+        "verb": ["eats", "drinks", "sees", "has", "likes", "wants"],
+        "object1": ["an apple", "a mango", "water", "a ball", "an egg", "a kite"],
+        "conjunction": ["and", "and", "and", "and", "and", "and"],
+        "object2": ["a mango", "an orange", "milk", "a pen", "a fish", "a hat"]
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "rule_location_preposition",
+      "label": "Location with Preposition: in / on / under",
+      "example": "The cat sits in the sun.",
+      "hindi_note": "जगह बताने के लिए 'in', 'on', 'under' use होता है। हिंदी में 'में', 'पर', 'के नीचे' — ये verb के बाद आते हैं। English में भी verb के बाद आते हैं!",
+      "slots": ["subject", "verb", "preposition", "location"],
+      "word_bank": {
+        "subject": ["The cat", "The dog", "The bird", "The boy", "The girl", "The goat"],
+        "verb": ["sits", "runs", "sleeps", "plays", "stands", "eats"],
+        "preposition": ["in", "on", "under", "near", "by", "in"],
+        "location": ["the sun", "the tree", "the nest", "the rain", "the school", "the park"]
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "rule_mixed_challenge",
+      "label": "Mixed Challenge: Adjective + SVO + Preposition",
+      "example": "The big lion eats a red mango in the sun.",
+      "hindi_note": "अब सब कुछ मिलाओ! Subject (with adjective) → Verb → Object (with adjective) → Place (with preposition). हिंदी से बिल्कुल अलग क्रम — पर अब तुम जानते हो!",
+      "slots": ["subject", "verb", "object", "preposition", "location"],
+      "word_bank": {
+        "subject": ["The big lion", "The small cat", "The tall boy", "The little girl", "The black dog", "My young friend"],
+        "verb": ["eats", "sees", "finds", "plays", "drinks", "has"],
+        "object": ["a red mango", "a yellow ball", "a blue kite", "a green apple", "a white egg", "a black hat"],
+        "preposition": ["in", "under", "near", "by", "on", "in"],
+        "location": ["the sun", "the big tree", "the school", "the river", "the green grass", "the rain"]
+      },
+      "difficulty": 4
+    }
+  ]
+}

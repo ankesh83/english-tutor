@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+secrets.properties
+
+# Database
+*.db
+*.sqlite3
+
+# Audio recordings (user data - never commit)
+recordings/
+audio_cache/
+*.wav
+*.mp3
+*.ogg
+*.flac
+
+# ML model caches
+.cache/
+huggingface/
+speechbrain_models/
+whisper_models/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Alembic
+alembic/versions/
+
+# Streamlit
+.streamlit/secrets.toml
+.azure_quota.json
+backend/.azure_quota.json
+backend/{{pkgetc}}/

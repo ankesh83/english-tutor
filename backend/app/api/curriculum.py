@@ -1,0 +1,180 @@
+"""Curriculum endpoints.
+
+GET  /curriculum/level/{level}                     — items for a level
+GET  /curriculum/level/{level}/status/{user_id}    — per-item completion status
+POST /curriculum/unlock-check/{user_id}/{level}    — check and run unlock logic
+"""
+
+from __future__ import annotations
+
+import logging
+from typing import Optional
+
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.api.dependencies import get_current_user
+from app.db.models import CurriculumItem, PracticeResult, User
+from app.db.session import get_db
+from app.services.curriculum import CurriculumEngine
+
+logger = logging.getLogger(__name__)
+router = APIRouter()
+
+
+# ── Response models ───────────────────────────────────────────────────────────
+
+class CurriculumItemOut(BaseModel):
+    id: int
+    level: int
+    order_index: int
+    item_type: Optional[str]
+    text: str
+    ipa: Optional[str]
+    hindi_hint: Optional[str]
+    difficulty: int
+    tags: Optional[list]
+
+    class Config:
+        from_attributes = True
+
+
+class ItemStatusOut(BaseModel):
+    item_id: int
+    text: str
+    best_score: float
+    attempts: int
+    passed: bool
+
+
+class UnlockCheckResponse(BaseModel):
+    unlocked: bool
+    avg_score: float
+    next_level: Optional[int]
+
+
+# ── Endpoints ─────────────────────────────────────────────────────────────────
+
+@router.get("/level/{level}", response_model=list[CurriculumItemOut])
+async def get_level_items(
+    level: int,
+    db: AsyncSession = Depends(get_db),
+    _current_user: User = Depends(get_current_user),
+) -> list[CurriculumItemOut]:
+    """Return all curriculum items for a given level, ordered by order_index."""
+    stmt = (
+        select(CurriculumItem)
+        .where(CurriculumItem.level == level)
+        .order_by(CurriculumItem.order_index)
+    )
+    items = (await db.execute(stmt)).scalars().all()
+    return [
+        CurriculumItemOut(
+            id=item.id,
+            level=item.level,
+            order_index=item.order_index,
+            item_type=item.item_type,
+            text=item.text,
+            ipa=item.ipa,
+            hindi_hint=item.hindi_hint,
+            difficulty=item.difficulty or 1,
+            tags=item.tags,
+        )
+        for item in items
+    ]
+
+
+@router.get("/level/{level}/status/{user_id}", response_model=list[ItemStatusOut])
+async def get_level_status(
+    level: int,
+    user_id: int,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> list[ItemStatusOut]:
+    """Return per-item completion status for a user in a given level.
+
+    For each CurriculumItem we look up the user's best PracticeResult for
+    that target text (matched case-insensitively).
+    """
+    if current_user.id != user_id:
+        raise HTTPException(status_code=403, detail="Forbidden.")
+
+    items_stmt = (
+        select(CurriculumItem)
+        .where(CurriculumItem.level == level)
+        .order_by(CurriculumItem.order_index)
+    )
+    items = (await db.execute(items_stmt)).scalars().all()
+    if not items:
+        return []
+
+    # Fetch all practice results for this user / level in one query
+    results_stmt = select(PracticeResult).where(
+        PracticeResult.user_id == user_id,
+        PracticeResult.level == level,
+    )
+    results = (await db.execute(results_stmt)).scalars().all()
+
+    # Map target_text (lower) → best phoneme_score
+    best_by_text: dict[str, float] = {}
+    attempts_by_text: dict[str, int] = {}
+    for r in results:
+        key = (r.target_text or "").lower().strip()
+        score = r.phoneme_score or 0.0
+        best_by_text[key] = max(best_by_text.get(key, 0.0), score)
+        attempts_by_text[key] = attempts_by_text.get(key, 0) + 1
+
+    settings_pass_threshold = 80.0
+    try:
+        from app.config import get_settings  # noqa: PLC0415
+        settings_pass_threshold = float(get_settings().pass_threshold)
+    except Exception:  # noqa: BLE001
+        pass
+
+    output = []
+    for item in items:
+        key = item.text.lower().strip()
+        best = best_by_text.get(key, 0.0)
+        att = attempts_by_text.get(key, 0)
+        output.append(
+            ItemStatusOut(
+                item_id=item.id,
+                text=item.text,
+                best_score=round(best, 1),
+                attempts=att,
+                passed=best >= settings_pass_threshold,
+            )
+        )
+    return output
+
+
+@router.post("/unlock-check/{user_id}/{level}", response_model=UnlockCheckResponse)
+async def unlock_check(
+    user_id: int,
+    level: int,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> UnlockCheckResponse:
+    """Check whether the user qualifies to unlock the next level.
+
+    If they qualify, runs the unlock and returns ``unlocked=True``.
+    """
+    if current_user.id != user_id:
+        raise HTTPException(status_code=403, detail="Forbidden.")
+
+    engine = CurriculumEngine(db)
+    qualified, avg = await engine.check_level_unlock(user_id, level)
+
+    newly_unlocked = False
+    if qualified:
+        newly_unlocked = await engine.unlock_next_level(user_id, level)
+        await db.commit()
+
+    next_level = level + 1 if level < 8 else None
+    return UnlockCheckResponse(
+        unlocked=qualified or newly_unlocked,
+        avg_score=avg,
+        next_level=next_level,
+    )

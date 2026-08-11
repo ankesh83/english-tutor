@@ -1,0 +1,455 @@
+{
+  "version": "1.0",
+  "passages": [
+    {
+      "id": "pass_001",
+      "title": "The Little Blue Bird",
+      "image": "🐦",
+      "difficulty": 1,
+      "word_count": 118,
+      "sentences": [
+        {
+          "order": 1,
+          "text": "Once there was a little blue bird named Neelu.",
+          "hindi_context": "एक बार नीलू नाम की एक छोटी नीली चिड़िया थी।"
+        },
+        {
+          "order": 2,
+          "text": "Neelu lived in a big nest on a tall tree.",
+          "hindi_context": "नीलू एक बड़े पेड़ पर एक बड़े घोंसले में रहती थी।"
+        },
+        {
+          "order": 3,
+          "text": "Her mother and father took care of her every day.",
+          "hindi_context": "उसकी माँ और पिताजी हर दिन उसकी देखभाल करते थे।"
+        },
+        {
+          "order": 4,
+          "text": "One morning, Neelu looked down from the nest.",
+          "hindi_context": "एक सुबह, नीलू ने घोंसले से नीचे देखा।"
+        },
+        {
+          "order": 5,
+          "text": "She saw the green grass and the bright sun.",
+          "hindi_context": "उसने हरी घास और चमकीला सूरज देखा।"
+        },
+        {
+          "order": 6,
+          "text": "She wanted to fly down and touch the grass.",
+          "hindi_context": "वह नीचे उड़ना चाहती थी और घास को छूना चाहती थी।"
+        },
+        {
+          "order": 7,
+          "text": "Her mother said, 'Open your wings, Neelu!'",
+          "hindi_context": "उसकी माँ ने कहा, 'अपने पंख फैलाओ, नीलू!'"
+        },
+        {
+          "order": 8,
+          "text": "Neelu opened her small blue wings.",
+          "hindi_context": "नीलू ने अपने छोटे नीले पंख फैलाए।"
+        },
+        {
+          "order": 9,
+          "text": "She felt the warm wind under her wings.",
+          "hindi_context": "उसने अपने पंखों के नीचे गर्म हवा महसूस की।"
+        },
+        {
+          "order": 10,
+          "text": "She took one small step and jumped off the nest.",
+          "hindi_context": "उसने एक छोटा कदम उठाया और घोंसले से कूद गई।"
+        },
+        {
+          "order": 11,
+          "text": "She flapped her wings fast and flew up into the sky.",
+          "hindi_context": "उसने तेज़ी से पंख फड़फड़ाए और आसमान में उड़ गई।"
+        },
+        {
+          "order": 12,
+          "text": "She flew over the green tree and the blue river.",
+          "hindi_context": "वह हरे पेड़ और नीली नदी के ऊपर उड़ी।"
+        },
+        {
+          "order": 13,
+          "text": "Neelu was so happy that she sang a little song.",
+          "hindi_context": "नीलू इतनी खुश थी कि उसने एक छोटा सा गाना गाया।"
+        },
+        {
+          "order": 14,
+          "text": "She flew back to the nest as the sun went down.",
+          "hindi_context": "सूरज ढलने पर वह घोंसले में वापस आ गई।"
+        },
+        {
+          "order": 15,
+          "text": "From that day, Neelu flew every morning and loved the sky.",
+          "hindi_context": "उस दिन से, नीलू हर सुबह उड़ती थी और आसमान से प्यार करती थी।"
+        }
+      ]
+    },
+    {
+      "id": "pass_002",
+      "title": "Riya and the Red Apple",
+      "image": "🍎",
+      "difficulty": 1,
+      "word_count": 130,
+      "sentences": [
+        {
+          "order": 1,
+          "text": "Riya was a little girl who lived near a big mango tree.",
+          "hindi_context": "रिया एक छोटी लड़की थी जो एक बड़े आम के पेड़ के पास रहती थी।"
+        },
+        {
+          "order": 2,
+          "text": "One day her grandmother gave her a big red apple.",
+          "hindi_context": "एक दिन उसकी दादी ने उसे एक बड़ा लाल सेब दिया।"
+        },
+        {
+          "order": 3,
+          "text": "The apple was shiny and smelled very sweet.",
+          "hindi_context": "सेब चमकदार था और बहुत मीठी खुशबू आ रही थी।"
+        },
+        {
+          "order": 4,
+          "text": "Riya held the apple with both hands.",
+          "hindi_context": "रिया ने दोनों हाथों से सेब पकड़ा।"
+        },
+        {
+          "order": 5,
+          "text": "She walked outside to play in the garden.",
+          "hindi_context": "वह बाहर बगीचे में खेलने गई।"
+        },
+        {
+          "order": 6,
+          "text": "Her friend Aarav came running towards her.",
+          "hindi_context": "उसका दोस्त आरव उसकी तरफ दौड़ता हुआ आया।"
+        },
+        {
+          "order": 7,
+          "text": "Aarav looked at the apple with big eyes.",
+          "hindi_context": "आरव ने बड़ी आँखों से सेब को देखा।"
+        },
+        {
+          "order": 8,
+          "text": "Riya smiled and said, 'Do you want some?'",
+          "hindi_context": "रिया ने मुस्कुराकर कहा, 'क्या तुम थोड़ा चाहते हो?'"
+        },
+        {
+          "order": 9,
+          "text": "She broke the apple into two equal pieces.",
+          "hindi_context": "उसने सेब को दो बराबर टुकड़ों में तोड़ा।"
+        },
+        {
+          "order": 10,
+          "text": "She gave one piece to Aarav.",
+          "hindi_context": "उसने एक टुकड़ा आरव को दिया।"
+        },
+        {
+          "order": 11,
+          "text": "Then their little neighbor Priya came to the gate.",
+          "hindi_context": "फिर उनकी छोटी पड़ोसन प्रिया गेट पर आई।"
+        },
+        {
+          "order": 12,
+          "text": "Riya shared her piece with Priya too.",
+          "hindi_context": "रिया ने अपना टुकड़ा प्रिया के साथ भी बाँटा।"
+        },
+        {
+          "order": 13,
+          "text": "The three friends sat under the mango tree and ate together.",
+          "hindi_context": "तीनों दोस्त आम के पेड़ के नीचे बैठकर साथ में खाने लगे।"
+        },
+        {
+          "order": 14,
+          "text": "The apple tasted even sweeter because they shared it.",
+          "hindi_context": "सेब और भी मीठा लगा क्योंकि उन्होंने उसे बाँटा था।"
+        },
+        {
+          "order": 15,
+          "text": "Riya's grandmother watched from the window and smiled.",
+          "hindi_context": "रिया की दादी खिड़की से देख रही थीं और मुस्कुरा रही थीं।"
+        },
+        {
+          "order": 16,
+          "text": "She said, 'A shared apple is the sweetest apple in the world.'",
+          "hindi_context": "उन्होंने कहा, 'बाँटा हुआ सेब दुनिया का सबसे मीठा सेब होता है।'"
+        }
+      ]
+    },
+    {
+      "id": "pass_003",
+      "title": "The Big Green Tree",
+      "image": "🌳",
+      "difficulty": 2,
+      "word_count": 135,
+      "sentences": [
+        {
+          "order": 1,
+          "text": "In the middle of a village stood a very big green tree.",
+          "hindi_context": "एक गाँव के बीच में एक बहुत बड़ा हरा पेड़ खड़ा था।"
+        },
+        {
+          "order": 2,
+          "text": "It was the oldest tree in the whole village.",
+          "hindi_context": "वह पूरे गाँव का सबसे पुराना पेड़ था।"
+        },
+        {
+          "order": 3,
+          "text": "Many animals lived in and around that big tree.",
+          "hindi_context": "उस बड़े पेड़ में और उसके आसपास बहुत से जानवर रहते थे।"
+        },
+        {
+          "order": 4,
+          "text": "A family of birds had a warm nest in the top branches.",
+          "hindi_context": "पक्षियों का एक परिवार ऊपरी शाखाओं में एक गर्म घोंसले में रहता था।"
+        },
+        {
+          "order": 5,
+          "text": "A little squirrel stored nuts in a hole in the trunk.",
+          "hindi_context": "एक छोटी गिलहरी तने में एक छेद में मेवे जमा करती थी।"
+        },
+        {
+          "order": 6,
+          "text": "A green lizard sat on the bark and warmed itself in the sun.",
+          "hindi_context": "एक हरी छिपकली छाल पर बैठकर धूप में खुद को गर्म करती थी।"
+        },
+        {
+          "order": 7,
+          "text": "At night, a sleepy owl opened its big round eyes.",
+          "hindi_context": "रात में एक नींद भरा उल्लू अपनी बड़ी गोल आँखें खोलता था।"
+        },
+        {
+          "order": 8,
+          "text": "Even a family of ants made a tiny home under the roots.",
+          "hindi_context": "यहाँ तक कि चींटियों का एक परिवार जड़ों के नीचे एक छोटा-सा घर बनाता था।"
+        },
+        {
+          "order": 9,
+          "text": "Children from the village came to play under the tree.",
+          "hindi_context": "गाँव के बच्चे पेड़ के नीचे खेलने आते थे।"
+        },
+        {
+          "order": 10,
+          "text": "On hot days, its wide branches gave cool shade.",
+          "hindi_context": "गर्म दिनों में, इसकी चौड़ी शाखाएँ ठंडी छाया देती थीं।"
+        },
+        {
+          "order": 11,
+          "text": "One year, there was very little rain and the ground became dry.",
+          "hindi_context": "एक साल बहुत कम बारिश हुई और जमीन सूख गई।"
+        },
+        {
+          "order": 12,
+          "text": "The animals were worried but the big tree stayed green.",
+          "hindi_context": "जानवर चिंतित थे लेकिन बड़ा पेड़ हरा रहा।"
+        },
+        {
+          "order": 13,
+          "text": "Its deep roots reached water far underground.",
+          "hindi_context": "इसकी गहरी जड़ें जमीन के नीचे दूर तक पानी तक पहुँचती थीं।"
+        },
+        {
+          "order": 14,
+          "text": "The tree fed the animals with its fruits and kept them cool.",
+          "hindi_context": "पेड़ ने अपने फलों से जानवरों को खिलाया और उन्हें ठंडा रखा।"
+        },
+        {
+          "order": 15,
+          "text": "The animals decided to always protect the big green tree.",
+          "hindi_context": "जानवरों ने फैसला किया कि वे हमेशा उस बड़े हरे पेड़ की रक्षा करेंगे।"
+        }
+      ]
+    },
+    {
+      "id": "pass_004",
+      "title": "My School Day",
+      "image": "🏫",
+      "difficulty": 2,
+      "word_count": 148,
+      "sentences": [
+        {
+          "order": 1,
+          "text": "My name is Arjun and I am eight years old.",
+          "hindi_context": "मेरा नाम अर्जुन है और मैं आठ साल का हूँ।"
+        },
+        {
+          "order": 2,
+          "text": "Every day I wake up at six o'clock in the morning.",
+          "hindi_context": "हर दिन मैं सुबह छह बजे उठता हूँ।"
+        },
+        {
+          "order": 3,
+          "text": "I wash my face and brush my teeth.",
+          "hindi_context": "मैं अपना चेहरा धोता हूँ और दाँत साफ करता हूँ।"
+        },
+        {
+          "order": 4,
+          "text": "My mother makes two hot chapatis and one egg for breakfast.",
+          "hindi_context": "मेरी माँ नाश्ते में दो गर्म चपातियाँ और एक अंडा बनाती हैं।"
+        },
+        {
+          "order": 5,
+          "text": "I put five books and three notebooks into my blue school bag.",
+          "hindi_context": "मैं अपने नीले स्कूल बैग में पाँच किताबें और तीन कॉपियाँ डालता हूँ।"
+        },
+        {
+          "order": 6,
+          "text": "I walk to school with my neighbor Meena.",
+          "hindi_context": "मैं अपनी पड़ोसन मीना के साथ स्कूल पैदल जाता हूँ।"
+        },
+        {
+          "order": 7,
+          "text": "Our school has four big classrooms and one large playground.",
+          "hindi_context": "हमारे स्कूल में चार बड़े क्लासरूम और एक बड़ा मैदान है।"
+        },
+        {
+          "order": 8,
+          "text": "The first class is English and I sit in the second row.",
+          "hindi_context": "पहली कक्षा English है और मैं दूसरी पंक्ति में बैठता हूँ।"
+        },
+        {
+          "order": 9,
+          "text": "Our teacher writes ten new words on the board every day.",
+          "hindi_context": "हमारी अध्यापिका हर दिन बोर्ड पर दस नए शब्द लिखती हैं।"
+        },
+        {
+          "order": 10,
+          "text": "At twelve o'clock, we eat lunch together in the classroom.",
+          "hindi_context": "बारह बजे हम सब मिलकर कक्षा में दोपहर का खाना खाते हैं।"
+        },
+        {
+          "order": 11,
+          "text": "My lunchbox has rice, dal, and one sweet mango.",
+          "hindi_context": "मेरे टिफिन में चावल, दाल और एक मीठा आम होता है।"
+        },
+        {
+          "order": 12,
+          "text": "After lunch, we have thirty minutes of free time to play.",
+          "hindi_context": "दोपहर के खाने के बाद, हमें खेलने के लिए तीस मिनट का खाली समय मिलता है।"
+        },
+        {
+          "order": 13,
+          "text": "I play with six friends and we always kick the ball together.",
+          "hindi_context": "मैं छह दोस्तों के साथ खेलता हूँ और हम हमेशा मिलकर गेंद लात मारते हैं।"
+        },
+        {
+          "order": 14,
+          "text": "The last class is Maths and we learn about numbers up to one hundred.",
+          "hindi_context": "अंतिम कक्षा गणित की है और हम एक सौ तक गिनती सीखते हैं।"
+        },
+        {
+          "order": 15,
+          "text": "At three o'clock, the school bell rings and we all go home.",
+          "hindi_context": "तीन बजे स्कूल की घंटी बजती है और हम सब घर चले जाते हैं।"
+        },
+        {
+          "order": 16,
+          "text": "I tell my mother about the two new English words I learned today.",
+          "hindi_context": "मैं अपनी माँ को आज सीखे दो नए English शब्दों के बारे में बताता हूँ।"
+        },
+        {
+          "order": 17,
+          "text": "I love my school and I look forward to every new day.",
+          "hindi_context": "मुझे अपना स्कूल बहुत पसंद है और मैं हर नए दिन का इंतजार करता हूँ।"
+        }
+      ]
+    },
+    {
+      "id": "pass_005",
+      "title": "The Rain and the Rainbow",
+      "image": "🌈",
+      "difficulty": 3,
+      "word_count": 165,
+      "sentences": [
+        {
+          "order": 1,
+          "text": "One afternoon the sky turned dark grey and the wind began to blow.",
+          "hindi_context": "एक दोपहर आकाश गहरा धूसर हो गया और हवा चलने लगी।"
+        },
+        {
+          "order": 2,
+          "text": "Big black clouds gathered over the village like a heavy blanket.",
+          "hindi_context": "गाँव के ऊपर बड़े-बड़े काले बादल एक भारी चादर की तरह इकट्ठे हो गए।"
+        },
+        {
+          "order": 3,
+          "text": "The birds flew quickly into their nests and the cows ran home.",
+          "hindi_context": "पक्षी जल्दी से अपने घोंसलों में उड़ गए और गायें घर की तरफ दौड़ीं।"
+        },
+        {
+          "order": 4,
+          "text": "Little Kavya stood at the window and watched the sky change color.",
+          "hindi_context": "छोटी कव्या खिड़की पर खड़ी होकर आसमान का रंग बदलते देख रही थी।"
+        },
+        {
+          "order": 5,
+          "text": "First came big white drops, then a strong shower of silver rain.",
+          "hindi_context": "पहले बड़ी-बड़ी सफेद बूंदें आईं, फिर चाँदी जैसी बारिश की तेज़ बौछार आई।"
+        },
+        {
+          "order": 6,
+          "text": "The brown dry road turned dark and the green leaves shook with joy.",
+          "hindi_context": "भूरी सूखी सड़क गहरी हो गई और हरी पत्तियाँ खुशी से हिलने लगीं।"
+        },
+        {
+          "order": 7,
+          "text": "Kavya could hear the rain sing on the red tin roof above her.",
+          "hindi_context": "कव्या उसके ऊपर लाल टिन की छत पर बारिश के गाने की आवाज़ सुन सकती थी।"
+        },
+        {
+          "order": 8,
+          "text": "She ran outside in her yellow raincoat and her blue rubber boots.",
+          "hindi_context": "वह अपनी पीली रेनकोट और नीले रबर के जूते पहनकर बाहर दौड़ी।"
+        },
+        {
+          "order": 9,
+          "text": "She jumped into a muddy brown puddle and laughed out loud.",
+          "hindi_context": "वह एक कीचड़ भरे भूरे गड्ढे में कूदी और जोर से हँसी।"
+        },
+        {
+          "order": 10,
+          "text": "The rain fell for a long time and filled the dry pond near the school.",
+          "hindi_context": "बारिश काफी देर तक होती रही और स्कूल के पास का सूखा तालाब भर गया।"
+        },
+        {
+          "order": 11,
+          "text": "Then slowly the grey clouds moved away and the sky turned pale blue.",
+          "hindi_context": "फिर धीरे-धीरे धूसर बादल हट गए और आसमान हल्का नीला हो गया।"
+        },
+        {
+          "order": 12,
+          "text": "The golden sun came out again and the whole world sparkled with light.",
+          "hindi_context": "सुनहरा सूरज फिर से निकल आया और पूरी दुनिया रोशनी से जगमगा उठी।"
+        },
+        {
+          "order": 13,
+          "text": "Kavya looked up and saw a wide rainbow stretching across the sky.",
+          "hindi_context": "कव्या ने ऊपर देखा और आसमान में फैला एक चौड़ा इंद्रधनुष देखा।"
+        },
+        {
+          "order": 14,
+          "text": "It was red, orange, yellow, green, blue, and violet all at once.",
+          "hindi_context": "वह एक साथ लाल, नारंगी, पीला, हरा, नीला और बैंगनी था।"
+        },
+        {
+          "order": 15,
+          "text": "She counted the colors with her fingers — one, two, three, four, five, six.",
+          "hindi_context": "उसने अपनी उँगलियों से रंग गिने — एक, दो, तीन, चार, पाँच, छह।"
+        },
+        {
+          "order": 16,
+          "text": "Her mother came to the door and said, 'A rainbow needs both rain and sun.'",
+          "hindi_context": "उसकी माँ दरवाजे पर आईं और बोलीं, 'इंद्रधनुष के लिए बारिश और सूरज दोनों चाहिए।'"
+        },
+        {
+          "order": 17,
+          "text": "Kavya thought about that and nodded slowly.",
+          "hindi_context": "कव्या ने इस बारे में सोचा और धीरे से सिर हिलाया।"
+        },
+        {
+          "order": 18,
+          "text": "She decided that she would love the rain as much as the sunshine from that day on.",
+          "hindi_context": "उसने फैसला किया कि वह उस दिन से धूप जितनी ही बारिश से भी प्यार करेगी।"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+/* English Tutor — Child-friendly UI styles */
+
+/* ── Global ──────────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Nunito', sans-serif !important;
+}
+
+/* ── Background & page ───────────────────────────────────────────────────── */
+.stApp {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+/* ── Cards ───────────────────────────────────────────────────────────────── */
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    margin-bottom: 16px;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.stButton > button {
+    border-radius: 50px !important;
+    font-family: 'Nunito', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 16px !important;
+    padding: 10px 28px !important;
+    border: none !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.stButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2) !important;
+}
+
+/* Primary action button */
+.btn-primary > button {
+    background: linear-gradient(90deg, #FF6B6B, #FF8E53) !important;
+    color: white !important;
+}
+
+/* ── Progress bar ────────────────────────────────────────────────────────── */
+.stProgress > div > div > div {
+    background: linear-gradient(90deg, #56CCF2, #2F80ED) !important;
+    border-radius: 10px;
+}
+
+/* ── Score display ───────────────────────────────────────────────────────── */
+.score-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0 auto;
+    color: white;
+}
+
+.score-great  { background: linear-gradient(135deg, #56CCF2, #2F80ED); }
+.score-good   { background: linear-gradient(135deg, #6FCF97, #27AE60); }
+.score-ok     { background: linear-gradient(135deg, #F2994A, #F2C94C); }
+.score-try    { background: linear-gradient(135deg, #EB5757, #FF6B6B); }
+
+/* ── Alphabet card ───────────────────────────────────────────────────────── */
+.alphabet-card {
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    border-radius: 24px;
+    padding: 32px;
+    text-align: center;
+    color: white;
+    font-size: 6rem;
+    font-weight: 800;
+    box-shadow: 0 12px 40px rgba(255,107,107,0.4);
+}
+
+/* ── Level badge ─────────────────────────────────────────────────────────── */
+.level-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #F7971E, #FFD200);
+    color: #333;
+    border-radius: 50px;
+    padding: 4px 16px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* ── Hindi hint box ──────────────────────────────────────────────────────── */
+.hindi-hint {
+    background: #FFF3E0;
+    border-left: 4px solid #FF9800;
+    border-radius: 0 12px 12px 0;
+    padding: 12px 16px;
+    font-size: 1rem;
+    color: #E65100;
+}
+
+/* ── Star rating ─────────────────────────────────────────────────────────── */
+.stars { font-size: 2rem; letter-spacing: 4px; }
+
+/* ── Level 2 — Word Card ─────────────────────────────────────────────────── */
+.word-card {
+    background: linear-gradient(135deg, #2193b0, #6dd5ed);
+    border-radius: 24px;
+    padding: 32px;
+    text-align: center;
+    color: white;
+    font-size: 4rem;
+    font-weight: 800;
+    box-shadow: 0 12px 40px rgba(33,147,176,0.4);
+}
+
+/* ── Level 3 — Tier navigation ───────────────────────────────────────────── */
+.tier-btn-active {
+    background: rgba(255,255,255,0.3);
+    border-radius: 12px;
+    padding: 8px 16px;
+    color: white;
+    font-weight: 700;
+    border: 2px solid white;
+}
+.tier-btn-inactive {
+    background: rgba(0,0,0,0.2);
+    border-radius: 12px;
+    padding: 8px 16px;
+    color: rgba(255,255,255,0.6);
+    border: 2px solid transparent;
+}
+
+/* ── Level 4 — Sentence card ─────────────────────────────────────────────── */
+.sentence-card {
+    background: rgba(0,0,0,0.25);
+    border-radius: 20px;
+    padding: 24px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* Word chips */
+.word-chip {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 4px 12px;
+    margin: 4px;
+    font-size: 0.9rem;
+    color: white;
+}
+
+/* ── Level 5 — Story card ────────────────────────────────────────────────── */
+.story-card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 20px;
+    font-size: 1.2rem;
+    color: white;
+    line-height: 1.8;
+    font-family: Georgia, serif;
+}
+
+/* ── Level 6 — Grammar slot ──────────────────────────────────────────────── */
+.grammar-slot {
+    background: rgba(0,0,0,0.2);
+    border: 2px dashed rgba(255,255,255,0.4);
+    border-radius: 12px;
+    padding: 12px 20px;
+    min-width: 120px;
+    text-align: center;
+    color: white;
+    font-size: 1rem;
+}
+.grammar-slot-filled {
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.7);
+}
+
+/* ── Achievement badge ───────────────────────────────────────────────────── */
+.achievement-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    border-radius: 20px;
+    padding: 4px 12px;
+    margin: 4px;
+    font-size: 0.85rem;
+    color: #333;
+    font-weight: 700;
+}
+
+/* ── Conversation bubbles ────────────────────────────────────────────────── */
+.chat-tara {
+    background: rgba(255,255,255,0.15);
+    border-radius: 16px 16px 16px 4px;
+    padding: 12px 16px;
+    margin: 8px 40px 8px 0;
+    color: white;
+}
+.chat-child {
+    background: rgba(76,175,80,0.3);
+    border-radius: 16px 16px 4px 16px;
+    padding: 12px 16px;
+    margin: 8px 0 8px 40px;
+    color: white;
+}
+
+/* ── XP display ──────────────────────────────────────────────────────────── */
+.xp-display {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #FFD700;
+    text-align: center;
+}
+.streak-display {
+    font-size: 1.2rem;
+    color: #FF9800;
+    font-weight: 700;
+}
