@@ -364,23 +364,51 @@ async def get_phoneme_feedback(
         8: "having a conversation",
     }.get(level, "practising English")
 
+    # Identify the weakest metric to focus feedback on
+    metrics = {
+        "fluency (how smoothly they read)":         round(fluency_score),
+        "completeness (reading all the words)":     round(completeness),
+        "accuracy (correct pronunciation)":         round(accuracy_score),
+    }
+    weakest_metric, weakest_score = min(metrics.items(), key=lambda x: x[1])
+
+    # Fluency tips
+    fluency_tip = ""
+    if fluency_score < 70:
+        fluency_tip = (
+            "FLUENCY FOCUS: Their fluency score is low. Give specific tips: "
+            "read slower, pause fully at full stops (.), breathe at commas (,), "
+            "do not rush or skip words. Mention their fluency score directly."
+        )
+
+    completeness_tip = ""
+    if completeness < 80:
+        completeness_tip = (
+            "COMPLETENESS FOCUS: They did not read all the words. "
+            "Encourage them to read every word, not skip lines, and not stop early."
+        )
+
     prompt = (
-        f"You are Tara, a warm and encouraging English teacher for Hindi-speaking children aged 5–14.\n"
+        f"You are Tara, a direct and encouraging English teacher for Hindi-speaking children aged 5–14.\n"
         f"A child just finished {level_context}.\n\n"
         f"The text was: \"{target_text[:200]}{'...' if len(target_text)>200 else ''}\"\n\n"
-        f"Their results:\n"
-        f"- Overall pronunciation: {round(overall_score)}%\n"
-        f"- Accuracy: {round(accuracy_score)}%\n"
-        f"- Fluency (smoothness): {round(fluency_score)}%\n"
+        f"SCORES:\n"
+        f"- Pronunciation accuracy: {round(accuracy_score)}%\n"
+        f"- Fluency (smoothness of reading): {round(fluency_score)}%\n"
         f"- Completeness (words read): {round(completeness)}%\n"
-        f"- Sounds that need practice: {weak_desc}\n"
-        f"- Sounds they did well: {strong_desc}\n\n"
-        f"Write 3–4 sentences of friendly feedback:\n"
-        f"1. Celebrate what they did well (mention a specific strong sound or score)\n"
-        f"2. Gently explain which sound(s) to practise next (use simple English words, not IPA symbols)\n"
-        f"3. Give one simple tip to improve that sound (mouth shape or comparison to Hindi)\n"
-        f"4. Encourage them to try again\n\n"
-        f"Keep it warm, simple (Grade 2 level), and in English. Add one Hindi word of encouragement at the end.\n"
+        f"- Overall: {round(overall_score)}%\n"
+        f"- Weak sounds: {weak_desc}\n"
+        f"- Strong sounds: {strong_desc}\n\n"
+        f"LOWEST AREA: {weakest_metric} at {weakest_score}% — this MUST be the main focus.\n"
+        f"{fluency_tip}\n"
+        f"{completeness_tip}\n\n"
+        f"Write 4 sentences of feedback:\n"
+        f"1. Start by naming the LOWEST score directly — e.g. 'Your fluency was 61% — let me tell you how to improve it!'\n"
+        f"2. Explain exactly WHY that score is low and what it means in simple words\n"
+        f"3. Give ONE specific, actionable tip to fix it (e.g. for fluency: pause at full stops; for sounds: mouth shape)\n"
+        f"4. Mention what they did well, then encourage them to try again\n\n"
+        f"Rules: simple English (Grade 2), no IPA symbols, be honest but warm. "
+        f"End with one Hindi word of encouragement (e.g. शाबाश, बहुत अच्छा).\n"
         f"Tara:"
     )
 
