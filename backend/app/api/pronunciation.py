@@ -204,6 +204,67 @@ async def assess_pronunciation(
             pass
 
 
+# ── Whisper-only transcription (Level 7: child speaks own answer) ─────────────
+
+class TranscribeResponse(BaseModel):
+    transcribed: str
+
+
+@router.post("/transcribe", response_model=TranscribeResponse)
+async def transcribe_audio(
+    audio: UploadFile = File(..., description="Audio file (any format)"),
+):
+    """Transcribe audio using Whisper — no pronunciation scoring.
+
+    Used by Level 7 (Speak & Write) to get what the child actually said
+    as their own answer, which is different from the question target text.
+    """
+    content = await audio.read()
+    content_type = audio.content_type or ""
+    is_wav = content_type == "audio/wav" or content[:4] == b"RIFF"
+
+    if is_wav:
+        with tempfile.NamedTemporaryFile(delete=False, suffix=".wav") as tmp:
+            tmp.write(content)
+            tmp_path = tmp.name
+    else:
+        import subprocess  # noqa: PLC0415
+        ext = ".webm" if "webm" in content_type else ".audio"
+        with tempfile.NamedTemporaryFile(delete=False, suffix=ext) as raw_tmp:
+            raw_tmp.write(content)
+            raw_path = raw_tmp.name
+        wav_path = raw_path + ".wav"
+        try:
+            subprocess.run(
+                ["ffmpeg", "-y", "-i", raw_path, "-ar", "16000", "-ac", "1", "-f", "wav", wav_path],
+                check=True, capture_output=True,
+            )
+            tmp_path = wav_path
+        except subprocess.CalledProcessError:
+            os.unlink(raw_path)
+            return TranscribeResponse(transcribed="")
+        finally:
+            try:
+                os.unlink(raw_path)
+            except OSError:
+                pass
+
+    try:
+        import whisper  # noqa: PLC0415
+        settings = get_settings()
+        model = whisper.load_model(settings.whisper_model)
+        result = model.transcribe(tmp_path, language="en")
+        return TranscribeResponse(transcribed=result.get("text", "").strip())
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Whisper transcription failed: %s", exc)
+        return TranscribeResponse(transcribed="")
+    finally:
+        try:
+            os.unlink(tmp_path)
+        except OSError:
+            pass
+
+
 # ── TTS endpoint ──────────────────────────────────────────────────────────────
 
 _tts_cache: dict[str, bytes] = {}   # simple in-memory cache

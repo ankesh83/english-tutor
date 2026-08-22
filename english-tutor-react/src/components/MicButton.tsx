@@ -6,7 +6,7 @@ import { assessPronunciation, AssessResult } from '../api/client'
 interface Props {
   targetText: string
   level: number
-  onScore: (result: AssessResult) => void
+  onScore: (result: AssessResult, audioBlob?: Blob) => void
 }
 
 type Stage = 'idle' | 'recording' | 'review' | 'scoring'
@@ -56,10 +56,11 @@ export default function MicButton({ targetText, level, onScore }: Props) {
       user?.user_id ?? null,
       token ?? null,
     )
+    const capturedBlob = blobRef.current  // capture before clearing
     setStage('idle')
     blobRef.current = null
     if (urlRef.current) { URL.revokeObjectURL(urlRef.current); urlRef.current = null }
-    if (result) onScore(result)
+    if (result) onScore(result, capturedBlob ?? undefined)
     else setError('⚠️ Scoring failed. Check the backend is running and try again.')
   }
 

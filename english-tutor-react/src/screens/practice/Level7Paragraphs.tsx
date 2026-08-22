@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { getCurriculumLevel, CurriculumItem, AssessResult, getLLMFeedback, askFollowup } from '../../api/client'
-// AssessResult imported above — used to pass phoneme data to AI feedback
+import { getCurriculumLevel, CurriculumItem, AssessResult, getLLMFeedback, askFollowup, transcribeAudio } from '../../api/client'
 import { useAuthContext } from '../../context/AuthContext'
 import MicButton from '../../components/MicButton'
 import HearButton from '../../components/HearButton'
@@ -125,9 +124,23 @@ function AIFeedbackSection({ prompt, transcribed, scoreResult }: { prompt: strin
 function PromptCard({ item, index }: { item: CurriculumItem; index: number }) {
   const [expanded, setExpanded] = useState(false)
   const [scoreResult, setScoreResult] = useState<AssessResult | null>(null)
+  const [actualAnswer, setActualAnswer] = useState<string>('')   // Whisper transcription of child's real answer
   const [micKey, setMicKey] = useState(0)
 
-  const handleRetry = () => { setScoreResult(null); setMicKey(k => k + 1) }
+  const handleRetry = () => { setScoreResult(null); setActualAnswer(''); setMicKey(k => k + 1) }
+
+  // Called by MicButton with both the score result AND the raw audio blob
+  const handleScore = (result: AssessResult, audioBlob?: Blob) => {
+    setScoreResult(result)
+    // Transcribe the child's actual answer using Whisper (independent of pronunciation scoring)
+    if (audioBlob) {
+      transcribeAudio(audioBlob).then(text => {
+        setActualAnswer(text || result.transcribed || 'The child spoke an answer.')
+      })
+    } else {
+      setActualAnswer(result.transcribed || 'The child spoke an answer.')
+    }
+  }
 
   return (
     <div style={{
@@ -161,13 +174,13 @@ function PromptCard({ item, index }: { item: CurriculumItem; index: number }) {
           <HearButton text={item.text} mode="slow" label="🔊 Hear the question" style={{ marginBottom: 10 }} />
 
           {!scoreResult ? (
-            <MicButton key={micKey} targetText={item.text} level={7} onScore={setScoreResult} />
+            <MicButton key={micKey} targetText={item.text} level={7} onScore={handleScore} />
           ) : (
             <div>
               <ScoreCard result={scoreResult} onRetry={handleRetry} />
               <AIFeedbackSection
                 prompt={item.text}
-                transcribed={scoreResult.transcribed || 'The child spoke but the text was unclear.'}
+                transcribed={actualAnswer || scoreResult.transcribed || 'The child spoke an answer.'}
                 scoreResult={scoreResult}
               />
             </div>

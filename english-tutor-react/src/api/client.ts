@@ -346,6 +346,19 @@ export async function assessPronunciation(
   }
 }
 
+export async function transcribeAudio(audioBlob: Blob): Promise<string> {
+  try {
+    const form = new FormData();
+    form.append('audio', audioBlob, 'recording.wav');
+    const res = await fetch(base('/pronunciation/transcribe'), { method: 'POST', body: form });
+    if (!res.ok) return '';
+    const data = await res.json();
+    return data.transcribed ?? '';
+  } catch {
+    return '';
+  }
+}
+
 export async function getTTSAudio(
   text: string,
   mode: 'normal' | 'slow' | 'syllable' = 'normal',
