@@ -69,6 +69,10 @@ services:
       - quota_state:/app/quota
       # Audio recordings (user pronunciation data)
       - audio_data:/app/recordings
+    # Seed DB then start server (postgres healthcheck already guarantees DB is ready)
+    command: >
+      sh -c "python /app/scripts/setup_db.py &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
     depends_on:
       postgres:
         condition: service_healthy
