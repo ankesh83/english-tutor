@@ -8,17 +8,15 @@
 #
 # Quickstart (local):
 #   cp .env.example .env          # fill in AZURE_SPEECH_KEY and SECRET_KEY
-#   docker compose up -d
+#   docker compose up -d          # starts postgres + backend + frontend + ollama
 #   open http://localhost:3000
+#
+# Ollama model is pulled automatically on first start (set OLLAMA_MODEL in .env)
 #
 # Expose to internet via Tailscale (only ONE port needed):
 #   docker compose up -d
 #   sudo tailscale funnel 3000
 #   tailscale funnel status       # → https://your-mac.tail1234.ts.net
-#
-# With local LLM (Ollama):
-#   docker compose --profile local-llm up -d
-#   docker exec et-ollama ollama pull llama3.1:8b
 
 services:
 
@@ -111,9 +109,10 @@ services:
     networks:
       - et-net
 
-  # ── Ollama (optional local LLM for Tara feedback) ────────────────────────────
-  # Start with: docker compose --profile local-llm up -d
-  # Pull model: docker exec et-ollama ollama pull llama3.1:8b
+  # ── Ollama (LLM for Tara feedback — starts automatically) ───────────────────
+  # Model is pulled on first start. Change OLLAMA_MODEL in .env to switch models.
+  # Current default: qwen3.5:4b (fast, good quality)
+  # First start takes time to download the model (~2-4GB depending on model).
   ollama:
     image: ollama/ollama:latest
     container_name: et-ollama
@@ -121,8 +120,15 @@ services:
       - "11434:11434"
     volumes:
       - ollama_models:/root/.ollama
-    profiles:
-      - local-llm
+    # Auto-pull the model on startup (no-op if already downloaded)
+    entrypoint: ["/bin/sh", "-c"]
+    command: >
+      "ollama serve &
+       sleep 5 &&
+       ollama pull ${OLLAMA_MODEL:-qwen3.5:4b} &&
+       wait"
+    environment:
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:4b}
     restart: unless-stopped
     networks:
       - et-net
