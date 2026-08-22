@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { getCurriculumLevel, CurriculumItem, AssessResult, getLLMFeedback, askFollowup } from '../../api/client'
+// AssessResult imported above — used to pass phoneme data to AI feedback
 import { useAuthContext } from '../../context/AuthContext'
 import MicButton from '../../components/MicButton'
 import HearButton from '../../components/HearButton'
@@ -82,7 +83,7 @@ function TaraChat({ initialFeedback }: { initialFeedback: string }) {
 }
 
 // ── AI Feedback button → chat ─────────────────────────────────────────────────
-function AIFeedbackSection({ prompt, transcribed }: { prompt: string; transcribed: string }) {
+function AIFeedbackSection({ prompt, transcribed, scoreResult }: { prompt: string; transcribed: string; scoreResult: AssessResult }) {
   const [feedback, setFeedback] = useState<string | null>(null)
   const [loading, setLoading]   = useState(false)
   const [asked, setAsked]       = useState(false)
@@ -90,7 +91,8 @@ function AIFeedbackSection({ prompt, transcribed }: { prompt: string; transcribe
   const handleAsk = () => {
     setAsked(true)
     setLoading(true)
-    getLLMFeedback(prompt, transcribed, 7).then(res => {
+    // Pass full scoreResult so backend gets phoneme + grammar + content all at once
+    getLLMFeedback(prompt, transcribed, 7, scoreResult).then(res => {
       setFeedback(res?.feedback ?? null)
       setLoading(false)
     })
@@ -166,6 +168,7 @@ function PromptCard({ item, index }: { item: CurriculumItem; index: number }) {
               <AIFeedbackSection
                 prompt={item.text}
                 transcribed={scoreResult.transcribed || 'The child spoke but the text was unclear.'}
+                scoreResult={scoreResult}
               />
             </div>
           )}

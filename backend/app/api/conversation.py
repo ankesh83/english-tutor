@@ -285,21 +285,48 @@ async def get_llm_feedback(
     prompt: str = Form(...),
     user_answer: str = Form(...),
     level: int = Form(7),
+    overall_score: float = Form(0),
+    accuracy_score: float = Form(0),
+    fluency_score: float = Form(0),
+    completeness: float = Form(0),
+    weak_sounds: str = Form("[]"),
+    strong_sounds: str = Form("[]"),
 ) -> FeedbackResponse:
-    """Get LLM content feedback on a user's spoken answer (Level 7 Speak & Write).
+    """Evaluate Level 7 answer on pronunciation, grammar, and content using phoneme data."""
+    try:
+        weak_list   = json.loads(weak_sounds)
+        strong_list = json.loads(strong_sounds)
+    except (json.JSONDecodeError, TypeError):
+        weak_list, strong_list = [], []
 
-    Given the question/prompt and what the user said, returns 2-3 sentence
-    feedback on content quality, vocabulary, and encouragement — not pronunciation.
-    """
+    weak_desc   = ", ".join(f'"{p.get("phoneme","?")}\" ({round(p.get("score",0))}%)' for p in weak_list[:4]) or "none"
+    strong_desc = ", ".join(f'"{p.get("phoneme","?")}\"' for p in strong_list[:3]) or "none"
+
+    has_scores = overall_score > 0
+
+    pronunciation_section = ""
+    if has_scores:
+        pronunciation_section = (
+            f"\nPRONUNCIATION DATA:\n"
+            f"- Accuracy: {round(accuracy_score)}%\n"
+            f"- Fluency: {round(fluency_score)}%\n"
+            f"- Completeness: {round(completeness)}%\n"
+            f"- Sounds needing practice: {weak_desc}\n"
+            f"- Sounds done well: {strong_desc}\n"
+        )
+
     feedback_prompt = (
-        f"You are Tara, a friendly English teacher for Hindi-speaking children aged 5-14.\n"
-        f"The child was asked: \"{prompt}\"\n"
-        f"The child answered: \"{user_answer}\"\n\n"
-        f"Give 2-3 short sentences of warm, encouraging feedback on:\n"
-        f"1. Whether they answered the question (content)\n"
-        f"2. One specific vocabulary or grammar suggestion if needed\n"
-        f"3. Encouragement to keep going\n"
-        f"Keep it simple — Grade 2 reading level. Do NOT comment on pronunciation.\n"
+        f"You are Tara, a friendly and direct English teacher for Hindi-speaking children aged 5–14.\n\n"
+        f"QUESTION asked to child: \"{prompt}\"\n"
+        f"CHILD ANSWERED: \"{user_answer}\"\n"
+        f"{pronunciation_section}\n"
+        f"Give feedback in exactly 3 clear sections:\n\n"
+        f"1. 📝 CONTENT: Did they answer the question correctly? What did they get right or miss? "
+        f"Give a specific grammar correction if there is one (e.g. wrong tense, missing word).\n\n"
+        f"2. 🗣️ PRONUNCIATION: {'Name the weakest sound from the data and give a simple tip to fix it.' if has_scores else 'Encourage them to speak clearly and slowly.'}\n\n"
+        f"3. ⭐ ENCOURAGEMENT: One warm sentence to keep them going.\n\n"
+        f"Rules: simple English (Grade 2), honest but kind, total response under 6 sentences. "
+        f"Use emojis for each section heading. End with one Hindi word (शाबाश or बहुत अच्छा).\n"
         f"Tara:"
     )
 

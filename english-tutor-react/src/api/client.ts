@@ -272,12 +272,23 @@ export async function getLLMFeedback(
   prompt: string,
   userAnswer: string,
   level = 7,
+  scoreResult?: AssessResult | null,
 ): Promise<{ feedback: string; llm_available: boolean } | null> {
   try {
     const form = new FormData();
     form.append('prompt', prompt);
     form.append('user_answer', userAnswer);
     form.append('level', String(level));
+    if (scoreResult) {
+      const weak   = (scoreResult.phoneme_detail ?? []).filter(p => p.score < 80);
+      const strong = (scoreResult.phoneme_detail ?? []).filter(p => p.score >= 80);
+      form.append('overall_score',  String(scoreResult.phoneme_score));
+      form.append('accuracy_score', String(scoreResult.accuracy_score ?? scoreResult.phoneme_score));
+      form.append('fluency_score',  String(scoreResult.fluency_score  ?? 0));
+      form.append('completeness',   String(scoreResult.completeness   ?? 0));
+      form.append('weak_sounds',    JSON.stringify(weak));
+      form.append('strong_sounds',  JSON.stringify(strong));
+    }
     const res = await fetch(base('/conversation/feedback'), { method: 'POST', body: form });
     return res.ok ? res.json() : null;
   } catch {
