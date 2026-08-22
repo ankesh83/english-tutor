@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react'
-import { getStories, Story, AssessResult, getPhonemeFeedback } from '../../api/client'
+import React, { useEffect, useRef, useState } from 'react'
+import { getStories, Story, AssessResult, getPhonemeFeedback, askFollowup } from '../../api/client'
 import MicButton from '../../components/MicButton'
 import HearButton from '../../components/HearButton'
 import ScoreCard from '../../components/ScoreCard'
@@ -44,13 +44,99 @@ function TaraFeedbackBox({ targetText, result }: { targetText: string; result: A
 
   if (!feedback) return null
 
+  return <TaraChat initialFeedback={feedback} />
+}
+
+// ── Follow-up chat thread ────────────────────────────────────────────────────
+interface ChatMessage { role: 'tara' | 'user'; text: string }
+
+function TaraChat({ initialFeedback }: { initialFeedback: string }) {
+  const [messages, setMessages] = useState<ChatMessage[]>([
+    { role: 'tara', text: initialFeedback },
+  ])
+  const [input, setInput]       = useState('')
+  const [sending, setSending]   = useState(false)
+  const bottomRef               = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [messages])
+
+  const handleSend = async () => {
+    const q = input.trim()
+    if (!q || sending) return
+    setInput('')
+    setMessages(prev => [...prev, { role: 'user', text: q }])
+    setSending(true)
+    const answer = await askFollowup(initialFeedback, q)
+    setSending(false)
+    setMessages(prev => [...prev, { role: 'tara', text: answer ?? 'Sorry, I could not answer right now. Try again!' }])
+  }
+
+  const handleKey = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend() }
+  }
+
   return (
-    <div style={{ background: 'rgba(86,204,242,0.1)', border: '1px solid rgba(86,204,242,0.3)', borderRadius: 12, padding: '14px 16px', marginBottom: 14 }}>
-      <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#56CCF2', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>
-        🤖 Tara's AI Feedback
+    <div style={{ background: 'rgba(86,204,242,0.08)', border: '1px solid rgba(86,204,242,0.3)', borderRadius: 14, marginBottom: 14, overflow: 'hidden' }}>
+      {/* Header */}
+      <div style={{ padding: '10px 16px', borderBottom: '1px solid rgba(86,204,242,0.15)', display: 'flex', alignItems: 'center', gap: 8 }}>
+        <span style={{ fontSize: '1.1rem' }}>🤖</span>
+        <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#56CCF2', textTransform: 'uppercase', letterSpacing: 1 }}>Tara's AI Feedback</span>
+        <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.35)', marginLeft: 'auto' }}>Ask follow-up questions below</span>
       </div>
-      <div style={{ fontSize: '0.92rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.92)' }}>
-        {feedback}
+
+      {/* Chat messages */}
+      <div style={{ padding: '12px 14px', maxHeight: 320, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 10 }}>
+        {messages.map((msg, i) => (
+          <div key={i} style={{ display: 'flex', justifyContent: msg.role === 'tara' ? 'flex-start' : 'flex-end' }}>
+            <div style={{
+              maxWidth: '88%', borderRadius: 12, padding: '9px 13px', fontSize: '0.9rem', lineHeight: 1.6,
+              background: msg.role === 'tara' ? 'rgba(86,204,242,0.12)' : 'rgba(102,126,234,0.25)',
+              border: msg.role === 'tara' ? '1px solid rgba(86,204,242,0.2)' : '1px solid rgba(102,126,234,0.3)',
+              color: 'rgba(255,255,255,0.92)',
+            }}>
+              {msg.role === 'tara' && <div style={{ fontSize: '0.68rem', color: '#56CCF2', fontWeight: 700, marginBottom: 4 }}>🤖 Tara</div>}
+              {msg.text}
+            </div>
+          </div>
+        ))}
+        {sending && (
+          <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
+            <div style={{ background: 'rgba(86,204,242,0.1)', borderRadius: 12, padding: '9px 13px', fontSize: '0.85rem', color: 'rgba(255,255,255,0.5)' }}>
+              🤖 Tara is thinking…
+            </div>
+          </div>
+        )}
+        <div ref={bottomRef} />
+      </div>
+
+      {/* Input */}
+      <div style={{ padding: '10px 12px', borderTop: '1px solid rgba(86,204,242,0.15)', display: 'flex', gap: 8 }}>
+        <input
+          value={input}
+          onChange={e => setInput(e.target.value)}
+          onKeyDown={handleKey}
+          placeholder="Ask Tara anything… e.g. 'How do I say the r sound?'"
+          disabled={sending}
+          style={{
+            flex: 1, background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.15)',
+            borderRadius: 10, padding: '9px 12px', color: 'white', fontSize: '0.88rem',
+            outline: 'none',
+          }}
+        />
+        <button
+          onClick={handleSend}
+          disabled={!input.trim() || sending}
+          style={{
+            padding: '9px 16px', borderRadius: 10, border: 'none', fontWeight: 700, fontSize: '0.88rem',
+            background: input.trim() && !sending ? 'linear-gradient(135deg,#56CCF2,#2F80ED)' : 'rgba(255,255,255,0.1)',
+            color: input.trim() && !sending ? 'white' : 'rgba(255,255,255,0.3)',
+            cursor: input.trim() && !sending ? 'pointer' : 'not-allowed',
+          }}
+        >
+          Send
+        </button>
       </div>
     </div>
   )

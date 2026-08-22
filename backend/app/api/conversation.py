@@ -131,7 +131,7 @@ def _call_llm(prompt: str) -> str:
         response = httpx.post(
             f"{settings.ollama_base_url}/api/generate",
             json={"model": settings.ollama_model, "prompt": prompt, "stream": False},
-            timeout=20,
+            timeout=90,  # llama3.1:8b needs up to 60s for longer prompts
         )
         response.raise_for_status()
         text = response.json().get("response", "").strip()
@@ -295,6 +295,33 @@ async def get_llm_feedback(
     llm_available = feedback != "That is wonderful! Keep going — you are doing great! What would you like to say next?"
 
     return FeedbackResponse(feedback=feedback, llm_available=llm_available)
+
+
+class FollowupResponse(BaseModel):
+    answer: str
+
+
+@router.post("/followup", response_model=FollowupResponse)
+async def followup_question(
+    context: str = Form(...),   # Tara's initial feedback
+    question: str = Form(...),  # Child's follow-up question
+) -> FollowupResponse:
+    """Answer a follow-up question from the child about Tara's feedback.
+
+    Maintains context of what Tara said and gives a focused, child-friendly answer.
+    """
+    prompt = (
+        f"You are Tara, a friendly English teacher for Hindi-speaking children aged 5–14.\n"
+        f"You already gave this feedback to the child:\n"
+        f"\"{context}\"\n\n"
+        f"The child is now asking: \"{question}\"\n\n"
+        f"Answer clearly and warmly in 2–3 sentences. Use simple English (Grade 2 level).\n"
+        f"If they ask about a specific sound, give a mouth-shape tip or compare to a Hindi sound.\n"
+        f"If they ask for an example word, give one they would know.\n"
+        f"Tara:"
+    )
+    answer = _call_llm(prompt)
+    return FollowupResponse(answer=answer)
 
 
 @router.post("/phoneme-feedback", response_model=FeedbackResponse)

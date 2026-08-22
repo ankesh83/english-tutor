@@ -227,6 +227,23 @@ export async function getGrammarRules(): Promise<GrammarRule[]> {
   return res.ok ? res.json() : [];
 }
 
+export async function askFollowup(
+  context: string,
+  question: string,
+): Promise<string | null> {
+  try {
+    const form = new FormData()
+    form.append('context', context)
+    form.append('question', question)
+    const res = await fetch(base('/conversation/followup'), { method: 'POST', body: form })
+    if (!res.ok) return null
+    const data = await res.json()
+    return data.answer ?? null
+  } catch {
+    return null
+  }
+}
+
 export async function getPhonemeFeedback(
   targetText: string,
   result: AssessResult,
