@@ -98,17 +98,29 @@ def _build_conversation_prompt(
     history: list[dict],
     user_turn: str,
 ) -> str:
-    """Build a prompt for Tara that includes scenario context and history."""
+    """Build an engaging conversation prompt for Tara."""
     persona = scenario.get("persona", _DEFAULT_PERSONA)
     context = scenario.get("context", "")
+    title   = scenario.get("title", "General Conversation")
 
-    lines = [f"{persona}"]
-    if context:
-        lines.append(f"Scenario: {context}")
-    lines.append("")
+    lines = [
+        f"You are Tara, a lively and curious English-speaking friend talking to a Hindi-speaking child aged 5–14.",
+        f"Scenario: {title}. {context}",
+        "",
+        f"RULES — follow all of them:",
+        f"1. Always react specifically to what the child JUST said — mention their words back.",
+        f"2. Keep your reply SHORT (2–3 sentences max).",
+        f"3. ALWAYS end with a question to keep the conversation going. Never end without a question.",
+        f"4. Be warm, natural, and curious — like a real friend, not a teacher giving a lecture.",
+        f"5. If the child gives a short or unclear answer, gently ask them to say more: 'Tell me more!' or 'What do you mean?'",
+        f"6. Match their energy — if they're excited, be excited back.",
+        f"7. Use simple English (Grade 2 level). One Hindi word occasionally is fine.",
+        f"8. Never repeat yourself or say the same question twice.",
+        "",
+    ]
 
     for turn in history:
-        role = turn.get("role", "user")
+        role    = turn.get("role", "user")
         content = turn.get("content", "")
         if role == "user":
             lines.append(f"Child: {content}")
@@ -116,7 +128,7 @@ def _build_conversation_prompt(
             lines.append(f"Tara: {content}")
 
     lines.append(f"Child: {user_turn}")
-    lines.append("Tara:")
+    lines.append("Tara (react to what child said, then ask ONE question):")
     return "\n".join(lines)
 
 

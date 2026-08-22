@@ -1,55 +1,126 @@
-import React, { useEffect, useState } from 'react'
-import { getCurriculumLevel, CurriculumItem, AssessResult, getLLMFeedback } from '../../api/client'
+import React, { useEffect, useRef, useState } from 'react'
+import { getCurriculumLevel, CurriculumItem, AssessResult, getLLMFeedback, askFollowup } from '../../api/client'
 import { useAuthContext } from '../../context/AuthContext'
 import MicButton from '../../components/MicButton'
 import HearButton from '../../components/HearButton'
 import ScoreCard from '../../components/ScoreCard'
 
-interface LLMFeedbackBoxProps {
-  prompt: string
-  transcribed: string
-}
+// ── Follow-up chat with Tara (reused from Level 5) ────────────────────────────
+interface ChatMessage { role: 'tara' | 'user'; text: string }
 
-function LLMFeedbackBox({ prompt, transcribed }: LLMFeedbackBoxProps) {
-  const [feedback, setFeedback] = useState<string | null>(null)
-  const [loading, setLoading] = useState(true)
+function TaraChat({ initialFeedback }: { initialFeedback: string }) {
+  const [messages, setMessages] = useState<ChatMessage[]>([{ role: 'tara', text: initialFeedback }])
+  const [input, setInput]       = useState('')
+  const [sending, setSending]   = useState(false)
+  const bottomRef               = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    if (!transcribed) { setLoading(false); return }
-    getLLMFeedback(prompt, transcribed, 7).then(res => {
-      setFeedback(res?.feedback ?? null)
-      setLoading(false)
-    })
-  }, [prompt, transcribed])
+  useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: 'smooth' }) }, [messages])
 
-  if (loading) {
-    return (
-      <div style={{ background: 'rgba(118,75,162,0.15)', borderRadius: 12, padding: '12px 16px', marginTop: 14, fontSize: '0.9rem', color: 'rgba(255,255,255,0.6)' }}>
-        🤖 Tara is reading your answer…
-      </div>
-    )
+  const handleSend = async () => {
+    const q = input.trim()
+    if (!q || sending) return
+    setInput('')
+    setMessages(prev => [...prev, { role: 'user', text: q }])
+    setSending(true)
+    const answer = await askFollowup(initialFeedback, q)
+    setSending(false)
+    setMessages(prev => [...prev, { role: 'tara', text: answer ?? 'Sorry, I could not answer right now. Try again!' }])
   }
 
-  if (!feedback) return null
-
   return (
-    <div style={{ background: 'rgba(118,75,162,0.2)', border: '1px solid rgba(118,75,162,0.4)', borderRadius: 12, padding: '14px 16px', marginTop: 14 }}>
-      <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#BB6BD9', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>
-        🤖 Tara's Feedback on your answer
+    <div style={{ background: 'rgba(86,204,242,0.08)', border: '1px solid rgba(86,204,242,0.3)', borderRadius: 14, marginTop: 14, overflow: 'hidden' }}>
+      <div style={{ padding: '10px 16px', borderBottom: '1px solid rgba(86,204,242,0.15)', display: 'flex', alignItems: 'center', gap: 8 }}>
+        <span>🤖</span>
+        <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#56CCF2', textTransform: 'uppercase', letterSpacing: 1 }}>Tara's AI Feedback</span>
+        <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.35)', marginLeft: 'auto' }}>Ask follow-up questions</span>
       </div>
-      <div style={{ fontSize: '0.92rem', lineHeight: 1.6, color: 'rgba(255,255,255,0.9)' }}>
-        {feedback}
+      <div style={{ padding: '12px 14px', maxHeight: 260, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 10 }}>
+        {messages.map((msg, i) => (
+          <div key={i} style={{ display: 'flex', justifyContent: msg.role === 'tara' ? 'flex-start' : 'flex-end' }}>
+            <div style={{
+              maxWidth: '88%', borderRadius: 12, padding: '9px 13px', fontSize: '0.88rem', lineHeight: 1.6,
+              background: msg.role === 'tara' ? 'rgba(86,204,242,0.12)' : 'rgba(102,126,234,0.25)',
+              border: msg.role === 'tara' ? '1px solid rgba(86,204,242,0.2)' : '1px solid rgba(102,126,234,0.3)',
+              color: 'rgba(255,255,255,0.92)',
+            }}>
+              {msg.role === 'tara' && <div style={{ fontSize: '0.68rem', color: '#56CCF2', fontWeight: 700, marginBottom: 4 }}>🤖 Tara</div>}
+              {msg.text}
+            </div>
+          </div>
+        ))}
+        {sending && (
+          <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
+            <div style={{ background: 'rgba(86,204,242,0.1)', borderRadius: 12, padding: '9px 13px', fontSize: '0.85rem', color: 'rgba(255,255,255,0.5)' }}>
+              🤖 Tara is thinking…
+            </div>
+          </div>
+        )}
+        <div ref={bottomRef} />
+      </div>
+      <div style={{ padding: '10px 12px', borderTop: '1px solid rgba(86,204,242,0.15)', display: 'flex', gap: 8 }}>
+        <input
+          value={input}
+          onChange={e => setInput(e.target.value)}
+          onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend() } }}
+          placeholder="Ask Tara anything about your answer…"
+          disabled={sending}
+          style={{ flex: 1, background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 10, padding: '9px 12px', color: 'white', fontSize: '0.88rem', outline: 'none' }}
+        />
+        <button
+          onClick={handleSend}
+          disabled={!input.trim() || sending}
+          style={{
+            padding: '9px 16px', borderRadius: 10, border: 'none', fontWeight: 700, fontSize: '0.88rem',
+            background: input.trim() && !sending ? 'linear-gradient(135deg,#56CCF2,#2F80ED)' : 'rgba(255,255,255,0.1)',
+            color: input.trim() && !sending ? 'white' : 'rgba(255,255,255,0.3)',
+            cursor: input.trim() && !sending ? 'pointer' : 'not-allowed',
+          }}
+        >Send</button>
       </div>
     </div>
   )
 }
 
-interface PromptCardProps {
-  item: CurriculumItem
-  index: number
+// ── AI Feedback button → chat ─────────────────────────────────────────────────
+function AIFeedbackSection({ prompt, transcribed }: { prompt: string; transcribed: string }) {
+  const [feedback, setFeedback] = useState<string | null>(null)
+  const [loading, setLoading]   = useState(false)
+  const [asked, setAsked]       = useState(false)
+
+  const handleAsk = () => {
+    setAsked(true)
+    setLoading(true)
+    getLLMFeedback(prompt, transcribed, 7).then(res => {
+      setFeedback(res?.feedback ?? null)
+      setLoading(false)
+    })
+  }
+
+  if (!asked) return (
+    <button
+      onClick={handleAsk}
+      style={{
+        width: '100%', padding: '12px 0', marginTop: 12, borderRadius: 12,
+        border: '1.5px solid rgba(86,204,242,0.5)', background: 'rgba(86,204,242,0.1)',
+        color: '#56CCF2', fontWeight: 700, fontSize: '0.95rem', cursor: 'pointer',
+      }}
+    >
+      🤖 Ask Tara for AI Feedback on my answer
+    </button>
+  )
+
+  if (loading) return (
+    <div style={{ marginTop: 12, background: 'rgba(86,204,242,0.1)', borderRadius: 12, padding: '12px 16px', color: 'rgba(255,255,255,0.6)', fontSize: '0.9rem' }}>
+      🤖 Tara is reading your answer…
+    </div>
+  )
+
+  if (!feedback) return null
+  return <TaraChat initialFeedback={feedback} />
 }
 
-function PromptCard({ item, index }: PromptCardProps) {
+// ── Prompt card ───────────────────────────────────────────────────────────────
+function PromptCard({ item, index }: { item: CurriculumItem; index: number }) {
   const [expanded, setExpanded] = useState(false)
   const [scoreResult, setScoreResult] = useState<AssessResult | null>(null)
   const [micKey, setMicKey] = useState(0)
@@ -62,7 +133,6 @@ function PromptCard({ item, index }: PromptCardProps) {
       border: expanded ? '1.5px solid rgba(102,126,234,0.5)' : '1.5px solid transparent',
       transition: 'border-color 0.2s', overflow: 'hidden',
     }}>
-      {/* Header */}
       <button
         onClick={() => { setExpanded(e => !e); setScoreResult(null); setMicKey(k => k + 1) }}
         style={{ width: '100%', padding: '16px 18px', background: 'transparent', border: 'none', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'flex-start', gap: 12, textAlign: 'left' }}
@@ -72,9 +142,7 @@ function PromptCard({ item, index }: PromptCardProps) {
         </div>
         <div style={{ flex: 1 }}>
           <div style={{ fontWeight: 700, fontSize: '1rem', lineHeight: 1.4, marginBottom: 4 }}>{item.text}</div>
-          {item.hindi_hint && (
-            <div style={{ color: 'rgba(255,255,255,0.55)', fontSize: '0.85rem' }}>{item.hindi_hint}</div>
-          )}
+          {item.hindi_hint && <div style={{ color: 'rgba(255,255,255,0.55)', fontSize: '0.85rem' }}>{item.hindi_hint}</div>}
         </div>
         <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.85rem', flexShrink: 0 }}>{expanded ? '▲' : '▼'}</span>
       </button>
@@ -82,8 +150,10 @@ function PromptCard({ item, index }: PromptCardProps) {
       {expanded && (
         <div style={{ padding: '0 18px 18px' }}>
           <div style={{ background: 'rgba(102,126,234,0.15)', borderRadius: 10, padding: '12px 14px', marginBottom: 14, fontSize: '0.9rem', lineHeight: 1.5 }}>
-            ✏️ <strong>Think of your answer, then say it clearly!</strong><br />
-            <span style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.85rem' }}>Tara will score your pronunciation AND give feedback on your answer.</span>
+            ✏️ <strong>Think of your answer, then speak it clearly!</strong><br />
+            <span style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.85rem' }}>
+              Tara scores your pronunciation + gives AI feedback on what you said.
+            </span>
           </div>
 
           <HearButton text={item.text} mode="slow" label="🔊 Hear the question" style={{ marginBottom: 10 }} />
@@ -93,9 +163,8 @@ function PromptCard({ item, index }: PromptCardProps) {
           ) : (
             <div>
               <ScoreCard result={scoreResult} onRetry={handleRetry} />
-              {/* LLM content feedback — shown below pronunciation score */}
               {scoreResult.transcribed && scoreResult.transcribed !== '(unclear)' && (
-                <LLMFeedbackBox prompt={item.text} transcribed={scoreResult.transcribed} />
+                <AIFeedbackSection prompt={item.text} transcribed={scoreResult.transcribed} />
               )}
             </div>
           )}
@@ -105,37 +174,25 @@ function PromptCard({ item, index }: PromptCardProps) {
   )
 }
 
+// ── Main ──────────────────────────────────────────────────────────────────────
 export default function Level7Paragraphs() {
   const { token } = useAuthContext()
   const [items, setItems] = useState<CurriculumItem[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    getCurriculumLevel(7, token ?? '').then((data) => {
-      setItems(data)
-      setLoading(false)
-    })
+    getCurriculumLevel(7, token ?? '').then(data => { setItems(data); setLoading(false) })
   }, [token])
 
-  if (loading) {
-    return <div style={{ textAlign: 'center', padding: 40, color: 'rgba(255,255,255,0.6)' }}>✏️ Loading prompts...</div>
-  }
+  if (loading) return <div style={{ textAlign: 'center', padding: 40, color: 'rgba(255,255,255,0.6)' }}>✏️ Loading prompts...</div>
 
   return (
     <div>
       <div style={{ background: 'rgba(255,152,0,0.12)', border: '1px solid rgba(255,152,0,0.3)', borderRadius: 12, padding: '12px 16px', marginBottom: 18, fontSize: '0.9rem', lineHeight: 1.5 }}>
-        ✏️ <strong>Speak & Write</strong> — Read the question, then speak your answer. Tara gives you both a pronunciation score and feedback on what you said.
+        ✏️ <strong>Speak & Write</strong> — Hear the question, speak your answer. Get pronunciation score + AI feedback from Tara.
       </div>
-
-      {items.map((item, i) => (
-        <PromptCard key={item.id} item={item} index={i} />
-      ))}
-
-      {items.length === 0 && (
-        <div style={{ textAlign: 'center', color: 'rgba(255,255,255,0.5)', padding: 20 }}>
-          No prompts found for this level.
-        </div>
-      )}
+      {items.map((item, i) => <PromptCard key={item.id} item={item} index={i} />)}
+      {items.length === 0 && <div style={{ textAlign: 'center', color: 'rgba(255,255,255,0.5)', padding: 20 }}>No prompts found.</div>}
     </div>
   )
 }
