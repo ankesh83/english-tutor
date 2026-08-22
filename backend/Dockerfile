@@ -13,7 +13,7 @@ WORKDIR /app
 # Install Python deps first (cached layer — rebuild only when requirements.txt changes)
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt \
-    && pip install --no-cache-dir asyncpg greenlet
+    && pip install --no-cache-dir asyncpg greenlet psycopg2-binary
 
 # Copy application code
 COPY . .
