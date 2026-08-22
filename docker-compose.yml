@@ -1,18 +1,24 @@
 # ── English Tutor — Complete Docker Compose ────────────────────────────────────
 #
-# Quickstart:
+# Architecture:
+#   nginx (port 3000) ← only public-facing port
+#     /auth/* /users/* /curriculum/* /pronunciation/* /conversation/* /health
+#           → proxied internally to et-backend:8000
+#     /* → React SPA (served by nginx)
+#
+# Quickstart (local):
 #   cp .env.example .env          # fill in AZURE_SPEECH_KEY and SECRET_KEY
-#   docker compose up -d          # start backend + postgres + react frontend
+#   docker compose up -d
+#   open http://localhost:3000
+#
+# Expose to internet via Tailscale (only ONE port needed):
+#   docker compose up -d
+#   sudo tailscale funnel 3000
+#   tailscale funnel status       # → https://your-mac.tail1234.ts.net
 #
 # With local LLM (Ollama):
 #   docker compose --profile local-llm up -d
 #   docker exec et-ollama ollama pull llama3.1:8b
-#
-# Tailscale Funnel (expose backend to internet):
-#   docker compose up -d backend postgres
-#   sudo tailscale funnel 8000
-#   # → get URL: tailscale funnel status
-#   # → rebuild React with that URL and deploy to Azure Static Web Apps
 
 services:
 
@@ -44,7 +50,7 @@ services:
       dockerfile: Dockerfile
     container_name: et-backend
     ports:
-      - "8000:8000"        # HOST:CONTAINER — Tailscale Funnel connects to host:8000
+      - "8000:8000"        # Exposed for local debugging only — nginx proxies API calls internally
     env_file:
       - .env               # AZURE_SPEECH_KEY, SECRET_KEY, WHISPER_MODEL, etc.
     environment:
@@ -77,21 +83,23 @@ services:
       - et-net
 
   # ── React Frontend ───────────────────────────────────────────────────────────
-  # Build with the correct backend URL:
-  #   docker compose build --build-arg VITE_BACKEND_URL=http://localhost:8000 frontend
-  # For Tailscale:
-  #   docker compose build --build-arg VITE_BACKEND_URL=https://your-mac.tail1234.ts.net frontend
+  # nginx serves React SPA AND proxies API calls to et-backend:8000 internally.
+  # React is built with VITE_BACKEND_URL="" (empty = relative URLs like /auth/login).
+  # This means only port 3000 needs to be exposed — backend stays private.
+  #
+  # To expose to the internet:
+  #   sudo tailscale funnel 3000
   frontend:
     build:
       context: ./english-tutor-react
       dockerfile: Dockerfile
       args:
-        # Default: call backend on same host via localhost
-        # Override at build time for Tailscale or cloud deployment
-        VITE_BACKEND_URL: http://localhost:8000
+        # Empty = React uses relative URLs (/auth/login, /pronunciation/assess, etc.)
+        # nginx proxies those paths to et-backend:8000 — no CORS issues, no extra ports
+        VITE_BACKEND_URL: ""
     container_name: et-frontend
     ports:
-      - "3000:80"
+      - "3000:80"          # Only port that needs Tailscale Funnel for public access
     depends_on:
       backend:
         condition: service_healthy

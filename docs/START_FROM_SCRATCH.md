@@ -125,70 +125,76 @@ Streamlit runs at **http://localhost:8501**
 
 ---
 
-## Option C — Tailscale Hybrid (Mac backend + Azure React)
+## Option C — Tailscale (Everything Local, UI Exposed to Internet)
 
-Use this when Docker is running locally and you want the React frontend on Azure to reach your local backend.
+Everything runs on your Mac. Only **port 3000 (UI)** is exposed publicly via Tailscale.  
+nginx proxies API calls internally — backend stays completely private.
 
-### Step 1 — Start Docker (full stack)
+```
+Internet users
+      │
+      ▼
+Tailscale Funnel → localhost:3000 (nginx + React)
+      │  nginx proxies /auth/* /users/* /pronunciation/* etc.
+      ▼
+localhost:8000 (FastAPI — private, never exposed)
+      │
+      ▼
+localhost:5432 (PostgreSQL — private)
+```
+
+### Step 1 — Prevent Mac from sleeping
+```bash
+caffeinate -i &
+```
+
+### Step 2 — Start all services
 ```bash
 cd ~/IdeaProjects/english-tutor
 docker compose up -d
 ```
 
-### Step 2 — Verify backend is up
+### Step 3 — Verify locally first
 ```bash
-curl http://localhost:8000/health
-# → {"status":"ok","version":"0.2.0"}
+curl http://localhost:8000/health    # → {"status":"ok"}
+open http://localhost:3000           # React UI — test everything works
 ```
 
-### Step 3 — Enable Tailscale Funnel
+### Step 4 — Enable Tailscale Funnel on port 3000 only
 ```bash
-sudo tailscale funnel 8000
+sudo tailscale funnel 3000
 ```
 
-### Step 4 — Get your public URL
+### Step 5 — Get your public URL
 ```bash
 tailscale funnel status
-# Example output:
-# https://ankesh-macbook.tail6bc4a.ts.net → http://127.0.0.1:8000
+# → https://ankesh-macbook.tail6bc4a.ts.net
 ```
-Copy the `https://...ts.net` URL — this is your permanent backend URL.
 
-### Step 5 — Update CORS in `.env`
+### Step 6 — Update CORS in `.env` and restart
 ```env
-ALLOWED_ORIGINS=http://localhost:3000,https://your-app.azurestaticapps.net
+ALLOWED_ORIGINS=http://localhost:3000,https://ankesh-macbook.tail6bc4a.ts.net
 ```
-Then restart backend:
 ```bash
 docker compose restart backend
 ```
 
-### Step 6 — Test Tailscale URL works
+### Step 7 — Test public URL
 ```bash
 curl https://ankesh-macbook.tail6bc4a.ts.net/health
 # → {"status":"ok","version":"0.2.0"}
+# Then open that URL in a browser on any device
 ```
 
-### Step 7 — Build React with Tailscale URL baked in
+> ⚠️ **Mac must stay awake and online** for Tailscale to work.  
+> `caffeinate -i &` keeps it awake while terminal is open.
+
+### Stop Funnel
 ```bash
-cd ~/IdeaProjects/english-tutor/english-tutor-react
-VITE_BACKEND_URL=https://ankesh-macbook.tail6bc4a.ts.net npm run build
+sudo tailscale funnel reset     # stop all funnels
+# or
+docker compose down             # stop all containers
 ```
-
-### Step 8 — Deploy React to Azure Static Web Apps
-```bash
-# Get deploy token from Azure portal → Static Web App → Manage deployment token
-DEPLOY_TOKEN=your_token_here
-
-npx @azure/static-web-apps-cli deploy dist/ \
-  --deployment-token $DEPLOY_TOKEN \
-  --env production
-```
-
-> ⚠️ **Your Mac must stay awake** for Tailscale Funnel to work. Prevent sleep:
-> ```bash
-> caffeinate -i &   # run this before starting Docker
-> ```
 
 ---
 

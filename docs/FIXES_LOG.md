@@ -5,6 +5,30 @@
 
 ---
 
+## [2026-08-22] Tailscale — expose only port 3000, backend stays private
+
+**Problem:**  
+Exposing both port 3000 (UI) and port 8000 (backend) via Tailscale is complex. React builds `VITE_BACKEND_URL` at compile time — if set to `localhost:8000`, external users' browsers call *their own* localhost, not the Mac.
+
+**Fix:**  
+- `nginx.conf` updated to proxy all API paths (`/auth/*`, `/users/*`, `/curriculum/*`, `/pronunciation/*`, `/conversation/*`, `/health`) to `et-backend:8000` internally
+- React built with `VITE_BACKEND_URL=""` (empty = relative URLs like `/auth/login`)
+- Only port 3000 (nginx) needs Tailscale Funnel — backend is never publicly exposed
+- No CORS issues — same origin (browser calls `https://your-mac.ts.net/auth/login`, nginx proxies internally)
+
+**Command:**
+```bash
+sudo tailscale funnel 3000   # only this — backend stays private
+```
+
+**Files changed:**  
+- `english-tutor-react/nginx.conf`
+- `docker-compose.yml`
+- `.env.example`
+- `docs/START_FROM_SCRATCH.md`
+
+---
+
 ## [2026-08-22] Docker build — `COPY ../scripts` fails
 
 **Error:**
