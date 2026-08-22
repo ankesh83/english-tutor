@@ -5,6 +5,38 @@
 
 ---
 
+## [2026-08-22] setup_db.py — `ModuleNotFoundError: No module named 'app'` in Docker
+
+**Error:**
+```
+ModuleNotFoundError: No module named 'app'
+```
+
+**Root cause 1 — wrong sys.path:**  
+`setup_db.py` added `../backend` to sys.path. Locally this resolves to `backend/` (correct). In Docker, WORKDIR is `/app` (the backend root), so scripts are at `/app/scripts/` and `../backend` resolves to `/app/backend` which doesn't exist.
+
+**Root cause 2 — async DB driver used with sync SQLAlchemy:**  
+`DATABASE_URL` in Docker is `postgresql+asyncpg://...`. `setup_db.py` uses sync `create_engine` which doesn't accept asyncpg driver.
+
+**Fix:**
+```python
+# Insert both paths — works in local and Docker
+sys.path.insert(0, os.path.join(_script_dir, "..", "backend"))  # local
+sys.path.insert(0, os.path.join(_script_dir, ".."))             # Docker
+
+# Strip async drivers for sync SQLAlchemy
+DATABASE_URL = (
+    os.getenv("DATABASE_URL", ...)
+    .replace("sqlite+aiosqlite", "sqlite")
+    .replace("postgresql+asyncpg", "postgresql")
+)
+```
+
+**Files changed:**  
+- `scripts/setup_db.py`
+
+---
+
 ## [2026-08-22] Tailscale — expose only port 3000, backend stays private
 
 **Problem:**  

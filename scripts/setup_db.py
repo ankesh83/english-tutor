@@ -9,7 +9,10 @@ import sys
 import os
 from pathlib import Path
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend"))
+# Works in both local (scripts/ → ../backend/app) and Docker (/app/scripts/ → /app/app)
+_script_dir = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(_script_dir, "..", "backend"))  # local
+sys.path.insert(0, os.path.join(_script_dir, ".."))             # Docker: /app
 
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
@@ -18,10 +21,11 @@ from app.db.models import Base, CurriculumItem
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR     = PROJECT_ROOT / "data"
 
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    f"sqlite:///{PROJECT_ROOT}/english_tutor.db",
-).replace("sqlite+aiosqlite", "sqlite")
+DATABASE_URL = (
+    os.getenv("DATABASE_URL", f"sqlite:///{PROJECT_ROOT}/english_tutor.db")
+    .replace("sqlite+aiosqlite", "sqlite")        # async sqlite → sync sqlite
+    .replace("postgresql+asyncpg", "postgresql")  # async postgres → sync postgres
+)
 
 
 def _seed(session: Session, items: list[dict]):
