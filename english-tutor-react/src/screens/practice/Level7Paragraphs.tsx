@@ -163,9 +163,10 @@ function PromptCard({ item, index }: { item: CurriculumItem; index: number }) {
           ) : (
             <div>
               <ScoreCard result={scoreResult} onRetry={handleRetry} />
-              {scoreResult.transcribed && scoreResult.transcribed !== '(unclear)' && (
-                <AIFeedbackSection prompt={item.text} transcribed={scoreResult.transcribed} />
-              )}
+              <AIFeedbackSection
+                prompt={item.text}
+                transcribed={scoreResult.transcribed || 'The child spoke but the text was unclear.'}
+              />
             </div>
           )}
         </div>

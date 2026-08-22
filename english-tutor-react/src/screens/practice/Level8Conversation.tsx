@@ -51,6 +51,8 @@ function ConversationView({ item, onBack }: ConversationViewProps) {
       turnNumber,
       buildHistory(),
       user.user_id,
+      null,                                        // no raw audio — use transcribed text
+      result.transcribed || '(no speech detected)', // what the child said
     )
 
     setLoading(false)
