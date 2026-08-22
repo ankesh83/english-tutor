@@ -1,9 +1,8 @@
 import React, { useEffect, useState, useRef } from 'react'
-import { getCurriculumLevel, CurriculumItem, conversationTurn, ConversationTurn } from '../../api/client'
+import { getCurriculumLevel, CurriculumItem, conversationTurn, ConversationTurn, transcribeAudio, AssessResult } from '../../api/client'
 import { useAuthContext } from '../../context/AuthContext'
 import MicButton from '../../components/MicButton'
 import HearButton from '../../components/HearButton'
-import { AssessResult } from '../../api/client'
 
 interface Message {
   role: 'tara' | 'user'
@@ -35,11 +34,21 @@ function ConversationView({ item, onBack }: ConversationViewProps) {
   const buildHistory = () =>
     messages.map(m => ({ role: m.role === 'tara' ? 'assistant' : 'user', content: m.text }))
 
-  const handleScore = async (result: AssessResult) => {
+  const handleScore = async (result: AssessResult, audioBlob?: Blob) => {
     if (!user) return
+
+    // Whisper transcription gives what child actually said
+    // (result.transcribed is Azure's reference-matched text, not reliable for free speech)
+    let actualText = result.transcribed || ''
+    if (audioBlob) {
+      const whisperText = await transcribeAudio(audioBlob)
+      if (whisperText) actualText = whisperText
+    }
+    if (!actualText) actualText = '(unclear)'
+
     const userMsg: Message = {
       role: 'user',
-      text: result.transcribed || '(unclear)',
+      text: actualText,
       score: result.phoneme_score,
     }
     setMessages(prev => [...prev, userMsg])
@@ -51,8 +60,8 @@ function ConversationView({ item, onBack }: ConversationViewProps) {
       turnNumber,
       buildHistory(),
       user.user_id,
-      null,                                        // no raw audio — use transcribed text
-      result.transcribed || '(no speech detected)', // what the child said
+      null,        // no raw audio
+      actualText,  // what the child actually said (Whisper transcription)
     )
 
     setLoading(false)
