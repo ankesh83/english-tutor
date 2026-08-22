@@ -81,12 +81,42 @@ async def assess_pronunciation(
     if not audio.filename:
         raise HTTPException(status_code=400, detail="No audio file provided.")
 
-    # ── Save upload to temp WAV ───────────────────────────────────────────────
-    suffix = ".wav"
-    with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
-        content = await audio.read()
-        tmp.write(content)
-        tmp_path = tmp.name
+    # ── Save upload + convert to 16kHz mono WAV (handles webm/mp4/ogg from browsers) ──
+    content = await audio.read()
+
+    # Detect format by content type or first bytes
+    content_type = audio.content_type or ""
+    is_wav = content_type == "audio/wav" or content[:4] == b"RIFF"
+
+    if is_wav:
+        # Already WAV — save directly
+        with tempfile.NamedTemporaryFile(delete=False, suffix=".wav") as tmp:
+            tmp.write(content)
+            tmp_path = tmp.name
+    else:
+        # Browser sent WebM/OGG/MP4 — convert via ffmpeg to 16kHz mono WAV
+        import subprocess  # noqa: PLC0415
+        ext = ".webm" if "webm" in content_type else ".ogg" if "ogg" in content_type else ".audio"
+        with tempfile.NamedTemporaryFile(delete=False, suffix=ext) as raw_tmp:
+            raw_tmp.write(content)
+            raw_path = raw_tmp.name
+
+        wav_path = raw_path + ".wav"
+        try:
+            subprocess.run(
+                ["ffmpeg", "-y", "-i", raw_path,
+                 "-ar", "16000", "-ac", "1", "-f", "wav", wav_path],
+                check=True, capture_output=True,
+            )
+            tmp_path = wav_path
+        except subprocess.CalledProcessError as e:
+            os.unlink(raw_path)
+            raise HTTPException(status_code=400, detail=f"Audio conversion failed: {e.stderr.decode()[:200]}")
+        finally:
+            try:
+                os.unlink(raw_path)
+            except OSError:
+                pass
 
     try:
         scorer = _get_scorer()
@@ -183,17 +213,31 @@ _tts_cache: dict[str, bytes] = {}   # simple in-memory cache
 async def text_to_speech(
     text: str = Query(..., description="Text to synthesise"),
     lang: str = Query("en-US", description="BCP-47 language tag"),
+    mode: str = Query("normal", description="normal | slow | syllable"),
 ):
     """
     Synthesise speech using Azure TTS and return a WAV audio file.
     Falls back to gTTS (Google, requires internet) if Azure key is not configured.
-    Response is cached per (text, lang) to avoid repeat API calls.
+    Response is cached per (lang, mode, text) to avoid repeat API calls.
+
+    mode values:
+    - normal: standard playback speed
+    - slow: 40% slower, for careful listening
+    - syllable: 35% slower, for single syllable playback
     """
-    cache_key = f"{lang}::{text}"
+    cache_key = f"{lang}::{mode}::{text}"
     if cache_key in _tts_cache:
         return Response(content=_tts_cache[cache_key], media_type="audio/wav")
 
     settings = get_settings()
+
+    # Determine SSML prosody rate based on mode
+    if mode == "slow":
+        rate = "-40%"
+    elif mode == "syllable":
+        rate = "-35%"
+    else:  # normal
+        rate = "+0%"
 
     # ── Try Azure TTS first ───────────────────────────────────────────────────
     if settings.azure_speech_key:
@@ -219,7 +263,14 @@ async def text_to_speech(
                 speech_config=speech_config,
                 audio_config=audio_cfg,
             )
-            result = synth.speak_text_async(text).get()
+
+            # Build SSML with rate
+            ssml = f"""<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='{lang}'>
+  <voice name='en-US-AriaNeural'>
+    <prosody rate='{rate}'>{text}</prosody>
+  </voice>
+</speak>"""
+            result = synth.speak_ssml_async(ssml).get()
 
             if result.reason == speechsdk.ResultReason.SynthesizingAudioCompleted:
                 audio_bytes = open(tmp_path, "rb").read()

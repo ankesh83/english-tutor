@@ -6,56 +6,1159 @@
       "tier": 1,
       "label": "Action Words",
       "words": [
-        { "word": "Go",    "ipa": "/ɡoʊ/",    "hindi": "जाओ",     "sentence": "Go to school.",      "image": "🚶" },
-        { "word": "Come",  "ipa": "/kʌm/",    "hindi": "आओ",      "sentence": "Come here.",         "image": "🙋" },
-        { "word": "Sit",   "ipa": "/sɪt/",    "hindi": "बैठो",    "sentence": "Sit down please.",   "image": "🪑" },
-        { "word": "Stand", "ipa": "/stænd/",  "hindi": "खड़े हो", "sentence": "Stand up.",          "image": "🧍" },
-        { "word": "Run",   "ipa": "/rʌn/",    "hindi": "दौड़ो",   "sentence": "Run fast!",          "image": "🏃" },
-        { "word": "Stop",  "ipa": "/stɒp/",   "hindi": "रुको",    "sentence": "Stop here.",         "image": "🛑" },
-        { "word": "Eat",   "ipa": "/iːt/",    "hindi": "खाओ",     "sentence": "Eat your food.",     "image": "🍽️" },
-        { "word": "Drink", "ipa": "/drɪŋk/",  "hindi": "पियो",    "sentence": "Drink water.",       "image": "🥤" },
-        { "word": "Sleep", "ipa": "/sliːp/",  "hindi": "सोओ",     "sentence": "Sleep early.",       "image": "😴" },
-        { "word": "Play",  "ipa": "/pleɪ/",   "hindi": "खेलो",    "sentence": "Play outside.",      "image": "🎮" }
+        {
+          "word": "Go",
+          "ipa": "/ɡoʊ/",
+          "hindi": "जाओ",
+          "sentence": "Go to school.",
+          "image": "🚶",
+          "syllables": [
+            "Go"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Go",
+          "first_sound_hindi": "ग",
+          "mouth_tip": "गले से 'ग', फिर गोल 'ओ'"
+        },
+        {
+          "word": "Come",
+          "ipa": "/kʌm/",
+          "hindi": "आओ",
+          "sentence": "Come here.",
+          "image": "🙋",
+          "syllables": [
+            "Kum"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Kum",
+          "first_sound_hindi": "क",
+          "mouth_tip": "'कम' — 'अ' छोटा, हल्का"
+        },
+        {
+          "word": "Sit",
+          "ipa": "/sɪt/",
+          "hindi": "बैठो",
+          "sentence": "Sit down please.",
+          "image": "🪑",
+          "syllables": [
+            "Sit"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Sit",
+          "first_sound_hindi": "स",
+          "mouth_tip": "'सिट' — 'इ' बहुत छोटा"
+        },
+        {
+          "word": "Stand",
+          "ipa": "/stænd/",
+          "hindi": "खड़े हो",
+          "sentence": "Stand up.",
+          "image": "🧍",
+          "syllables": [
+            "Stand"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Stand",
+          "first_sound_hindi": "स",
+          "mouth_tip": "'स्टैंड' — 'स+ट' एक साथ"
+        },
+        {
+          "word": "Run",
+          "ipa": "/rʌn/",
+          "hindi": "दौड़ो",
+          "sentence": "Run fast!",
+          "image": "🏃",
+          "syllables": [
+            "Run"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Run",
+          "first_sound_hindi": "र",
+          "mouth_tip": "'रन' — 'र' घुमाओ मत, हल्का"
+        },
+        {
+          "word": "Stop",
+          "ipa": "/stɒp/",
+          "hindi": "रुको",
+          "sentence": "Stop here.",
+          "image": "🛑",
+          "syllables": [
+            "Stop"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Stop",
+          "first_sound_hindi": "स",
+          "mouth_tip": "'स्टॉप' — 'स+ट' एक साथ"
+        },
+        {
+          "word": "Eat",
+          "ipa": "/iːt/",
+          "hindi": "खाओ",
+          "sentence": "Eat your food.",
+          "image": "🍽️",
+          "syllables": [
+            "Eet"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Eet",
+          "first_sound_hindi": "ई",
+          "mouth_tip": "'ईट' — लंबा 'ई', जीभ आगे"
+        },
+        {
+          "word": "Drink",
+          "ipa": "/drɪŋk/",
+          "hindi": "पियो",
+          "sentence": "Drink water.",
+          "image": "🥤",
+          "syllables": [
+            "Drink"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Drink",
+          "first_sound_hindi": "ड",
+          "mouth_tip": "'ड्रिंक' — 'ड+र' एक साथ"
+        },
+        {
+          "word": "Sleep",
+          "ipa": "/sliːp/",
+          "hindi": "सोओ",
+          "sentence": "Sleep early.",
+          "image": "😴",
+          "syllables": [
+            "Sleep"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Sleep",
+          "first_sound_hindi": "स",
+          "mouth_tip": "'स्लीप' — 'स+ल' एक साथ"
+        },
+        {
+          "word": "Play",
+          "ipa": "/pleɪ/",
+          "hindi": "खेलो",
+          "sentence": "Play outside.",
+          "image": "🎮",
+          "syllables": [
+            "Play"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Play",
+          "first_sound_hindi": "प",
+          "mouth_tip": "'प्ले' — 'प+ल' एक साथ"
+        }
       ]
     },
     {
       "tier": 2,
       "label": "People & Family",
       "words": [
-        { "word": "Mother", "ipa": "/ˈmʌð.ər/", "hindi": "माँ",    "sentence": "My mother is kind.", "image": "👩" },
-        { "word": "Father", "ipa": "/ˈfɑː.ðər/","hindi": "पिताजी", "sentence": "My father is tall.", "image": "👨" },
-        { "word": "Baby",   "ipa": "/ˈbeɪ.bi/", "hindi": "बच्चा",  "sentence": "The baby is cute.",  "image": "👶" },
-        { "word": "Boy",    "ipa": "/bɔɪ/",     "hindi": "लड़का",  "sentence": "The boy runs.",      "image": "👦" },
-        { "word": "Girl",   "ipa": "/ɡɜːrl/",   "hindi": "लड़की",  "sentence": "The girl sings.",    "image": "👧" },
-        { "word": "Friend", "ipa": "/frɛnd/",   "hindi": "दोस्त",  "sentence": "She is my friend.",  "image": "🤝" }
+        {
+          "word": "Mother",
+          "ipa": "/ˈmʌð.ər/",
+          "hindi": "माँ",
+          "sentence": "My mother is kind.",
+          "image": "👩",
+          "syllables": [
+            "Muth",
+            "er"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Muth-er",
+          "first_sound_hindi": "म",
+          "mouth_tip": "'मद-अर' — 'अ' छोटा"
+        },
+        {
+          "word": "Father",
+          "ipa": "/ˈfɑː.ðər/",
+          "hindi": "पिताजी",
+          "sentence": "My father is tall.",
+          "image": "👨",
+          "syllables": [
+            "Fah",
+            "ther"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Fah-ther",
+          "first_sound_hindi": "फ़",
+          "mouth_tip": "'फ़ाद-अर' — दाँत होंठ पर"
+        },
+        {
+          "word": "Baby",
+          "ipa": "/ˈbeɪ.bi/",
+          "hindi": "बच्चा",
+          "sentence": "The baby is cute.",
+          "image": "👶",
+          "syllables": [
+            "Bay",
+            "bee"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Bay-bee",
+          "first_sound_hindi": "ब",
+          "mouth_tip": "'बे-बी' — 'ए' पहले, 'ई' बाद में"
+        },
+        {
+          "word": "Boy",
+          "ipa": "/bɔɪ/",
+          "hindi": "लड़का",
+          "sentence": "The boy runs.",
+          "image": "👦",
+          "syllables": [
+            "Boy"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Boy",
+          "first_sound_hindi": "ब",
+          "mouth_tip": "'बॉय' — 'ओ+इ' एक साथ"
+        },
+        {
+          "word": "Girl",
+          "ipa": "/ɡɜːrl/",
+          "hindi": "लड़की",
+          "sentence": "The girl sings.",
+          "image": "👧",
+          "syllables": [
+            "Gurl"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Gurl",
+          "first_sound_hindi": "ग",
+          "mouth_tip": "'गर्ल' — 'र' हल्का, घुमाओ मत"
+        },
+        {
+          "word": "Friend",
+          "ipa": "/frɛnd/",
+          "hindi": "दोस्त",
+          "sentence": "She is my friend.",
+          "image": "🤝",
+          "syllables": [
+            "Frend"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Frend",
+          "first_sound_hindi": "फ़",
+          "mouth_tip": "'फ्रेंड' — 'फ+र' एक साथ, दाँत होंठ पर"
+        }
       ]
     },
     {
       "tier": 3,
       "label": "Colors",
       "words": [
-        { "word": "Red",    "ipa": "/rɛd/",    "hindi": "लाल",    "sentence": "The apple is red.",   "image": "🔴" },
-        { "word": "Blue",   "ipa": "/bluː/",   "hindi": "नीला",   "sentence": "The sky is blue.",    "image": "🔵" },
-        { "word": "Green",  "ipa": "/ɡriːn/",  "hindi": "हरा",    "sentence": "Grass is green.",     "image": "🟢" },
-        { "word": "Yellow", "ipa": "/ˈjɛl.oʊ/","hindi": "पीला",   "sentence": "The sun is yellow.",  "image": "🟡" },
-        { "word": "White",  "ipa": "/waɪt/",   "hindi": "सफेद",   "sentence": "Milk is white.",      "image": "⬜" },
-        { "word": "Black",  "ipa": "/blæk/",   "hindi": "काला",   "sentence": "The night is black.", "image": "⬛" }
+        {
+          "word": "Red",
+          "ipa": "/rɛd/",
+          "hindi": "लाल",
+          "sentence": "The apple is red.",
+          "image": "🔴",
+          "syllables": [
+            "Red"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Red",
+          "first_sound_hindi": "र",
+          "mouth_tip": "'रेड' — 'ए' छोटा"
+        },
+        {
+          "word": "Blue",
+          "ipa": "/bluː/",
+          "hindi": "नीला",
+          "sentence": "The sky is blue.",
+          "image": "🔵",
+          "syllables": [
+            "Bloo"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Bloo",
+          "first_sound_hindi": "ब",
+          "mouth_tip": "'ब्लू' — 'ब+ल' एक साथ, फिर 'ऊ'"
+        },
+        {
+          "word": "Green",
+          "ipa": "/ɡriːn/",
+          "hindi": "हरा",
+          "sentence": "Grass is green.",
+          "image": "🟢",
+          "syllables": [
+            "Green"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Green",
+          "first_sound_hindi": "ग",
+          "mouth_tip": "'ग्रीन' — 'ग+र' एक साथ"
+        },
+        {
+          "word": "Yellow",
+          "ipa": "/ˈjɛl.oʊ/",
+          "hindi": "पीला",
+          "sentence": "The sun is yellow.",
+          "image": "🟡",
+          "syllables": [
+            "Yel",
+            "oh"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Yel-oh",
+          "first_sound_hindi": "य",
+          "mouth_tip": "'येल-ओ' — दो हिस्से"
+        },
+        {
+          "word": "White",
+          "ipa": "/waɪt/",
+          "hindi": "सफेद",
+          "sentence": "Milk is white.",
+          "image": "⬜",
+          "syllables": [
+            "Wyt"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Wyt",
+          "first_sound_hindi": "व",
+          "mouth_tip": "'वाइट' — गोल होंठ पहले"
+        },
+        {
+          "word": "Black",
+          "ipa": "/blæk/",
+          "hindi": "काला",
+          "sentence": "The night is black.",
+          "image": "⬛",
+          "syllables": [
+            "Blak"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Blak",
+          "first_sound_hindi": "ब",
+          "mouth_tip": "'ब्लैक' — 'ब+ल' एक साथ, 'ऐ' छोटा"
+        }
       ]
     },
     {
       "tier": 4,
       "label": "Numbers 1–10",
       "words": [
-        { "word": "One",   "ipa": "/wʌn/",    "hindi": "एक",  "sentence": "I have one book.",    "image": "1️⃣" },
-        { "word": "Two",   "ipa": "/tuː/",    "hindi": "दो",   "sentence": "I see two birds.",    "image": "2️⃣" },
-        { "word": "Three", "ipa": "/θriː/",   "hindi": "तीन",  "sentence": "Three cats sit.",     "image": "3️⃣" },
-        { "word": "Four",  "ipa": "/fɔːr/",   "hindi": "चार",  "sentence": "Four apples here.",   "image": "4️⃣" },
-        { "word": "Five",  "ipa": "/faɪv/",   "hindi": "पाँच", "sentence": "Five fingers.",       "image": "5️⃣" },
-        { "word": "Six",   "ipa": "/sɪks/",   "hindi": "छः",   "sentence": "Six eggs in a nest.", "image": "6️⃣" },
-        { "word": "Seven", "ipa": "/ˈsɛv.ən/","hindi": "सात",  "sentence": "Seven days a week.",  "image": "7️⃣" },
-        { "word": "Eight", "ipa": "/eɪt/",    "hindi": "आठ",   "sentence": "Eight legs on a spider.","image": "8️⃣" },
-        { "word": "Nine",  "ipa": "/naɪn/",   "hindi": "नौ",   "sentence": "Nine planets.",       "image": "9️⃣" },
-        { "word": "Ten",   "ipa": "/tɛn/",    "hindi": "दस",   "sentence": "Ten fingers.",        "image": "🔟" }
+        {
+          "word": "One",
+          "ipa": "/wʌn/",
+          "hindi": "एक",
+          "sentence": "I have one book.",
+          "image": "1️⃣",
+          "syllables": [
+            "Wun"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Wun",
+          "first_sound_hindi": "व",
+          "mouth_tip": "'वन' — 'व' से शुरू, 'ओ' नहीं"
+        },
+        {
+          "word": "Two",
+          "ipa": "/tuː/",
+          "hindi": "दो",
+          "sentence": "I see two birds.",
+          "image": "2️⃣",
+          "syllables": [
+            "Too"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Too",
+          "first_sound_hindi": "ट",
+          "mouth_tip": "'टू' — 'ट' हल्का, फिर लंबा 'ऊ'"
+        },
+        {
+          "word": "Three",
+          "ipa": "/θriː/",
+          "hindi": "तीन",
+          "sentence": "Three cats sit.",
+          "image": "3️⃣",
+          "syllables": [
+            "Three"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Three",
+          "first_sound_hindi": "थ",
+          "mouth_tip": "'थ्री' — जीभ दाँतों के बीच, फिर 'री'"
+        },
+        {
+          "word": "Four",
+          "ipa": "/fɔːr/",
+          "hindi": "चार",
+          "sentence": "Four apples here.",
+          "image": "4️⃣",
+          "syllables": [
+            "For"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "For",
+          "first_sound_hindi": "फ़",
+          "mouth_tip": "'फ़ोर' — दाँत होंठ पर"
+        },
+        {
+          "word": "Five",
+          "ipa": "/faɪv/",
+          "hindi": "पाँच",
+          "sentence": "Five fingers.",
+          "image": "5️⃣",
+          "syllables": [
+            "Fyv"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Fyv",
+          "first_sound_hindi": "फ़",
+          "mouth_tip": "'फ़ाइव' — 'आई' दो आवाज़ें"
+        },
+        {
+          "word": "Six",
+          "ipa": "/sɪks/",
+          "hindi": "छः",
+          "sentence": "Six eggs in a nest.",
+          "image": "6️⃣",
+          "syllables": [
+            "Siks"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Siks",
+          "first_sound_hindi": "स",
+          "mouth_tip": "'सिक्स' — 'इ' छोटा"
+        },
+        {
+          "word": "Seven",
+          "ipa": "/ˈsɛv.ən/",
+          "hindi": "सात",
+          "sentence": "Seven days a week.",
+          "image": "7️⃣",
+          "syllables": [
+            "Sev",
+            "un"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Sev-un",
+          "first_sound_hindi": "स",
+          "mouth_tip": "'सेव-अन' — दो हिस्से"
+        },
+        {
+          "word": "Eight",
+          "ipa": "/eɪt/",
+          "hindi": "आठ",
+          "sentence": "Eight legs on a spider.",
+          "image": "8️⃣",
+          "syllables": [
+            "Ayt"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Ayt",
+          "first_sound_hindi": "ए",
+          "mouth_tip": "'एट' — 'ए' साफ़, फिर 'ट'"
+        },
+        {
+          "word": "Nine",
+          "ipa": "/naɪn/",
+          "hindi": "नौ",
+          "sentence": "Nine planets.",
+          "image": "9️⃣",
+          "syllables": [
+            "Nyn"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Nyn",
+          "first_sound_hindi": "न",
+          "mouth_tip": "'नाइन' — 'आई' दो आवाज़ें"
+        },
+        {
+          "word": "Ten",
+          "ipa": "/tɛn/",
+          "hindi": "दस",
+          "sentence": "Ten fingers.",
+          "image": "🔟",
+          "syllables": [
+            "Ten"
+          ],
+          "stress_syllable": 1,
+          "say_it_like": "Ten",
+          "first_sound_hindi": "ट",
+          "mouth_tip": "'टेन' — 'ए' छोटा"
+        }
+      ]
+    },
+    {
+      "tier": 5,
+      "label": "Describing Words",
+      "age_min": 8,
+      "age_max": 13,
+      "words": [
+        {
+          "word": "beautiful",
+          "image": "🌸",
+          "ipa": "/ˈbjuːtɪfəl/",
+          "hindi": "सुंदर",
+          "sentence": "The flowers are beautiful.",
+          "definition": "Something that looks or sounds very pleasing and nice.",
+          "definition_simple": "Very pretty to see.",
+          "example_sentences": [
+            "The flowers in the garden are beautiful.",
+            "She has a beautiful smile.",
+            "What a beautiful sunset!"
+          ],
+          "fill_in_the_blank": "The ___ butterfly had blue wings.",
+          "related_words": [
+            "pretty",
+            "lovely",
+            "gorgeous"
+          ],
+          "opposite": "ugly"
+        },
+        {
+          "word": "brave",
+          "image": "🦁",
+          "ipa": "/breɪv/",
+          "hindi": "बहादुर",
+          "sentence": "The brave girl helped her friend.",
+          "definition": "Ready to do hard or scary things without being afraid.",
+          "definition_simple": "Not scared — ready to try hard things.",
+          "example_sentences": [
+            "The brave firefighter saved the dog.",
+            "It is brave to speak in front of the class.",
+            "She was brave when she said sorry."
+          ],
+          "fill_in_the_blank": "The ___ boy climbed the tall tree.",
+          "related_words": [
+            "courageous",
+            "bold",
+            "strong"
+          ],
+          "opposite": "cowardly"
+        },
+        {
+          "word": "clever",
+          "image": "🧠",
+          "ipa": "/ˈklevər/",
+          "hindi": "चालाक",
+          "sentence": "The clever fox found a way out.",
+          "definition": "A clever person is good at thinking and finding solutions.",
+          "definition_simple": "Smart and good at thinking.",
+          "example_sentences": [
+            "The clever student solved the puzzle quickly.",
+            "She found a clever way to fix the problem.",
+            "That was a very clever idea!"
+          ],
+          "fill_in_the_blank": "The ___ girl remembered all the words.",
+          "related_words": [
+            "smart",
+            "intelligent",
+            "bright",
+            "sharp"
+          ],
+          "opposite": "foolish"
+        },
+        {
+          "word": "kind",
+          "image": "❤️",
+          "ipa": "/kaɪnd/",
+          "hindi": "दयालु",
+          "sentence": "She is very kind to everyone.",
+          "definition": "A kind person is friendly and cares about others feelings.",
+          "definition_simple": "Friendly and caring to others.",
+          "example_sentences": [
+            "It is kind to share your lunch with a friend.",
+            "The kind teacher helped the crying child.",
+            "He showed kindness by helping the old man."
+          ],
+          "fill_in_the_blank": "It is ___ to help someone who is lost.",
+          "related_words": [
+            "gentle",
+            "caring",
+            "generous",
+            "warm"
+          ],
+          "opposite": "cruel"
+        },
+        {
+          "word": "funny",
+          "image": "😂",
+          "ipa": "/ˈfʌni/",
+          "hindi": "मज़ेदार",
+          "sentence": "His joke was very funny.",
+          "definition": "Something funny makes people laugh or smile.",
+          "definition_simple": "Makes you laugh.",
+          "example_sentences": [
+            "The clown did a funny dance.",
+            "She told a funny story that made everyone laugh.",
+            "That funny cartoon always makes me smile."
+          ],
+          "fill_in_the_blank": "He made a ___ face to cheer her up.",
+          "related_words": [
+            "amusing",
+            "silly",
+            "comical",
+            "entertaining"
+          ],
+          "opposite": "serious"
+        },
+        {
+          "word": "gentle",
+          "image": "🕊️",
+          "ipa": "/ˈdʒentl/",
+          "hindi": "कोमल",
+          "sentence": "Please be gentle with the baby.",
+          "definition": "Gentle means soft, calm, and careful. A gentle person does not use too much force.",
+          "definition_simple": "Soft, calm and careful.",
+          "example_sentences": [
+            "Be gentle when you hold the small bird.",
+            "She spoke in a gentle voice to the scared child.",
+            "A gentle breeze blew through the window."
+          ],
+          "fill_in_the_blank": "He was ___ with the injured puppy.",
+          "related_words": [
+            "soft",
+            "calm",
+            "tender",
+            "mild"
+          ],
+          "opposite": "rough"
+        },
+        {
+          "word": "loud",
+          "image": "📢",
+          "ipa": "/laʊd/",
+          "hindi": "तेज़",
+          "sentence": "The music was very loud.",
+          "definition": "Something loud makes a strong sound that you can easily hear.",
+          "definition_simple": "Making a big strong sound.",
+          "example_sentences": [
+            "The thunder was very loud last night.",
+            "Please do not be loud in the library.",
+            "She laughed in a loud happy voice."
+          ],
+          "fill_in_the_blank": "The ___ alarm woke everyone up.",
+          "related_words": [
+            "noisy",
+            "booming",
+            "strong",
+            "powerful"
+          ],
+          "opposite": "quiet"
+        },
+        {
+          "word": "quiet",
+          "image": "🤫",
+          "ipa": "/ˈkwaɪət/",
+          "hindi": "शांत",
+          "sentence": "The library is always quiet.",
+          "definition": "Quiet means making very little or no sound. It can also mean peaceful with no noise.",
+          "definition_simple": "Making very little noise. Calm and peaceful.",
+          "example_sentences": [
+            "Please be quiet during the exam.",
+            "The forest was quiet in the morning.",
+            "She sat in a quiet corner to read her book."
+          ],
+          "fill_in_the_blank": "The sleeping baby made the house very ___.",
+          "related_words": [
+            "silent",
+            "calm",
+            "peaceful",
+            "still"
+          ],
+          "opposite": "loud"
+        },
+        {
+          "word": "sharp",
+          "image": "✏️",
+          "ipa": "/ʃɑːrp/",
+          "hindi": "तीखा",
+          "sentence": "The pencil has a sharp point.",
+          "definition": "Sharp means having a fine edge for cutting. It also means quick and intelligent.",
+          "definition_simple": "Having a fine edge. Also: smart and quick.",
+          "example_sentences": [
+            "The pencil has a sharp point.",
+            "She has a sharp mind and learns very fast.",
+            "Be careful with the sharp scissors."
+          ],
+          "fill_in_the_blank": "He drew a thin line with a ___ pencil.",
+          "related_words": [
+            "pointed",
+            "keen",
+            "clever",
+            "precise"
+          ],
+          "opposite": "blunt"
+        },
+        {
+          "word": "smooth",
+          "image": "🪨",
+          "ipa": "/smuːð/",
+          "hindi": "चिकना",
+          "sentence": "The stone felt smooth and cool.",
+          "definition": "Something smooth has no rough parts. It feels even and flat when you touch it.",
+          "definition_simple": "Flat and even with no bumps.",
+          "example_sentences": [
+            "The baby skin is very smooth.",
+            "She spread butter in a smooth layer on the bread.",
+            "The road was smooth after the workers fixed it."
+          ],
+          "fill_in_the_blank": "The lake was ___ like glass in the morning.",
+          "related_words": [
+            "even",
+            "flat",
+            "silky",
+            "polished"
+          ],
+          "opposite": "rough"
+        }
+      ]
+    },
+    {
+      "tier": 6,
+      "label": "Feelings and Emotions",
+      "age_min": 9,
+      "age_max": 14,
+      "words": [
+        {
+          "word": "happy",
+          "image": "😊",
+          "ipa": "/ˈhæpi/",
+          "hindi": "खुश",
+          "sentence": "She felt happy on her birthday.",
+          "definition": "Happy is the feeling you get when things go well and you enjoy yourself.",
+          "definition_simple": "Feeling good and smiling inside.",
+          "example_sentences": [
+            "He was happy when he saw his results.",
+            "The puppy looked happy wagging its tail.",
+            "A happy home is full of laughter."
+          ],
+          "fill_in_the_blank": "She felt ___ when her friend came to visit.",
+          "related_words": [
+            "joyful",
+            "glad",
+            "cheerful",
+            "content"
+          ],
+          "opposite": "sad"
+        },
+        {
+          "word": "sad",
+          "image": "😢",
+          "ipa": "/sæd/",
+          "hindi": "उदास",
+          "sentence": "He was sad when his friend left.",
+          "definition": "Sad is the feeling you have when something bad or disappointing happens. You may want to cry.",
+          "definition_simple": "Feeling unhappy or like you want to cry.",
+          "example_sentences": [
+            "She felt sad when she lost her favourite toy.",
+            "The movie had a sad ending.",
+            "He looked sad and quiet all day."
+          ],
+          "fill_in_the_blank": "The child was ___ when the holidays ended.",
+          "related_words": [
+            "unhappy",
+            "upset",
+            "gloomy",
+            "sorrowful"
+          ],
+          "opposite": "happy"
+        },
+        {
+          "word": "angry",
+          "image": "😠",
+          "ipa": "/ˈæŋɡri/",
+          "hindi": "गुस्से में",
+          "sentence": "He was angry when someone took his pen.",
+          "definition": "Angry is a strong feeling when something unfair or wrong happens to you.",
+          "definition_simple": "Feeling very upset when something is unfair.",
+          "example_sentences": [
+            "She was angry when someone broke her toy.",
+            "He tried not to say anything when he felt angry.",
+            "Take a deep breath when you feel angry."
+          ],
+          "fill_in_the_blank": "She was ___ when her brother tore her drawing.",
+          "related_words": [
+            "furious",
+            "upset",
+            "annoyed",
+            "cross"
+          ],
+          "opposite": "calm"
+        },
+        {
+          "word": "excited",
+          "image": "🎉",
+          "ipa": "/ɪkˈsaɪtɪd/",
+          "hindi": "उत्साहित",
+          "sentence": "She was excited about the trip.",
+          "definition": "Excited is a happy energetic feeling when something good is about to happen and you cannot wait.",
+          "definition_simple": "Feeling very happy and full of energy about something coming.",
+          "example_sentences": [
+            "He was excited the night before his birthday.",
+            "The children were excited to see the circus.",
+            "She felt excited and nervous at the same time."
+          ],
+          "fill_in_the_blank": "He was very ___ about his first day at school.",
+          "related_words": [
+            "thrilled",
+            "eager",
+            "enthusiastic",
+            "energised"
+          ],
+          "opposite": "bored"
+        },
+        {
+          "word": "proud",
+          "image": "🏆",
+          "ipa": "/praʊd/",
+          "hindi": "गर्वित",
+          "sentence": "Her parents were proud of her result.",
+          "definition": "Proud is the good feeling you have when you or someone you love does something very well.",
+          "definition_simple": "Feeling good about something you or someone did well.",
+          "example_sentences": [
+            "She was proud when she won the race.",
+            "His teacher was proud of his hard work.",
+            "I am proud of myself for not giving up."
+          ],
+          "fill_in_the_blank": "He felt ___ when he finished his first painting.",
+          "related_words": [
+            "pleased",
+            "satisfied",
+            "honoured",
+            "accomplished"
+          ],
+          "opposite": "ashamed"
+        },
+        {
+          "word": "grateful",
+          "image": "🙏",
+          "ipa": "/ˈɡreɪtfəl/",
+          "hindi": "आभारी",
+          "sentence": "I am grateful for your help.",
+          "definition": "Grateful means feeling thankful for something kind that someone did for you.",
+          "definition_simple": "Feeling thankful for something good.",
+          "example_sentences": [
+            "She was grateful when her friend helped her.",
+            "I am grateful for my family and health.",
+            "He said thank you to show he was grateful."
+          ],
+          "fill_in_the_blank": "She was ___ for the kind words her teacher said.",
+          "related_words": [
+            "thankful",
+            "appreciative",
+            "blessed",
+            "glad"
+          ],
+          "opposite": "ungrateful"
+        },
+        {
+          "word": "worried",
+          "image": "😟",
+          "ipa": "/ˈwʌrid/",
+          "hindi": "चिंतित",
+          "sentence": "She was worried about the exam.",
+          "definition": "Worried means feeling nervous because you are thinking about something bad that might happen.",
+          "definition_simple": "Feeling nervous about something that might go wrong.",
+          "example_sentences": [
+            "He was worried when his mother was late.",
+            "She felt worried before the big test.",
+            "Do not be worried — it will be fine."
+          ],
+          "fill_in_the_blank": "She felt ___ when she could not find her bag.",
+          "related_words": [
+            "anxious",
+            "nervous",
+            "concerned",
+            "tense"
+          ],
+          "opposite": "relaxed"
+        },
+        {
+          "word": "scared",
+          "image": "😨",
+          "ipa": "/skerd/",
+          "hindi": "डरा हुआ",
+          "sentence": "She was scared of the loud thunder.",
+          "definition": "Scared is the feeling of fear when you think something bad might happen.",
+          "definition_simple": "Feeling afraid of something.",
+          "example_sentences": [
+            "He was scared when the lights went out.",
+            "The little girl was scared of the big dog.",
+            "It is okay to feel scared sometimes."
+          ],
+          "fill_in_the_blank": "The child was ___ during the thunderstorm.",
+          "related_words": [
+            "afraid",
+            "frightened",
+            "terrified",
+            "nervous"
+          ],
+          "opposite": "brave"
+        },
+        {
+          "word": "surprised",
+          "image": "😲",
+          "ipa": "/sərˈpraɪzd/",
+          "hindi": "हैरान",
+          "sentence": "She was surprised by the gift.",
+          "definition": "Surprised is the feeling when something unexpected happens that you did not know was coming.",
+          "definition_simple": "Feeling shocked by something you did not expect.",
+          "example_sentences": [
+            "He was surprised when everyone shouted Happy Birthday.",
+            "She looked surprised when she won first prize.",
+            "The news surprised the whole family."
+          ],
+          "fill_in_the_blank": "She was completely ___ by the party they planned.",
+          "related_words": [
+            "shocked",
+            "astonished",
+            "amazed",
+            "startled"
+          ],
+          "opposite": null
+        },
+        {
+          "word": "disappointed",
+          "image": "😞",
+          "ipa": "/ˌdɪsəˈpɔɪntɪd/",
+          "hindi": "निराश",
+          "sentence": "He was disappointed when it rained on his picnic day.",
+          "definition": "Disappointed is how you feel when something does not turn out the way you hoped.",
+          "definition_simple": "Feeling sad because something did not go as you hoped.",
+          "example_sentences": [
+            "She was disappointed when she did not win.",
+            "He felt disappointed when his team lost.",
+            "It is okay to feel disappointed — try again next time!"
+          ],
+          "fill_in_the_blank": "He was ___ when the trip was cancelled.",
+          "related_words": [
+            "let down",
+            "upset",
+            "discouraged",
+            "sad"
+          ],
+          "opposite": "pleased"
+        }
+      ]
+    },
+    {
+      "tier": 7,
+      "label": "The World Around Me",
+      "age_min": 10,
+      "age_max": 16,
+      "words": [
+        {
+          "word": "market",
+          "image": "🛒",
+          "ipa": "/ˈmɑːrkɪt/",
+          "hindi": "बाज़ार",
+          "sentence": "We buy vegetables at the market.",
+          "definition": "A market is a place where people buy and sell food, clothes, and other goods.",
+          "definition_simple": "A place where people buy and sell things.",
+          "example_sentences": [
+            "My mother goes to the market every Saturday.",
+            "The fish market smells very strong.",
+            "We found fresh mangoes at the market."
+          ],
+          "fill_in_the_blank": "She bought flowers at the ___.",
+          "related_words": [
+            "shop",
+            "bazaar",
+            "store",
+            "stall"
+          ],
+          "opposite": null
+        },
+        {
+          "word": "hospital",
+          "image": "🏥",
+          "ipa": "/ˈhɒspɪtl/",
+          "hindi": "अस्पताल",
+          "sentence": "The doctor works at the hospital.",
+          "definition": "A hospital is a place where sick or injured people go to get better. Doctors and nurses work there.",
+          "definition_simple": "A place where sick people get better.",
+          "example_sentences": [
+            "She was taken to the hospital after falling.",
+            "The hospital has many doctors and nurses.",
+            "He was happy to leave the hospital and go home."
+          ],
+          "fill_in_the_blank": "The doctor at the ___ helped me feel better.",
+          "related_words": [
+            "clinic",
+            "doctor",
+            "nurse",
+            "medicine"
+          ],
+          "opposite": null
+        },
+        {
+          "word": "library",
+          "image": "📚",
+          "ipa": "/ˈlaɪbreri/",
+          "hindi": "पुस्तकालय",
+          "sentence": "She borrowed three books from the library.",
+          "definition": "A library is a place full of books that people can read or borrow. You must be quiet inside.",
+          "definition_simple": "A quiet place full of books you can read or borrow.",
+          "example_sentences": [
+            "I visit the library every week to find new books.",
+            "The library has thousands of books on every topic.",
+            "Please be quiet in the library."
+          ],
+          "fill_in_the_blank": "He borrowed a book about stars from the ___.",
+          "related_words": [
+            "books",
+            "reading",
+            "knowledge",
+            "study"
+          ],
+          "opposite": null
+        },
+        {
+          "word": "garden",
+          "image": "🌻",
+          "ipa": "/ˈɡɑːrdən/",
+          "hindi": "बगीचा",
+          "sentence": "The roses in the garden smell lovely.",
+          "definition": "A garden is a piece of land where plants, flowers, or vegetables are grown and cared for.",
+          "definition_simple": "A place where plants and flowers grow.",
+          "example_sentences": [
+            "She waters her garden every morning.",
+            "The garden was full of colourful butterflies.",
+            "Grandma grows tomatoes in her garden."
+          ],
+          "fill_in_the_blank": "The children played in the ___ after school.",
+          "related_words": [
+            "park",
+            "flowers",
+            "nature",
+            "plants"
+          ],
+          "opposite": null
+        },
+        {
+          "word": "village",
+          "image": "🏡",
+          "ipa": "/ˈvɪlɪdʒ/",
+          "hindi": "गाँव",
+          "sentence": "Her grandmother lives in a small village.",
+          "definition": "A village is a small settlement in the countryside with fewer people than a town or city.",
+          "definition_simple": "A small quiet place with few houses in the countryside.",
+          "example_sentences": [
+            "The village has only one school and one market.",
+            "Life in the village is peaceful and quiet.",
+            "He visits his grandparents village every summer."
+          ],
+          "fill_in_the_blank": "The children in the ___ played by the river.",
+          "related_words": [
+            "town",
+            "countryside",
+            "community",
+            "rural"
+          ],
+          "opposite": "city"
+        },
+        {
+          "word": "city",
+          "image": "🏙️",
+          "ipa": "/ˈsɪti/",
+          "hindi": "शहर",
+          "sentence": "Mumbai is a big city in India.",
+          "definition": "A city is a large busy place with many people buildings shops and roads.",
+          "definition_simple": "A large busy place with lots of people and buildings.",
+          "example_sentences": [
+            "The city never sleeps.",
+            "She moved to the city to study.",
+            "The city has tall buildings and many cars."
+          ],
+          "fill_in_the_blank": "Delhi is a very big ___ with millions of people.",
+          "related_words": [
+            "town",
+            "urban",
+            "metropolitan",
+            "capital"
+          ],
+          "opposite": "village"
+        },
+        {
+          "word": "bridge",
+          "image": "🌉",
+          "ipa": "/brɪdʒ/",
+          "hindi": "पुल",
+          "sentence": "We crossed the bridge over the river.",
+          "definition": "A bridge is a structure built over a river or gap so that people can cross from one side to the other.",
+          "definition_simple": "A path built over water so you can cross.",
+          "example_sentences": [
+            "The old wooden bridge swayed in the wind.",
+            "They built a new bridge over the river.",
+            "She walked across the bridge and looked at the water below."
+          ],
+          "fill_in_the_blank": "The children crossed the ___ to get to school.",
+          "related_words": [
+            "crossing",
+            "overpass",
+            "arch",
+            "connect"
+          ],
+          "opposite": null
+        },
+        {
+          "word": "station",
+          "image": "🚉",
+          "ipa": "/ˈsteɪʃən/",
+          "hindi": "स्टेशन",
+          "sentence": "We met at the railway station.",
+          "definition": "A station is a place where trains or buses stop to pick up and drop off passengers.",
+          "definition_simple": "A place where trains or buses stop for people.",
+          "example_sentences": [
+            "The train leaves from Platform 3 at the station.",
+            "She waited at the station for her family.",
+            "The bus station was very crowded on Friday."
+          ],
+          "fill_in_the_blank": "They waited at the ___ for the last train.",
+          "related_words": [
+            "platform",
+            "terminal",
+            "airport",
+            "depot"
+          ],
+          "opposite": null
+        },
+        {
+          "word": "museum",
+          "image": "🏛️",
+          "ipa": "/mjuːˈziːəm/",
+          "hindi": "संग्रहालय",
+          "sentence": "We saw old paintings at the museum.",
+          "definition": "A museum keeps and displays important objects like artefacts and paintings for people to see and learn about.",
+          "definition_simple": "A place where you see and learn about old or important things.",
+          "example_sentences": [
+            "The school trip to the museum was exciting.",
+            "The museum had dinosaur bones and ancient coins.",
+            "I love visiting the museum to learn about history."
+          ],
+          "fill_in_the_blank": "They saw ancient coins at the ___.",
+          "related_words": [
+            "gallery",
+            "exhibition",
+            "history",
+            "artefact"
+          ],
+          "opposite": null
+        },
+        {
+          "word": "journey",
+          "image": "🗺️",
+          "ipa": "/ˈdʒɜːrni/",
+          "hindi": "यात्रा",
+          "sentence": "The journey to the mountains took six hours.",
+          "definition": "A journey is a long trip from one place to another by train car bus or on foot.",
+          "definition_simple": "A trip from one place to another.",
+          "example_sentences": [
+            "The train journey was long but beautiful.",
+            "Learning English is a journey — enjoy every step.",
+            "She packed her bag for the journey the night before."
+          ],
+          "fill_in_the_blank": "The ___ across the country took two days by train.",
+          "related_words": [
+            "trip",
+            "travel",
+            "voyage",
+            "expedition"
+          ],
+          "opposite": null
+        }
       ]
     }
   ]

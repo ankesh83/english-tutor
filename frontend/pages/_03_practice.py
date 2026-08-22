@@ -74,26 +74,26 @@ def _assess(audio_bytes: bytes, target_text: str, level: int = 1) -> dict | None
 
 # ── TTS "Hear it" button — fetches audio from backend, plays with st.audio() ──
 
-def _hear_button(text: str, key: str, lang: str = "en-US"):
+def _hear_button(text: str, key: str, lang: str = "en-US", mode: str = "normal", label: str = None):
     """Fetch synthesised audio from /pronunciation/tts and play it inline."""
     import requests as _req  # noqa: PLC0415
 
+    display_label = label or (f"🔊 {text}" if mode == "syllable" else "🔊 Hear Correct Pronunciation")
     btn_key  = f"hear_btn_{key}"
     play_key = f"hear_audio_{key}"
 
-    if st.button("🔊 Hear Correct Pronunciation",
-                 key=btn_key, use_container_width=True):
-        with st.spinner("Loading audio..."):
+    if st.button(display_label, key=btn_key, use_container_width=True):
+        with st.spinner("Loading..."):
             try:
                 resp = _req.get(
                     f"{api_client.BACKEND_URL}/pronunciation/tts",
-                    params={"text": text, "lang": lang},
+                    params={"text": text, "lang": lang, "mode": mode},
                     timeout=15,
                 )
                 if resp.status_code == 200:
                     st.session_state[play_key] = resp.content
                 else:
-                    st.warning("Could not load audio. Backend TTS unavailable.")
+                    st.warning("Could not load audio.")
             except Exception:
                 st.warning("Could not reach backend for audio.")
 
@@ -102,44 +102,70 @@ def _hear_button(text: str, key: str, lang: str = "en-US"):
         st.audio(audio_bytes, format="audio/wav", autoplay=True)
 
 
-# ── IPA reference display ─────────────────────────────────────────────────────
+# ── Child-friendly pronunciation guide (replaces IPA reference) ──────────────
 
-def _render_ipa_reference(item: dict):
-    ipa        = item.get("ipa", "")
-    sound_like = item.get("sound_like", "")
-    hindi_hint = item.get("hindi_hint", "") or item.get("hindi", "")
+def _render_pronunciation_guide(item: dict):
+    """
+    Show child-friendly pronunciation guide.
+    Uses new fields: say_it_like, syllables, stress_syllable, first_sound_hindi, mouth_tip, common_mistake.
+    Falls back gracefully to old ipa/sound_like/hindi_hint fields if new fields missing.
+    """
+    say_it_like    = item.get("say_it_like", item.get("sound_like", ""))
+    syllables      = item.get("syllables", [])
+    stress_syl     = item.get("stress_syllable", 1)
+    first_sound_hi = item.get("first_sound_hindi", "")
+    mouth_tip      = item.get("mouth_tip", item.get("hindi_hint", ""))
+    common_mistake = item.get("common_mistake", "")
+
+    # Build syllable display: stressed syllable in bold/caps
+    syl_display = ""
+    if syllables:
+        parts = []
+        for i, syl in enumerate(syllables, 1):
+            if i == stress_syl:
+                parts.append(f"<strong style='color:#FFD700; font-size:1.2em'>{syl.upper()}</strong>")
+            else:
+                parts.append(f"<span style='color:rgba(255,255,255,0.8)'>{syl}</span>")
+        syl_display = " · ".join(parts)
 
     st.markdown(f"""
         <div style='background:rgba(0,0,0,0.25); border-radius:16px;
                     padding:16px 20px; margin-bottom:10px'>
             <div style='color:rgba(255,255,255,0.5); font-size:0.75rem;
-                        text-transform:uppercase; letter-spacing:1px; margin-bottom:6px'>
-                🔊 Reference — how it should sound
+                        text-transform:uppercase; letter-spacing:1px; margin-bottom:10px'>
+                🗣️ How to say it
             </div>
-            <div style='display:flex; align-items:center; gap:16px; flex-wrap:wrap'>
-                <div>
-                    <span style='color:rgba(255,255,255,0.5); font-size:0.8rem'>IPA</span><br>
-                    <code style='background:rgba(255,255,255,0.1); color:#FFD700;
-                                 font-size:1.3rem; padding:4px 10px; border-radius:8px'>
-                        {ipa}
-                    </code>
-                </div>
-                {"" if not sound_like else f'''
-                <div>
-                    <span style="color:rgba(255,255,255,0.5); font-size:0.8rem">Sounds like</span><br>
-                    <span style="color:white; font-size:1.2rem; font-weight:700">
-                        &ldquo;{sound_like}&rdquo;
-                    </span>
-                </div>
-                '''}
+            {"" if not say_it_like else f'''
+            <div style='color:white; font-size:1.3rem; font-weight:700; margin-bottom:8px'>
+                Say it like: <span style='color:#56CCF2'>&ldquo;{say_it_like}&rdquo;</span>
             </div>
+            '''}
+            {"" if not syl_display else f'''
+            <div style='margin-bottom:8px; font-size:1.1rem'>
+                Syllables: {syl_display}
+            </div>
+            '''}
+            {"" if not first_sound_hi else f'''
+            <div style='color:rgba(255,255,255,0.8); font-size:0.95rem; margin-bottom:6px'>
+                🔤 First sound like Hindi: <strong style='font-size:1.2rem; color:#FFD700'>{first_sound_hi}</strong>
+            </div>
+            '''}
         </div>
     """, unsafe_allow_html=True)
 
-    if hindi_hint:
+    if mouth_tip:
         st.markdown(f"""
             <div class='hindi-hint'>
-                💡 <strong>Hindi Hint:</strong> {hindi_hint}
+                👄 <strong>Tip:</strong> {mouth_tip}
+            </div>
+        """, unsafe_allow_html=True)
+
+    if common_mistake:
+        st.markdown(f"""
+            <div style='background:rgba(244,67,54,0.15); border-left:3px solid #F44336;
+                        border-radius:8px; padding:10px 14px; margin-top:8px;
+                        color:rgba(255,255,255,0.9); font-size:0.9rem'>
+                ⚠️ {common_mistake}
             </div>
         """, unsafe_allow_html=True)
 
@@ -193,20 +219,40 @@ def _render_score(result: dict, show_completeness: bool = False):
 
     phonemes = result.get("phoneme_detail", [])
     if phonemes:
-        st.markdown("<br>**Phoneme breakdown:**", unsafe_allow_html=True)
+        # IPA to English char mapping (same as backend, for display only)
+        _IPA_DISPLAY = {
+            "æ":"a","eɪ":"a","ɪ":"i","iː":"ee","ʌ":"u","uː":"oo",
+            "ɒ":"o","oʊ":"o","aɪ":"i","aʊ":"ou","ð":"th","θ":"th",
+            "v":"v","w":"w","ŋ":"ng","ʃ":"sh","dʒ":"j","tʃ":"ch",
+            "r":"r","f":"f","z":"z","l":"l","n":"n","m":"m",
+            "p":"p","b":"b","t":"t","d":"d","k":"k","g":"g","s":"s","h":"h",
+        }
+        _IPA_HINDI = {
+            "æ":"ऐ","eɪ":"ए","ɪ":"इ","iː":"ई","ʌ":"अ","uː":"ऊ",
+            "ɒ":"ऑ","oʊ":"ओ","ð":"द","θ":"थ","v":"व","w":"व",
+            "ŋ":"ङ","ʃ":"श","dʒ":"ज","r":"र","f":"फ","z":"ज़",
+        }
+        st.markdown("<br>**How did each sound go?**", unsafe_allow_html=True)
         cols = st.columns(min(len(phonemes), 6))
         for i, ph in enumerate(phonemes[:6]):
+            ph_ipa   = ph.get("phoneme", "")
             ph_score = ph.get("score", 0)
             ph_color = "#4CAF50" if ph_score >= 80 else "#FF9800" if ph_score >= 60 else "#F44336"
+            ph_emoji = "✅" if ph_score >= 80 else "👍" if ph_score >= 60 else "⚠️"
+            # Show English char, fallback to IPA if unknown
+            display_char = _IPA_DISPLAY.get(ph_ipa, ph_ipa)
+            hindi_sound  = _IPA_HINDI.get(ph_ipa, "")
+            hindi_div = f"<div style='font-size:0.8rem; color:rgba(255,255,255,0.6)'>{hindi_sound}</div>" if hindi_sound else ""
             with cols[i % len(cols)]:
                 st.markdown(f"""
                     <div style='text-align:center; background:rgba(0,0,0,0.2);
                                 border-radius:12px; padding:8px'>
-                        <div style='font-size:1.1rem; font-family:monospace; color:white'>
-                            /{ph.get("phoneme","")}/
+                        <div style='font-size:1.2rem; font-weight:700; color:white'>
+                            &quot;{display_char}&quot;
                         </div>
+                        {hindi_div}
                         <div style='font-size:0.9rem; font-weight:700; color:{ph_color}'>
-                            {ph_score:.0f}%
+                            {ph_score:.0f}% {ph_emoji}
                         </div>
                     </div>
                 """, unsafe_allow_html=True)
@@ -303,8 +349,19 @@ def _render_alphabet_practice():
     """, unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
-    _render_ipa_reference(item)
-    _hear_button(item["example_word"], key=f"hear_alpha_{idx}")
+    _render_pronunciation_guide(item)
+    # Syllable-by-syllable hear buttons
+    syllables = item.get("syllables", [])
+    if syllables:
+        st.markdown("<div style='text-align:center; color:rgba(255,255,255,0.7); font-size:0.85rem; margin:6px 0'>Listen syllable by syllable:</div>", unsafe_allow_html=True)
+        syl_cols = st.columns(len(syllables) + 1)
+        for si, syl in enumerate(syllables):
+            with syl_cols[si]:
+                _hear_button(syl, key=f"hear_syl_{idx}_{si}", lang="en-US", mode="syllable")
+        with syl_cols[-1]:
+            _hear_button(item["example_word"], key=f"hear_alpha_slow_{idx}", lang="en-US")
+    else:
+        _hear_button(item["example_word"], key=f"hear_alpha_{idx}")
     st.markdown("<br>", unsafe_allow_html=True)
     _mic_and_score(item["example_word"], level=1, mic_key=f"alpha_{idx}")
     _nav_buttons(idx, len(alphabets), "alpha_idx")
@@ -335,8 +392,19 @@ def _render_word_practice():
     """, unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
-    _render_ipa_reference(item)
-    _hear_button(item["word"], key=f"hear_word_{idx}")
+    _render_pronunciation_guide(item)
+    # Syllable-by-syllable hear buttons
+    syllables = item.get("syllables", [])
+    if syllables:
+        st.markdown("<div style='text-align:center; color:rgba(255,255,255,0.7); font-size:0.85rem; margin:6px 0'>Listen syllable by syllable:</div>", unsafe_allow_html=True)
+        syl_cols = st.columns(len(syllables) + 1)
+        for si, syl in enumerate(syllables):
+            with syl_cols[si]:
+                _hear_button(syl, key=f"hear_syl_{idx}_{si}", lang="en-US", mode="syllable")
+        with syl_cols[-1]:
+            _hear_button(item["word"], key=f"hear_word_slow_{idx}", lang="en-US")
+    else:
+        _hear_button(item["word"], key=f"hear_word_{idx}")
     st.markdown("<br>", unsafe_allow_html=True)
     _mic_and_score(item["word"], level=2, mic_key=f"word_{idx}")
     _nav_buttons(idx, len(words), "word_idx")
@@ -410,7 +478,7 @@ def _render_vocab_practice():
     """, unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
-    _render_ipa_reference(item)
+    _render_pronunciation_guide(item)
     st.markdown("<br>", unsafe_allow_html=True)
 
     _hear_button(item["word"], key=f"hear_vocab_{tier_idx}_{word_idx}")
@@ -474,7 +542,84 @@ def _render_sentence_practice():
 
 # ── LEVEL 5 — Short Stories (read full story at once) ─────────────────────────
 
-def _render_story_practice():
+def _render_punctuation_lessons():
+    """Punctuation lesson viewer for Level 5 - Reading Rules tab."""
+    lessons = _load("punctuation_lessons.json", "lessons")
+    if not lessons:
+        st.info("Punctuation lessons coming soon!")
+        return
+
+    lesson_idx = st.session_state.get("punct_idx", 0)
+
+    # Lesson selector row
+    lesson_names = [f"{l['emoji']} {l['name']}" for l in lessons]
+    cols = st.columns(len(lessons))
+    for i, (col, name) in enumerate(zip(cols, lesson_names)):
+        with col:
+            is_active = (i == lesson_idx)
+            if st.button(name, key=f"punct_tab_{i}",
+                         type="primary" if is_active else "secondary",
+                         use_container_width=True):
+                st.session_state.punct_idx = i
+                st.rerun()
+
+    st.markdown("<br>", unsafe_allow_html=True)
+    lesson = lessons[lesson_idx]
+
+    # Big symbol display
+    st.markdown(f"""
+        <div style='text-align:center; padding:16px 0'>
+            <div style='font-size:5rem'>{lesson['emoji']}</div>
+            <div style='color:#FFD700; font-size:3rem; font-weight:900;
+                        font-family:monospace; margin:8px 0'>{lesson['symbol']}</div>
+            <div style='color:white; font-size:1.4rem; font-weight:700'>{lesson['name']}</div>
+            <div style='color:rgba(255,255,255,0.6); font-size:1rem'>{lesson.get('hindi_name','')}</div>
+        </div>
+    """, unsafe_allow_html=True)
+
+    # Rule
+    st.markdown(f"""
+        <div style='background:rgba(255,255,255,0.1); border-radius:16px;
+                    padding:16px; margin:12px 0; text-align:center'>
+            <div style='color:white; font-size:1.1rem; font-weight:600'>
+                {lesson.get('rule','')}
+            </div>
+            <div style='color:rgba(255,255,255,0.6); font-size:0.95rem; margin-top:6px;
+                        font-style:italic'>
+                {lesson.get('hindi_rule','')}
+            </div>
+        </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown(f"<div style='color:rgba(255,255,255,0.7); text-align:center; margin:8px 0'>{lesson.get('instruction','')}</div>", unsafe_allow_html=True)
+
+    # Practice sentences
+    practice = lesson.get("practice_sentences", [])
+    if practice:
+        for pi, sent in enumerate(practice):
+            text  = sent if isinstance(sent, str) else sent.get("text", "")
+            hindi = "" if isinstance(sent, str) else sent.get("hindi_context", "")
+
+            hindi_div = f"<div style='color:rgba(255,255,255,0.5); font-size:0.9rem; font-style:italic; margin-top:-6px; margin-bottom:8px'>{hindi}</div>" if hindi else ""
+            st.markdown(f"""
+                <div style='background:rgba(255,255,255,0.08); border-radius:12px;
+                            padding:16px; margin:10px 0; font-family:Georgia,serif;
+                            font-size:1.15rem; color:white; line-height:1.8'>
+                    {text}
+                </div>
+                {hindi_div}
+            """, unsafe_allow_html=True)
+
+            col1, col2 = st.columns(2)
+            with col1:
+                _hear_button(text, key=f"hear_punct_{lesson_idx}_{pi}", mode="slow",
+                             label="🔊 Hear it read")
+            with col2:
+                _mic_and_score(text, level=5, mic_key=f"punct_{lesson_idx}_{pi}",
+                               show_completeness=True)
+
+
+def _render_story_tab():
     stories = load_stories()
     if not stories:
         st.error("stories.json not found.")
@@ -631,6 +776,15 @@ def _render_story_practice():
         if st.button("📚 Other Stories", use_container_width=True, key="story_back"):
             st.session_state.story_idx = None
             st.rerun()
+
+
+def _render_story_practice():
+    """Level 5 entry point — two tabs: Stories and Reading Rules."""
+    tab_stories, tab_rules = st.tabs(["📖 Stories", "📍 Reading Rules"])
+    with tab_stories:
+        _render_story_tab()
+    with tab_rules:
+        _render_punctuation_lessons()
 
 
 # ── LEVEL 6 — Grammar Game ────────────────────────────────────────────────────

@@ -1,0 +1,275 @@
+{
+  "version": "1.0",
+  "description": "Master vocabulary — native-speaker learning approach. Hindi is a bridge, not the definition.",
+  "words": [
+    {
+      "id": "v001",
+      "word": "apple",
+      "image": "🍎",
+      "category": "food",
+      "age_min": 6,
+      "age_max": 10,
+      "difficulty": 1,
+      "definition": "A round fruit that grows on trees. It can be red, green, or yellow and tastes sweet and crunchy.",
+      "definition_simple": "A sweet fruit you can eat.",
+      "example_sentences": [
+        "I eat an apple every morning.",
+        "The apple is red and shiny.",
+        "She gave an apple to her teacher."
+      ],
+      "fill_in_the_blank": "I ate a red ___ for lunch.",
+      "use_it_now": "What colour apple do you like — red, green, or yellow?",
+      "related_words": ["fruit", "mango", "banana", "orange"],
+      "opposite": null,
+      "word_family": {},
+      "context_story": "Riya was hungry after school. She took a red apple from the kitchen. She bit into it — it was sweet and juicy!",
+      "memory_tip": "Apple starts with A — A is for Apple!",
+      "hindi_bridge": "सेब (seb) in Hindi — when you want to say seb in English, say apple!"
+    },
+    {
+      "id": "v002",
+      "word": "brave",
+      "image": "🦁",
+      "category": "describing",
+      "age_min": 8,
+      "age_max": 14,
+      "difficulty": 2,
+      "definition": "Someone who is brave is not afraid to do hard or scary things. They face danger or difficulty without running away.",
+      "definition_simple": "Not scared. Ready to do something hard.",
+      "example_sentences": [
+        "The brave firefighter ran into the burning building.",
+        "It is brave to speak in front of the whole class.",
+        "She was brave enough to say sorry, even when it was hard."
+      ],
+      "fill_in_the_blank": "The ___ knight fought the dragon without fear.",
+      "use_it_now": "Tell me about a time you were brave. What did you do?",
+      "related_words": ["courageous", "bold", "fearless", "strong"],
+      "opposite": "cowardly",
+      "word_family": {
+        "noun": "bravery",
+        "adverb": "bravely"
+      },
+      "context_story": "Arjun was scared of the dark, but one night the lights went out. He bravely got up and found the torch. Everyone said he was very brave.",
+      "memory_tip": "Think of a brave lion 🦁 — lions are brave and so are you!",
+      "hindi_bridge": "बहादुर (bahadur) in Hindi — when you want to say bahadur in English, say brave!"
+    },
+    {
+      "id": "v003",
+      "word": "curious",
+      "image": "🔍",
+      "category": "describing",
+      "age_min": 10,
+      "age_max": 16,
+      "difficulty": 3,
+      "definition": "A curious person wants to learn and know more about things. They ask questions and explore the world around them.",
+      "definition_simple": "Wanting to learn more and ask questions.",
+      "example_sentences": [
+        "The curious student asked the teacher many questions.",
+        "She was curious about why the sky is blue.",
+        "A curious mind is a learning mind."
+      ],
+      "fill_in_the_blank": "The ___ cat looked into every corner of the room.",
+      "use_it_now": "What is one thing you are curious about right now? Ask a question about it!",
+      "related_words": ["inquisitive", "eager", "interested", "wondering"],
+      "opposite": "uninterested",
+      "word_family": {
+        "noun": "curiosity",
+        "adverb": "curiously"
+      },
+      "context_story": "Priya was very curious about stars. She read every book about space. Her curiosity made her a great scientist one day.",
+      "memory_tip": "Curious has 'cure' inside it — being curious cures boredom!",
+      "hindi_bridge": "जिज्ञासु (jigyaasu) in Hindi — a person who always wants to know more."
+    },
+    {
+      "id": "v004",
+      "word": "friendship",
+      "image": "🤝",
+      "category": "abstract",
+      "age_min": 10,
+      "age_max": 16,
+      "difficulty": 3,
+      "definition": "Friendship is the warm feeling between people who like and trust each other. Friends help each other and share happy and sad moments.",
+      "definition_simple": "The bond between good friends who care for each other.",
+      "example_sentences": [
+        "True friendship means being there for someone in hard times.",
+        "Their friendship started on the first day of school.",
+        "Friendship is one of the most valuable things in life."
+      ],
+      "fill_in_the_blank": "The ___ between Riya and Arjun grew stronger every year.",
+      "use_it_now": "Describe what makes a good friend. Use the word friendship in your answer.",
+      "related_words": ["bond", "companionship", "loyalty", "trust"],
+      "opposite": "rivalry",
+      "word_family": {
+        "noun (person)": "friend",
+        "adjective": "friendly",
+        "adverb": "in a friendly way"
+      },
+      "context_story": "Riya and Priya met in Class 1. They shared lunch, helped with homework, and laughed together. Their friendship lasted many years.",
+      "memory_tip": "Friend + ship — friendship is like a ship that carries you through life together!",
+      "hindi_bridge": "दोस्ती (dosti) in Hindi — when you want to say dosti in English, say friendship!"
+    },
+    {
+      "id": "v005",
+      "word": "rain",
+      "image": "🌧️",
+      "category": "nature",
+      "age_min": 7,
+      "age_max": 12,
+      "difficulty": 1,
+      "definition": "Rain is water that falls from clouds in small drops. It makes the ground wet and helps plants grow.",
+      "definition_simple": "Water that falls from the sky.",
+      "example_sentences": [
+        "The rain made the garden smell fresh and clean.",
+        "We played inside because of the heavy rain.",
+        "After the rain, a rainbow appeared in the sky."
+      ],
+      "fill_in_the_blank": "The children danced in the warm summer ___.",
+      "use_it_now": "What do you like to do on a rainy day?",
+      "related_words": ["shower", "drizzle", "storm", "cloud", "rainbow"],
+      "opposite": "sunshine",
+      "word_family": {
+        "adjective": "rainy",
+        "verb": "to rain"
+      },
+      "context_story": "It had not rained for many days. The plants looked dry and sad. Then dark clouds came and it rained for an hour. The garden was happy again!",
+      "memory_tip": "Rain → Rainbow — rain always brings colour after it!",
+      "hindi_bridge": "बारिश (baarish) in Hindi — when you want to say baarish in English, say rain!"
+    },
+    {
+      "id": "v006",
+      "word": "grateful",
+      "image": "🙏",
+      "category": "emotions",
+      "age_min": 9,
+      "age_max": 16,
+      "difficulty": 2,
+      "definition": "When you feel grateful, you are happy and thankful for something good that happened or something someone did for you.",
+      "definition_simple": "Feeling happy and thankful for something good.",
+      "example_sentences": [
+        "She was grateful to her teacher for explaining the hard problem.",
+        "I am grateful for my family and friends.",
+        "He felt grateful when his friend helped him move."
+      ],
+      "fill_in_the_blank": "She was ___ for the kind words her friend said.",
+      "use_it_now": "Name three things you are grateful for today.",
+      "related_words": ["thankful", "appreciative", "glad", "blessed"],
+      "opposite": "ungrateful",
+      "word_family": {
+        "noun": "gratitude",
+        "adverb": "gratefully"
+      },
+      "context_story": "Arjun fell down and hurt his knee. His friend ran to get help. Later, Arjun said, 'I am so grateful you were there.' The friend smiled.",
+      "memory_tip": "Grateful sounds like 'great-ful' — when you get something great, you feel grateful!",
+      "hindi_bridge": "आभारी (aabhaari) in Hindi — feeling thankful in your heart."
+    },
+    {
+      "id": "v007",
+      "word": "discover",
+      "image": "🗺️",
+      "category": "actions",
+      "age_min": 10,
+      "age_max": 16,
+      "difficulty": 2,
+      "definition": "To discover something means to find or learn it for the first time. It can be a new place, idea, or fact that you did not know before.",
+      "definition_simple": "To find something for the first time.",
+      "example_sentences": [
+        "Scientists discover new medicines every year.",
+        "She discovered a beautiful waterfall while hiking.",
+        "He discovered that he loved painting only after trying it."
+      ],
+      "fill_in_the_blank": "The explorer wanted to ___ new lands across the ocean.",
+      "use_it_now": "What is something new you discovered this week — a fact, a skill, or a place?",
+      "related_words": ["find", "explore", "uncover", "learn", "detect"],
+      "opposite": "ignore",
+      "word_family": {
+        "noun": "discovery",
+        "adjective": "discoverable"
+      },
+      "context_story": "A young girl dug in her garden and found an old coin. She had discovered a piece of history! She took it to school and told everyone.",
+      "memory_tip": "Dis-cover — to remove the cover and see what is underneath!",
+      "hindi_bridge": "खोज करना (khoj karna) in Hindi — when you make a khoj, you discover something!"
+    },
+    {
+      "id": "v008",
+      "word": "patient",
+      "image": "⏳",
+      "category": "describing",
+      "age_min": 9,
+      "age_max": 16,
+      "difficulty": 2,
+      "definition": "A patient person can wait calmly without getting angry or upset. They do not rush and they stay calm even when things take a long time.",
+      "definition_simple": "Able to wait calmly without getting upset.",
+      "example_sentences": [
+        "A good teacher is patient with students who learn slowly.",
+        "Be patient — the bus will come soon.",
+        "She patiently waited in the queue for two hours."
+      ],
+      "fill_in_the_blank": "The ___ gardener watered the seeds every day and waited for them to grow.",
+      "use_it_now": "Is it easy for you to be patient? When is it hardest to wait?",
+      "related_words": ["calm", "steady", "composed", "tolerant"],
+      "opposite": "impatient",
+      "word_family": {
+        "noun": "patience",
+        "adverb": "patiently"
+      },
+      "context_story": "Riya was learning to ride a bicycle. She fell many times. But she was patient and kept trying. After a week, she could ride perfectly!",
+      "memory_tip": "Pa-tient — patience is the tient (tent) you shelter in while waiting!",
+      "hindi_bridge": "धैर्यवान (dhairyavaan) in Hindi — someone with dhairya (patience)."
+    },
+    {
+      "id": "v009",
+      "word": "beautiful",
+      "image": "🌸",
+      "category": "describing",
+      "age_min": 8,
+      "age_max": 16,
+      "difficulty": 1,
+      "definition": "Something beautiful looks, sounds, or feels very pleasing and nice. It makes you happy to see or hear it.",
+      "definition_simple": "Very pretty or pleasing to see.",
+      "example_sentences": [
+        "The flowers in the garden are beautiful.",
+        "She has a beautiful singing voice.",
+        "What a beautiful sunset today!"
+      ],
+      "fill_in_the_blank": "The ___ butterfly had blue and gold wings.",
+      "use_it_now": "Look around you. What is one beautiful thing you can see right now?",
+      "related_words": ["pretty", "lovely", "gorgeous", "attractive", "stunning"],
+      "opposite": "ugly",
+      "word_family": {
+        "noun": "beauty",
+        "adverb": "beautifully",
+        "verb": "beautify"
+      },
+      "context_story": "Priya walked into the garden in the morning. She saw flowers of every colour. 'How beautiful!' she whispered. She sat there smiling for a long time.",
+      "memory_tip": "Beautiful = full of beauty. If something has lots of beauty, it is beautiful!",
+      "hindi_bridge": "सुंदर (sundar) in Hindi — when you want to say sundar in English, say beautiful!"
+    },
+    {
+      "id": "v010",
+      "word": "school",
+      "image": "🏫",
+      "category": "world",
+      "age_min": 6,
+      "age_max": 12,
+      "difficulty": 1,
+      "definition": "A school is a place where children go to learn. Teachers help students learn reading, writing, maths, and many other things.",
+      "definition_simple": "A place where children go to learn.",
+      "example_sentences": [
+        "I go to school from Monday to Friday.",
+        "Our school has a big library and a playground.",
+        "She loves school because she enjoys learning new things."
+      ],
+      "fill_in_the_blank": "Every morning, he woke up early to get ready for ___.",
+      "use_it_now": "What is your favourite subject at school and why?",
+      "related_words": ["class", "lesson", "teacher", "classroom", "education"],
+      "opposite": null,
+      "word_family": {
+        "adjective": "scholastic",
+        "verb": "to school (to teach)"
+      },
+      "context_story": "On the first day of school, Arjun was nervous. But his teacher smiled at him and said, 'Welcome!' Soon he made friends and loved school.",
+      "memory_tip": "School has the word 'cool' inside — school is cool!",
+      "hindi_bridge": "विद्यालय (vidyalay) or स्कूल (school) in Hindi — both words are used in India!"
+    }
+  ]
+}

@@ -3,6 +3,7 @@ English Tutor API — FastAPI entry point
 Phases 2-5: Auth, user progress, curriculum, conversation, pronunciation feedback.
 """
 
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -12,10 +13,16 @@ app = FastAPI(
     version="0.2.0",
 )
 
-# ── CORS (allow Streamlit frontend + future mobile app) ─────────────────────
+# ── CORS — read allowed origins from environment variable ────────────────────
+# Local dev:     ALLOWED_ORIGINS=http://localhost:3000,http://localhost:8501
+# Tailscale:     ALLOWED_ORIGINS=https://your-mac.tail1234.ts.net,http://localhost:3000
+# Azure deploy:  ALLOWED_ORIGINS=https://your-app.azurestaticapps.net
+_raw_origins = os.getenv("ALLOWED_ORIGINS", "*")
+_origins = [o.strip() for o in _raw_origins.split(",") if o.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],     # restrict in production
+    allow_origins=_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

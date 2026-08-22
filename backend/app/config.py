@@ -30,7 +30,8 @@ class Settings(BaseSettings):
     openai_model: str = "gpt-4o-mini"
 
     # ── Database ──────────────────────────────────────────────────────────────
-    database_url: str = "sqlite+aiosqlite:///./english_tutor.db"
+    # Absolute path so backend/ cwd doesn't create a second DB in the wrong place
+    database_url: str = f"sqlite+aiosqlite:///{_PROJECT_ROOT}/english_tutor.db"
 
     # ── Auth ──────────────────────────────────────────────────────────────────
     secret_key: str = "change_me_to_a_random_32_char_string_in_prod"

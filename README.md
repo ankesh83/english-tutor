@@ -4,35 +4,87 @@
 
 ---
 
-## Quick Start (5 minutes)
+## Start From Scratch
+
+### 🐳 Docker — One Command (Recommended)
 
 ```bash
-# 1. Install espeak-ng (required for phoneme analysis)
-brew install espeak-ng          # macOS
-# sudo apt-get install espeak-ng  # Ubuntu/Debian
+cd ~/IdeaProjects/english-tutor
 
-# 2. Create virtual environment
-python3 -m venv .venv
-source .venv/bin/activate       # Windows: .venv\Scripts\activate
-
-# 3. Install dependencies
-pip install -r backend/requirements.txt
-
-# 4. Set up secrets
+# 1. Fill in secrets (first time only)
 cp .env.example .env
-# Open .env and add your Azure Speech Key + OpenAI Key
+# Edit .env: set AZURE_SPEECH_KEY, AZURE_SPEECH_REGION, SECRET_KEY
 
-# 5. Create database
-python scripts/setup_db.py
+# 2. Start everything
+docker compose up -d
 
-# 6. Start API (Terminal 1)
-uvicorn backend.app.main:app --reload --port 8000
+# 3. Verify
+curl http://localhost:8000/health    # → {"status":"ok"}
+open http://localhost:3000           # React UI
+```
 
-# 7. Start UI (Terminal 2)
+Stop: `docker compose down`  
+Full reset (wipes data): `docker compose down -v`
+
+---
+
+### 💻 Local (No Docker) — 4 Terminals
+
+**Terminal 1 — Ollama LLM**
+```bash
+ollama serve
+```
+
+**Terminal 2 — FastAPI Backend**
+```bash
+cd ~/IdeaProjects/english-tutor
+
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r backend/requirements.txt greenlet asyncpg
+
+cp .env.example .env          # fill in AZURE_SPEECH_KEY + SECRET_KEY
+python scripts/setup_db.py    # seed DB (first time only)
+
+cd backend
+uvicorn app.main:app --reload --port 8000
+```
+
+**Terminal 3 — React Frontend**
+```bash
+cd ~/IdeaProjects/english-tutor/english-tutor-react
+npm install                   # first time only
+npm run dev
+```
+
+**Terminal 4 — Streamlit (optional backup UI)**
+```bash
+cd ~/IdeaProjects/english-tutor
+source .venv/bin/activate
 cd frontend && streamlit run app.py
 ```
 
-Open **http://localhost:8501** in your browser.
+| Service | URL |
+|---|---|
+| React UI | http://localhost:3000 |
+| API | http://localhost:8000 |
+| API Docs | http://localhost:8000/docs |
+| Streamlit | http://localhost:8501 |
+| Ollama | http://localhost:11434 |
+
+📖 Full commands + troubleshooting → [`docs/START_FROM_SCRATCH.md`](docs/START_FROM_SCRATCH.md)
+
+---
+
+### 🌐 Tailscale Hybrid (Mac backend + Azure React)
+
+```bash
+docker compose up -d backend postgres
+sudo tailscale funnel 8000
+# Get URL: tailscale funnel status
+# Then build React with that URL + deploy to Azure Static Web Apps
+```
+
+📖 Full guide → [`docs/HYBRID_DEPLOYMENT_TAILSCALE.md`](docs/HYBRID_DEPLOYMENT_TAILSCALE.md)
 
 ---
 

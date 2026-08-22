@@ -10,7 +10,7 @@ from __future__ import annotations
 import logging
 from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -30,12 +30,14 @@ class CurriculumItemOut(BaseModel):
     id: int
     level: int
     order_index: int
-    item_type: Optional[str]
+    item_type: str
     text: str
-    ipa: Optional[str]
-    hindi_hint: Optional[str]
+    ipa: str
+    hindi_hint: str
     difficulty: int
-    tags: Optional[list]
+    tags: list[str] = []
+    age_min: int = 6
+    age_max: int = 16
 
     class Config:
         from_attributes = True
@@ -60,15 +62,18 @@ class UnlockCheckResponse(BaseModel):
 @router.get("/level/{level}", response_model=list[CurriculumItemOut])
 async def get_level_items(
     level: int,
+    age: Optional[int] = Query(None, description="Filter by learner age"),
     db: AsyncSession = Depends(get_db),
-    _current_user: User = Depends(get_current_user),
 ) -> list[CurriculumItemOut]:
+    """Return all curriculum items for a given level. Public — no auth required."""
     """Return all curriculum items for a given level, ordered by order_index."""
-    stmt = (
-        select(CurriculumItem)
-        .where(CurriculumItem.level == level)
-        .order_by(CurriculumItem.order_index)
-    )
+    stmt = select(CurriculumItem).where(CurriculumItem.level == level)
+    if age is not None:
+        stmt = stmt.where(
+            CurriculumItem.age_min <= age,
+            CurriculumItem.age_max >= age,
+        )
+    stmt = stmt.order_by(CurriculumItem.order_index)
     items = (await db.execute(stmt)).scalars().all()
     return [
         CurriculumItemOut(
@@ -81,6 +86,8 @@ async def get_level_items(
             hindi_hint=item.hindi_hint,
             difficulty=item.difficulty or 1,
             tags=item.tags,
+            age_min=item.age_min,
+            age_max=item.age_max,
         )
         for item in items
     ]

@@ -33,6 +33,7 @@ class RegisterRequest(BaseModel):
     email: Optional[str] = None
     native_lang: str = "hi"
     avatar: str = "bear"
+    age: Optional[int] = None  # learner age 6-16
 
 
 class LoginRequest(BaseModel):
@@ -47,6 +48,7 @@ class TokenResponse(BaseModel):
     display_name: str
     native_lang: str
     avatar: str
+    age: Optional[int] = None
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
@@ -118,6 +120,7 @@ async def register(
         email=body.email,
         native_lang=body.native_lang,
         avatar=body.avatar,
+        age=body.age,
         is_active=True,
     )
     db.add(user)
@@ -131,6 +134,7 @@ async def register(
         display_name=user.display_name or user.username,
         native_lang=user.native_lang,
         avatar=user.avatar,
+        age=user.age,
     )
 
 
@@ -168,4 +172,5 @@ async def login(
         display_name=user.display_name or user.username,
         native_lang=user.native_lang,
         avatar=user.avatar,
+        age=user.age,
     )

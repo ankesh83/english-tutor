@@ -50,11 +50,14 @@ def _add_level1(data: dict):
     with st.form("add_alpha"):
         c1, c2 = st.columns(2)
         letter       = c1.text_input("Letter (A–Z)", max_chars=1).strip().upper()
-        ipa          = c2.text_input("IPA (e.g. /eɪ/)")
+        ipa          = c2.text_input("IPA (e.g. /eɪ/) — optional")
         sound_like   = st.text_input("Sounds like (e.g. 'ay')")
         hindi_hint   = st.text_input("Hindi hint")
         example_word = st.text_input("Example word (e.g. Apple)")
         example_img  = st.text_input("Emoji image (e.g. 🍎)")
+        say_it_like  = st.text_input("🗣️ Say it like (e.g. Ay)", placeholder="Ay")
+        mouth_tip    = st.text_input("👄 Mouth tip (Hindi, optional)", placeholder="मुँह खोलो...")
+        common_mistake = st.text_input("⚠️ Common mistake to avoid (optional)", placeholder="'ए' नहीं — 'एई' बोलो")
         if st.form_submit_button("Add Alphabet ➕"):
             if not letter:
                 st.error("Letter is required.")
@@ -66,7 +69,8 @@ def _add_level1(data: dict):
                 return
             item = {"letter": letter, "ipa": ipa, "sound_like": sound_like,
                     "hindi_hint": hindi_hint, "example_word": example_word,
-                    "example_image": example_img}
+                    "example_image": example_img, "say_it_like": say_it_like,
+                    "mouth_tip": mouth_tip, "common_mistake": common_mistake}
             data.setdefault("alphabets", []).append(item)
             _write("alphabets.json", data)
             st.success(f"Added letter {letter}!")
@@ -79,19 +83,32 @@ def _add_level2(data: dict):
         c1, c2 = st.columns(2)
         letter     = c1.text_input("Letter (A–Z)", max_chars=1).strip().upper()
         word       = c2.text_input("Word (e.g. Apple)")
-        ipa        = st.text_input("IPA (e.g. /ˈæp.əl/)")
+        ipa        = st.text_input("IPA (e.g. /ˈæp.əl/) — optional")
         c3, c4 = st.columns(2)
         hindi      = c3.text_input("Hindi translation (e.g. सेब)")
         hindi_hint = c4.text_input("Hindi hint")
         c5, c6 = st.columns(2)
         image      = c5.text_input("Emoji (e.g. 🍎)")
         difficulty = c6.selectbox("Difficulty", [1, 2, 3])
+        say_it_like    = st.text_input("🗣️ Say it like (e.g. Ap-ul)", placeholder="Ap-ul")
+        syllables_raw  = st.text_input("📝 Syllables (comma-separated, e.g. Ap, ul)", placeholder="Ap, ul")
+        c7, c8 = st.columns(2)
+        stress_syl     = c7.number_input("💪 Stressed syllable (1st, 2nd...)", min_value=1, max_value=5, value=1)
+        first_sound_hi = c8.text_input("🔤 First sound like Hindi letter (e.g. ऐ)", placeholder="ऐ")
+        mouth_tip      = st.text_input("👄 Mouth tip (Hindi, optional)", placeholder="मुँह खोलो...")
+        common_mistake = st.text_input("⚠️ Common mistake to avoid (optional)", placeholder="'आपल' नहीं — 'ऐपल' बोलो")
         if st.form_submit_button("Add Word ➕"):
             if not word:
                 st.error("Word is required.")
                 return
             item = {"letter": letter, "word": word, "ipa": ipa, "hindi": hindi,
-                    "hindi_hint": hindi_hint, "image": image, "difficulty": difficulty}
+                    "hindi_hint": hindi_hint, "image": image, "difficulty": difficulty,
+                    "say_it_like": say_it_like,
+                    "syllables": [s.strip() for s in syllables_raw.split(",") if s.strip()],
+                    "stress_syllable": int(stress_syl),
+                    "first_sound_hindi": first_sound_hi,
+                    "mouth_tip": mouth_tip,
+                    "common_mistake": common_mistake}
             data.setdefault("words", []).append(item)
             _write("level2_words.json", data)
             st.success(f"Added word '{word}'!")

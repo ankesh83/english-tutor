@@ -27,6 +27,7 @@ class User(Base):
     email         = Column(String(256), unique=True, nullable=True)
     native_lang   = Column(String(32), default="hi")  # ISO 639-1 code (hi = Hindi)
     avatar        = Column(String(64), default="bear") # emoji/avatar slug for child UI
+    age           = Column(Integer, nullable=True)  # learner's age 6-16, optional
     is_active     = Column(Boolean, default=True)
     created_at    = Column(DateTime, default=datetime.utcnow)
     updated_at    = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
@@ -113,5 +114,7 @@ class CurriculumItem(Base):
     ipa             = Column(String(256))   # IPA phoneme string for reference
     hindi_hint      = Column(String(512))   # transliteration hint for Hindi speakers
     difficulty      = Column(Integer, default=1)  # 1–5
+    age_min         = Column(Integer, default=6)   # minimum recommended age
+    age_max         = Column(Integer, default=16)  # maximum recommended age
     tags            = Column(JSON)          # ["animal", "food", "action", …]
     audio_url       = Column(String(512))   # pre-recorded reference audio (future)

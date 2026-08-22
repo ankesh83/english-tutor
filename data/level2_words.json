@@ -2,31 +2,239 @@
   "version": "1.0",
   "description": "Level 2 — A-for-Apple word pronunciation pairs with IPA and Hindi hints",
   "words": [
-    { "letter": "A", "word": "Apple",    "ipa": "/ˈæp.əl/",    "hindi": "सेब",       "hindi_hint": "'ऐ-पल' — पहला 'ऐ' छोटा बोलें", "image": "🍎", "difficulty": 1 },
-    { "letter": "B", "word": "Ball",     "ipa": "/bɔːl/",      "hindi": "गेंद",      "hindi_hint": "'बॉल' — 'ऑ' लंबा बोलें",        "image": "⚽", "difficulty": 1 },
-    { "letter": "C", "word": "Cat",      "ipa": "/kæt/",       "hindi": "बिल्ली",    "hindi_hint": "'कैट' — 'ऐ' छोटा बोलें",        "image": "🐱", "difficulty": 1 },
-    { "letter": "D", "word": "Dog",      "ipa": "/dɒɡ/",       "hindi": "कुत्ता",    "hindi_hint": "'डॉग' — 'ओ' छोटा बोलें",        "image": "🐶", "difficulty": 1 },
-    { "letter": "E", "word": "Egg",      "ipa": "/ɛɡ/",        "hindi": "अंडा",      "hindi_hint": "'एग' — 'ए' छोटा बोलें",         "image": "🥚", "difficulty": 1 },
-    { "letter": "F", "word": "Fish",     "ipa": "/fɪʃ/",       "hindi": "मछली",      "hindi_hint": "'फ़िश' — दाँत होंठ पर रखें",    "image": "🐟", "difficulty": 1 },
-    { "letter": "G", "word": "Goat",     "ipa": "/ɡoʊt/",      "hindi": "बकरी",      "hindi_hint": "'गोट' — 'ओ' लंबा बोलें",        "image": "🐐", "difficulty": 1 },
-    { "letter": "H", "word": "Hat",      "ipa": "/hæt/",       "hindi": "टोपी",      "hindi_hint": "'हैट' — साँस छोड़ते हुए 'ह'",   "image": "🎩", "difficulty": 1 },
-    { "letter": "I", "word": "Ink",      "ipa": "/ɪŋk/",       "hindi": "स्याही",    "hindi_hint": "'इंक' — 'इ' छोटा बोलें",        "image": "🖊️", "difficulty": 1 },
-    { "letter": "J", "word": "Jar",      "ipa": "/dʒɑːr/",     "hindi": "मर्तबान",   "hindi_hint": "'जार' — 'आर' लंबा बोलें",       "image": "🫙", "difficulty": 1 },
-    { "letter": "K", "word": "Kite",     "ipa": "/kaɪt/",      "hindi": "पतंग",      "hindi_hint": "'काइट' — 'आई' बोलें",           "image": "🪁", "difficulty": 1 },
-    { "letter": "L", "word": "Lion",     "ipa": "/ˈlaɪ.ən/",   "hindi": "शेर",       "hindi_hint": "'लाइ-अन' — दो हिस्से",          "image": "🦁", "difficulty": 2 },
-    { "letter": "M", "word": "Mango",    "ipa": "/ˈmæŋ.ɡoʊ/",  "hindi": "आम",        "hindi_hint": "'मैंग-गो' — 'ऐं' नाक से",       "image": "🥭", "difficulty": 1 },
-    { "letter": "N", "word": "Nest",     "ipa": "/nɛst/",      "hindi": "घोंसला",    "hindi_hint": "'नेस्ट' — 'ए' छोटा",            "image": "🪺", "difficulty": 1 },
-    { "letter": "O", "word": "Orange",   "ipa": "/ˈɒr.ɪndʒ/",  "hindi": "संतरा",     "hindi_hint": "'ऑ-रिंज' — दो हिस्से",          "image": "🍊", "difficulty": 2 },
-    { "letter": "P", "word": "Pen",      "ipa": "/pɛn/",       "hindi": "कलम",       "hindi_hint": "'पेन' — 'पे' + 'न'",             "image": "🖊️", "difficulty": 1 },
-    { "letter": "Q", "word": "Queen",    "ipa": "/kwiːn/",     "hindi": "रानी",      "hindi_hint": "'क्वीन' — 'क्व' एक साथ",        "image": "👑", "difficulty": 2 },
-    { "letter": "R", "word": "Rain",     "ipa": "/reɪn/",      "hindi": "बारिश",     "hindi_hint": "'रेन' — 'र' हल्का अमेरिकन 'r'", "image": "🌧️", "difficulty": 2 },
-    { "letter": "S", "word": "Sun",      "ipa": "/sʌn/",       "hindi": "सूरज",      "hindi_hint": "'सन' — 'अ' छोटा बोलें",         "image": "☀️", "difficulty": 1 },
-    { "letter": "T", "word": "Tree",     "ipa": "/triː/",      "hindi": "पेड़",       "hindi_hint": "'ट्री' — 'ट्र' एक साथ",         "image": "🌳", "difficulty": 2 },
-    { "letter": "U", "word": "Umbrella", "ipa": "/ʌmˈbrɛl.ə/","hindi": "छाता",      "hindi_hint": "'अम-ब्रेल-अ' — तीन हिस्से",    "image": "☂️", "difficulty": 3 },
-    { "letter": "V", "word": "Van",      "ipa": "/væn/",       "hindi": "गाड़ी",     "hindi_hint": "'वैन' — 'V' से शुरू, 'B' नहीं", "image": "🚐", "difficulty": 2 },
-    { "letter": "W", "word": "Water",    "ipa": "/ˈwɔː.tər/",  "hindi": "पानी",      "hindi_hint": "'वॉ-टर' — गोल होंठ से शुरू",    "image": "💧", "difficulty": 2 },
-    { "letter": "X", "word": "X-ray",    "ipa": "/ˈɛks.reɪ/",  "hindi": "एक्स-रे",   "hindi_hint": "'एक्स-रे' — दोनों हिस्से",      "image": "🩻", "difficulty": 2 },
-    { "letter": "Y", "word": "Yak",      "ipa": "/jæk/",       "hindi": "याक",       "hindi_hint": "'यैक' — 'य' से शुरू",            "image": "🐃", "difficulty": 1 },
-    { "letter": "Z", "word": "Zebra",    "ipa": "/ˈziː.brə/",  "hindi": "ज़ेबरा",    "hindi_hint": "'ज़ी-ब्रा' — 'ज़' गुनगुनाते हुए","image": "🦓", "difficulty": 1 }
+    {
+      "letter": "A", "word": "Apple", "ipa": "/ˈæp.əl/", "hindi": "सेब", "hindi_hint": "'ऐ-पल' — पहला 'ऐ' छोटा बोलें", "image": "🍎", "difficulty": 1,
+      "syllables": ["Ap","ul"], "stress_syllable": 1, "say_it_like": "Ap-ul", "first_sound_hindi": "ऐ",
+      "mouth_tip": "मुँह चौड़ा खोलो पहले 'ऐ' के लिए", "common_mistake": "'आपल' नहीं — 'ऐप-अल' बोलो",
+      "age_min": 6, "age_max": 10,
+      "definition": "A round fruit that can be red, green, or yellow. It grows on trees and tastes sweet and crunchy.",
+      "definition_simple": "A sweet fruit you can eat.",
+      "example_sentences": ["I eat an apple every day.", "The apple is red and round.", "She put the apple in her bag."]
+    },
+    {
+      "letter": "B", "word": "Ball", "ipa": "/bɔːl/", "hindi": "गेंद", "hindi_hint": "'बॉल' — 'ऑ' लंबा बोलें", "image": "⚽", "difficulty": 1,
+      "syllables": ["Bawl"], "stress_syllable": 1, "say_it_like": "Bawl", "first_sound_hindi": "ब",
+      "mouth_tip": "होंठ बंद करके 'ब' बोलो, फिर 'ऑ'", "common_mistake": "'बाल' नहीं — 'बॉल' बोलो, गोल मुँह",
+      "age_min": 6, "age_max": 10,
+      "definition": "A round object used for playing games and sports. You can throw, kick, or bounce a ball.",
+      "definition_simple": "A round thing you play with.",
+      "example_sentences": ["The boy kicked the ball far.", "She threw the ball to her friend.", "The ball is blue and red."]
+    },
+    {
+      "letter": "C", "word": "Cat", "ipa": "/kæt/", "hindi": "बिल्ली", "hindi_hint": "'कैट' — 'ऐ' छोटा बोलें", "image": "🐱", "difficulty": 1,
+      "syllables": ["Kat"], "stress_syllable": 1, "say_it_like": "Kat", "first_sound_hindi": "क",
+      "mouth_tip": "'कैट' — 'ऐ' छोटा और जल्दी", "common_mistake": "'कात' नहीं — 'कैट' बोलो, 'ऐ' छोटा",
+      "age_min": 6, "age_max": 10,
+      "definition": "A small, furry animal that people keep as a pet. Cats say meow and love to sleep.",
+      "definition_simple": "A small animal that says meow.",
+      "example_sentences": ["The cat sat on the mat.", "My cat is soft and white.", "The cat drinks milk from a bowl."]
+    },
+    {
+      "letter": "D", "word": "Dog", "ipa": "/dɒɡ/", "hindi": "कुत्ता", "hindi_hint": "'डॉग' — 'ओ' छोटा बोलें", "image": "🐶", "difficulty": 1,
+      "syllables": ["Dawg"], "stress_syllable": 1, "say_it_like": "Dawg", "first_sound_hindi": "ड",
+      "mouth_tip": "'डॉग' — मुँह खुला, जबड़ा नीचे", "common_mistake": "'डोग' नहीं — 'डॉग' बोलो, मुँह खोलो",
+      "age_min": 6, "age_max": 10,
+      "definition": "A friendly animal that many people keep as a pet. Dogs wag their tail when they are happy.",
+      "definition_simple": "A friendly animal that barks.",
+      "example_sentences": ["My dog runs after the ball.", "The dog is brown and fluffy.", "She takes her dog for a walk."]
+    },
+    {
+      "letter": "E", "word": "Egg", "ipa": "/ɛɡ/", "hindi": "अंडा", "hindi_hint": "'एग' — 'ए' छोटा बोलें", "image": "🥚", "difficulty": 1,
+      "syllables": ["Eg"], "stress_syllable": 1, "say_it_like": "Eg", "first_sound_hindi": "ए",
+      "mouth_tip": "'एग' — 'ए' छोटा, जल्दी बोलो", "common_mistake": "'ईग' नहीं — 'एग' बोलो, छोटा 'ए'",
+      "age_min": 6, "age_max": 10,
+      "definition": "An oval object that birds lay. Eggs can be cooked and eaten as food.",
+      "definition_simple": "A food that comes from a bird.",
+      "example_sentences": ["I had an egg for breakfast.", "The egg is white and smooth.", "She boiled two eggs for lunch."]
+    },
+    {
+      "letter": "F", "word": "Fish", "ipa": "/fɪʃ/", "hindi": "मछली", "hindi_hint": "'फ़िश' — दाँत होंठ पर रखें", "image": "🐟", "difficulty": 1,
+      "syllables": ["Fish"], "stress_syllable": 1, "say_it_like": "Fish", "first_sound_hindi": "फ़",
+      "mouth_tip": "दाँत होंठ पर रखकर 'फ़' बोलो", "common_mistake": "'फ़िश' — दाँत होंठ पर, 'फ' नहीं",
+      "age_min": 6, "age_max": 10,
+      "definition": "An animal that lives in water and has fins and scales. Many kinds of fish can be eaten as food.",
+      "definition_simple": "An animal that swims in water.",
+      "example_sentences": ["I saw a fish in the pond.", "The fish swims fast in the river.", "We had fried fish for dinner."]
+    },
+    {
+      "letter": "G", "word": "Goat", "ipa": "/ɡoʊt/", "hindi": "बकरी", "hindi_hint": "'गोट' — 'ओ' लंबा बोलें", "image": "🐐", "difficulty": 1,
+      "syllables": ["Goht"], "stress_syllable": 1, "say_it_like": "Goht", "first_sound_hindi": "ग",
+      "mouth_tip": "गले से 'ग', फिर 'ओ'", "common_mistake": "'गोट' नहीं — 'गोट' (लंबा 'ओ')",
+      "age_min": 6, "age_max": 10,
+      "definition": "A farm animal with four legs and sometimes horns. Goats eat grass and give milk.",
+      "definition_simple": "A farm animal that eats grass.",
+      "example_sentences": ["The goat ate the grass in the field.", "We have a white goat on our farm.", "The baby goat followed its mother."]
+    },
+    {
+      "letter": "H", "word": "Hat", "ipa": "/hæt/", "hindi": "टोपी", "hindi_hint": "'हैट' — साँस छोड़ते हुए 'ह'", "image": "🎩", "difficulty": 1,
+      "syllables": ["Hat"], "stress_syllable": 1, "say_it_like": "Hat", "first_sound_hindi": "ह",
+      "mouth_tip": "साँस छोड़ते हुए 'ह' बोलो", "common_mistake": "'हैट' — 'ऐ' छोटा बोलो",
+      "age_min": 6, "age_max": 10,
+      "definition": "A covering that you wear on your head. Hats can keep the sun away or keep you warm.",
+      "definition_simple": "Something you wear on your head.",
+      "example_sentences": ["She wore a big red hat.", "He put on his hat before going out.", "The hat kept the sun out of his eyes."]
+    },
+    {
+      "letter": "I", "word": "Ink", "ipa": "/ɪŋk/", "hindi": "स्याही", "hindi_hint": "'इंक' — 'इ' छोटा बोलें", "image": "🖊️", "difficulty": 1,
+      "syllables": ["Ink"], "stress_syllable": 1, "say_it_like": "Ink", "first_sound_hindi": "इ",
+      "mouth_tip": "'इंक' — 'इ' छोटा, जल्दी", "common_mistake": "'ईंक' नहीं — 'इंक' छोटा 'इ'",
+      "age_min": 6, "age_max": 10,
+      "definition": "A liquid used for writing or printing. Pens are filled with ink.",
+      "definition_simple": "A liquid used for writing.",
+      "example_sentences": ["The pen is full of blue ink.", "She spilled ink on the paper.", "The ink dried quickly."]
+    },
+    {
+      "letter": "J", "word": "Jar", "ipa": "/dʒɑːr/", "hindi": "मर्तबान", "hindi_hint": "'जार' — 'आर' लंबा बोलें", "image": "🫙", "difficulty": 1,
+      "syllables": ["Jar"], "stress_syllable": 1, "say_it_like": "Jar", "first_sound_hindi": "ज",
+      "mouth_tip": "'जार' — 'आर' लंबा", "common_mistake": "'जार' में 'र' घुमाओ मत",
+      "age_min": 6, "age_max": 10,
+      "definition": "A glass or plastic container with a wide opening and a lid. Jars are used to store food or other things.",
+      "definition_simple": "A container used to store things.",
+      "example_sentences": ["The jar is full of honey.", "She opened the jar of jam.", "He put the coins in a glass jar."]
+    },
+    {
+      "letter": "K", "word": "Kite", "ipa": "/kaɪt/", "hindi": "पतंग", "hindi_hint": "'काइट' — 'आई' बोलें", "image": "🪁", "difficulty": 1,
+      "syllables": ["Kyt"], "stress_syllable": 1, "say_it_like": "Kyt", "first_sound_hindi": "क",
+      "mouth_tip": "'काइट' — 'आई' दो आवाज़ें", "common_mistake": "'काइट' — 'आई' जल्दी बोलो",
+      "age_min": 6, "age_max": 10,
+      "definition": "A toy that flies in the sky when the wind blows. You hold it with a long string.",
+      "definition_simple": "A toy that flies in the sky.",
+      "example_sentences": ["He flew his kite in the park.", "The kite is red and blue.", "The wind blew the kite very high."]
+    },
+    {
+      "letter": "L", "word": "Lion", "ipa": "/ˈlaɪ.ən/", "hindi": "शेर", "hindi_hint": "'लाइ-अन' — दो हिस्से", "image": "🦁", "difficulty": 2,
+      "syllables": ["Ly","un"], "stress_syllable": 1, "say_it_like": "Ly-un", "first_sound_hindi": "ल",
+      "mouth_tip": "'लाई-अन' — दो हिस्से", "common_mistake": "'लॉयन' नहीं — 'लाई-अन' बोलो",
+      "age_min": 6, "age_max": 10,
+      "definition": "A large, wild cat with a golden coat. Male lions have a big furry mane around their neck.",
+      "definition_simple": "A big wild cat that roars.",
+      "example_sentences": ["The lion roared loudly in the jungle.", "We saw a lion at the zoo.", "The lion is called the king of the jungle."]
+    },
+    {
+      "letter": "M", "word": "Mango", "ipa": "/ˈmæŋ.ɡoʊ/", "hindi": "आम", "hindi_hint": "'मैंग-गो' — 'ऐं' नाक से", "image": "🥭", "difficulty": 1,
+      "syllables": ["Man","go"], "stress_syllable": 1, "say_it_like": "Man-go", "first_sound_hindi": "म",
+      "mouth_tip": "'मैंग-गो' — 'ऐं' नाक से", "common_mistake": "'मांगो' नहीं — 'मैंगो' बोलो",
+      "age_min": 6, "age_max": 10,
+      "definition": "A sweet, yellow-orange tropical fruit with a big seed inside. Mangoes grow on trees in warm countries.",
+      "definition_simple": "A sweet yellow fruit.",
+      "example_sentences": ["I love eating ripe mango.", "She cut the mango into small pieces.", "The mango tree in our garden is very tall."]
+    },
+    {
+      "letter": "N", "word": "Nest", "ipa": "/nɛst/", "hindi": "घोंसला", "hindi_hint": "'नेस्ट' — 'ए' छोटा", "image": "🪺", "difficulty": 1,
+      "syllables": ["Nest"], "stress_syllable": 1, "say_it_like": "Nest", "first_sound_hindi": "न",
+      "mouth_tip": "'नेस्ट' — 'ए' छोटा", "common_mistake": "'नेस्ट' — 'ई' नहीं, 'ए' छोटा",
+      "age_min": 6, "age_max": 10,
+      "definition": "A small home made by a bird using twigs and grass. Birds lay their eggs inside a nest.",
+      "definition_simple": "A bird's home made of sticks.",
+      "example_sentences": ["The bird built a nest in the tree.", "There are three eggs in the nest.", "The baby birds sat in the warm nest."]
+    },
+    {
+      "letter": "O", "word": "Orange", "ipa": "/ˈɒr.ɪndʒ/", "hindi": "संतरा", "hindi_hint": "'ऑ-रिंज' — दो हिस्से", "image": "🍊", "difficulty": 2,
+      "syllables": ["Or","inj"], "stress_syllable": 1, "say_it_like": "Or-inj", "first_sound_hindi": "ऑ",
+      "mouth_tip": "'ऑर-इंज' — दो हिस्से", "common_mistake": "'ऑरेंज' नहीं — 'ऑर-इंज'",
+      "age_min": 6, "age_max": 10,
+      "definition": "A round, juicy fruit with a bright orange skin. Oranges are full of vitamin C and taste sweet.",
+      "definition_simple": "A round, sweet fruit.",
+      "example_sentences": ["She peeled the orange and ate it.", "I drink orange juice every morning.", "The orange is sweet and juicy."]
+    },
+    {
+      "letter": "P", "word": "Pen", "ipa": "/pɛn/", "hindi": "कलम", "hindi_hint": "'पेन' — 'पे' + 'न'", "image": "🖊️", "difficulty": 1,
+      "syllables": ["Pen"], "stress_syllable": 1, "say_it_like": "Pen", "first_sound_hindi": "प",
+      "mouth_tip": "होंठ बंद करके 'प' बोलो", "common_mistake": "'पेन' — 'ए' छोटा, 'पेन' नहीं 'पैन'",
+      "age_min": 6, "age_max": 10,
+      "definition": "A tool used for writing or drawing. It has ink inside and makes marks on paper.",
+      "definition_simple": "A tool you use to write.",
+      "example_sentences": ["He wrote his name with a pen.", "She lent me her blue pen.", "The pen fell off the table."]
+    },
+    {
+      "letter": "Q", "word": "Queen", "ipa": "/kwiːn/", "hindi": "रानी", "hindi_hint": "'क्वीन' — 'क्व' एक साथ", "image": "👑", "difficulty": 2,
+      "syllables": ["Kween"], "stress_syllable": 1, "say_it_like": "Kween", "first_sound_hindi": "क",
+      "mouth_tip": "'क्वीन' — होंठ गोल फिर 'क'", "common_mistake": "'क्वीन' — 'क+व+ईन' एक साथ",
+      "age_min": 6, "age_max": 10,
+      "definition": "A woman who is the ruler of a country. A queen can also be the wife of a king.",
+      "definition_simple": "A woman who rules a kingdom.",
+      "example_sentences": ["The queen wore a golden crown.", "The queen waved to all the people.", "Once upon a time, a kind queen ruled the land."]
+    },
+    {
+      "letter": "R", "word": "Rain", "ipa": "/reɪn/", "hindi": "बारिश", "hindi_hint": "'रेन' — 'र' हल्का अमेरिकन 'r'", "image": "🌧️", "difficulty": 2,
+      "syllables": ["Rayn"], "stress_syllable": 1, "say_it_like": "Rayn", "first_sound_hindi": "र",
+      "mouth_tip": "'रेन' — 'र' घुमाओ मत", "common_mistake": "हिंदी 'र' मत बोलो — अंग्रेज़ी 'र' हल्का है",
+      "age_min": 6, "age_max": 10,
+      "definition": "Water that falls from clouds in the sky. Rain makes the ground wet and helps plants grow.",
+      "definition_simple": "Water that falls from the sky.",
+      "example_sentences": ["It started to rain during our walk.", "The rain made the garden smell fresh.", "She danced in the rain with her umbrella."]
+    },
+    {
+      "letter": "S", "word": "Sun", "ipa": "/sʌn/", "hindi": "सूरज", "hindi_hint": "'सन' — 'अ' छोटा बोलें", "image": "☀️", "difficulty": 1,
+      "syllables": ["Sun"], "stress_syllable": 1, "say_it_like": "Sun", "first_sound_hindi": "स",
+      "mouth_tip": "'सन' — 'अ' छोटा और हल्का", "common_mistake": "'सून' नहीं — 'सन' छोटा 'अ'",
+      "age_min": 6, "age_max": 10,
+      "definition": "The bright star at the center of our solar system. The sun gives us light and warmth every day.",
+      "definition_simple": "The bright light in the sky.",
+      "example_sentences": ["The sun rose early in the morning.", "We sat in the warm sun after school.", "The sun was shining and the sky was blue."]
+    },
+    {
+      "letter": "T", "word": "Tree", "ipa": "/triː/", "hindi": "पेड़", "hindi_hint": "'ट्री' — 'ट्र' एक साथ", "image": "🌳", "difficulty": 2,
+      "syllables": ["Tree"], "stress_syllable": 1, "say_it_like": "Tree", "first_sound_hindi": "ट",
+      "mouth_tip": "'ट्री' — 'ट+र' एक साथ", "common_mistake": "'ट्री' — दोनों आवाज़ें एक साथ",
+      "age_min": 6, "age_max": 10,
+      "definition": "A tall plant with a wooden trunk, branches, and leaves. Trees give us fruit, wood, and clean air.",
+      "definition_simple": "A tall plant with leaves.",
+      "example_sentences": ["The children played under the big tree.", "A bird sat on the branch of the tree.", "We planted a tree in our garden."]
+    },
+    {
+      "letter": "U", "word": "Umbrella", "ipa": "/ʌmˈbrɛl.ə/", "hindi": "छाता", "hindi_hint": "'अम-ब्रेल-अ' — तीन हिस्से", "image": "☂️", "difficulty": 3,
+      "syllables": ["Um","brel","uh"], "stress_syllable": 2, "say_it_like": "Um-brel-uh", "first_sound_hindi": "अ",
+      "mouth_tip": "'अम-ब्रेल-अ' — तीन हिस्से", "common_mistake": "'अम्ब्रेला' — बीच वाला 'ब्रेल' जोर से",
+      "age_min": 6, "age_max": 10,
+      "definition": "A folding cover with a handle that you hold above your head to stay dry in the rain. Umbrellas can also protect you from the sun.",
+      "definition_simple": "Something you hold to stay dry in rain.",
+      "example_sentences": ["She opened her umbrella when it started to rain.", "He forgot his umbrella and got wet.", "The red umbrella kept her dry."]
+    },
+    {
+      "letter": "V", "word": "Van", "ipa": "/væn/", "hindi": "गाड़ी", "hindi_hint": "'वैन' — 'V' से शुरू, 'B' नहीं", "image": "🚐", "difficulty": 2,
+      "syllables": ["Van"], "stress_syllable": 1, "say_it_like": "Van", "first_sound_hindi": "व",
+      "mouth_tip": "दाँत होंठ पर रखकर 'व' बोलो", "common_mistake": "'बैन' नहीं — दाँत होंठ पर 'वैन'",
+      "age_min": 6, "age_max": 10,
+      "definition": "A large vehicle used for carrying people or goods. Vans have four wheels and a box-shaped body.",
+      "definition_simple": "A big vehicle for carrying things.",
+      "example_sentences": ["The van delivered boxes to our house.", "They drove to school in a white van.", "The van was full of vegetables from the farm."]
+    },
+    {
+      "letter": "W", "word": "Water", "ipa": "/ˈwɔː.tər/", "hindi": "पानी", "hindi_hint": "'वॉ-टर' — गोल होंठ से शुरू", "image": "💧", "difficulty": 2,
+      "syllables": ["Waw","ter"], "stress_syllable": 1, "say_it_like": "Waw-ter", "first_sound_hindi": "व",
+      "mouth_tip": "गोल होंठ बनाकर 'व' बोलो", "common_mistake": "'वाटर' — 'व' से पहले होंठ गोल",
+      "age_min": 6, "age_max": 10,
+      "definition": "A clear liquid that people, animals, and plants need to live. We drink water every day to stay healthy.",
+      "definition_simple": "A clear liquid you drink.",
+      "example_sentences": ["She drank a glass of cold water.", "The plants need water to grow.", "He poured water into the bowl for the dog."]
+    },
+    {
+      "letter": "X", "word": "X-ray", "ipa": "/ˈɛks.reɪ/", "hindi": "एक्स-रे", "hindi_hint": "'एक्स-रे' — दोनों हिस्से", "image": "🩻", "difficulty": 2,
+      "syllables": ["Eks","ray"], "stress_syllable": 1, "say_it_like": "Eks-ray", "first_sound_hindi": "ए",
+      "mouth_tip": "'एक्स-रे' — दो हिस्से", "common_mistake": "'एक्स-रे' — दोनों हिस्से साफ़ बोलो",
+      "age_min": 6, "age_max": 10,
+      "definition": "A type of image taken by a machine that shows the inside of the body, like bones. Doctors use X-rays to find out if something is wrong.",
+      "definition_simple": "A picture that shows your bones.",
+      "example_sentences": ["The doctor took an X-ray of his arm.", "The X-ray showed that her bone was fine.", "She looked at the X-ray with the doctor."]
+    },
+    {
+      "letter": "Y", "word": "Yak", "ipa": "/jæk/", "hindi": "याक", "hindi_hint": "'यैक' — 'य' से शुरू", "image": "🐃", "difficulty": 1,
+      "syllables": ["Yak"], "stress_syllable": 1, "say_it_like": "Yak", "first_sound_hindi": "य",
+      "mouth_tip": "'याक' — 'य' हल्का, 'ऐ' छोटा", "common_mistake": "'याक' — 'य' जल्दी बोलो",
+      "age_min": 6, "age_max": 10,
+      "definition": "A large, long-haired animal that lives in cold mountains. Yaks are used for carrying heavy loads.",
+      "definition_simple": "A big hairy mountain animal.",
+      "example_sentences": ["The yak carried heavy bags up the mountain.", "A yak has long thick fur to keep warm.", "We saw a yak walking on the snowy hill."]
+    },
+    {
+      "letter": "Z", "word": "Zebra", "ipa": "/ˈziː.brə/", "hindi": "ज़ेबरा", "hindi_hint": "'ज़ी-ब्रा' — 'ज़' गुनगुनाते हुए", "image": "🦓", "difficulty": 1,
+      "syllables": ["Zee","bruh"], "stress_syllable": 1, "say_it_like": "Zee-bruh", "first_sound_hindi": "ज़",
+      "mouth_tip": "'ज़ी-ब्र-अ' — मधुमक्खी जैसी 'ज़'", "common_mistake": "'ज' नहीं — गुनगुनाते हुए 'ज़ी-ब्रा'",
+      "age_min": 6, "age_max": 10,
+      "definition": "A wild animal that looks like a horse with black and white stripes. Zebras live in Africa and eat grass.",
+      "definition_simple": "An animal with black and white stripes.",
+      "example_sentences": ["The zebra ran across the open field.", "We saw a herd of zebras at the safari park.", "No two zebras have the same stripe pattern."]
+    }
   ]
 }

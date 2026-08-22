@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.db
+*.sqlite3
+recordings/
+.azure_quota.json
+.pytest_cache/
+*.egg-info/
+dist/
+build/

@@ -1,0 +1,148 @@
+{
+  "version": "1.0",
+  "description": "Punctuation lessons for Hindi-speaking children aged 5-14, covering 6 key punctuation marks",
+  "lessons": [
+    {
+      "id": 1,
+      "symbol": ".",
+      "name": "Full Stop",
+      "hindi_name": "पूर्ण विराम",
+      "emoji": "🔴",
+      "rule": "When you see a full stop, STOP completely and take a breath before reading on.",
+      "hindi_rule": "जब पूर्ण विराम (.) दिखे, पूरी तरह रुको और सांस लो।",
+      "instruction": "Read slowly. Stop at every dot. Count to 1 in your head.",
+      "hindi_instruction": "धीरे पढ़ो। हर बिंदु पर रुको। मन में '1' गिनो।",
+      "practice_sentences": [
+        {
+          "text": "Riya has an apple. She eats it. It is sweet.",
+          "hindi_context": "रिया के पास एक सेब है। वह उसे खाती है। वह मीठा है।"
+        },
+        {
+          "text": "The dog runs fast. It is big. I like it.",
+          "hindi_context": "कुत्ता तेज़ दौड़ता है। वह बड़ा है। मुझे वह पसंद है।"
+        },
+        {
+          "text": "The sun is yellow. It is hot. We play in the sun.",
+          "hindi_context": "सूरज पीला है। वह गरम है। हम धूप में खेलते हैं।"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "symbol": ",",
+      "name": "Comma",
+      "hindi_name": "अल्पविराम",
+      "emoji": "🟡",
+      "rule": "A comma means a tiny pause — like a small breath. Then keep reading.",
+      "hindi_rule": "कॉमा (,) का मतलब है छोटी सांस — रुको नहीं, आगे पढ़ते रहो।",
+      "instruction": "When you see a comma, take a tiny breath and carry on.",
+      "hindi_instruction": "कॉमा देखो, छोटी सांस लो, और पढ़ते रहो। पूरी तरह मत रुको।",
+      "practice_sentences": [
+        {
+          "text": "I have a cat, a dog, and a fish.",
+          "hindi_context": "मेरे पास एक बिल्ली, एक कुत्ता और एक मछली है।"
+        },
+        {
+          "text": "She is kind, funny, and smart.",
+          "hindi_context": "वह दयालु, मज़ेदार और चतुर है।"
+        },
+        {
+          "text": "We eat rice, dal, and roti every day.",
+          "hindi_context": "हम हर दिन चावल, दाल और रोटी खाते हैं।"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "symbol": "?",
+      "name": "Question Mark",
+      "hindi_name": "प्रश्नचिह्न",
+      "emoji": "🔵",
+      "rule": "A question mark means you are asking something. Your voice goes UP at the end.",
+      "hindi_rule": "प्रश्नचिह्न (?) मतलब सवाल पूछ रहे हो। आखिर में आवाज़ ऊपर जाती है।",
+      "instruction": "Read the sentence and let your voice rise at the end, like you are asking someone something.",
+      "hindi_instruction": "वाक्य पढ़ो और आखिर में आवाज़ ऊपर उठाओ, जैसे कोई सवाल पूछ रहे हो।",
+      "practice_sentences": [
+        {
+          "text": "What is your name?",
+          "hindi_context": "तुम्हारा नाम क्या है?"
+        },
+        {
+          "text": "Do you like mangoes?",
+          "hindi_context": "क्या तुम्हें आम पसंद है?"
+        },
+        {
+          "text": "Where is my red ball?",
+          "hindi_context": "मेरी लाल गेंद कहाँ है?"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "symbol": "!",
+      "name": "Exclamation Mark",
+      "hindi_name": "विस्मयादिबोधक चिह्न",
+      "emoji": "🟠",
+      "rule": "An exclamation mark means say it with energy and surprise!",
+      "hindi_rule": "विस्मयादिबोधक चिह्न (!) मतलब जोश से और हैरानी से बोलो!",
+      "instruction": "Make your voice loud and exciting. Show lots of feeling!",
+      "hindi_instruction": "आवाज़ ऊँची और जोशीली बनाओ। खूब जज़्बात दिखाओ!",
+      "practice_sentences": [
+        {
+          "text": "Wow, what a big elephant!",
+          "hindi_context": "वाह, कितना बड़ा हाथी है!"
+        },
+        {
+          "text": "Run fast, we are late!",
+          "hindi_context": "तेज़ दौड़ो, हमें देर हो रही है!"
+        },
+        {
+          "text": "I won the race!",
+          "hindi_context": "मैं दौड़ जीत गया!"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "symbol": "\"...\"",
+      "name": "Speech Marks",
+      "hindi_name": "उद्धरण चिह्न",
+      "emoji": "🟣",
+      "rule": "Speech marks show that someone is talking. Pretend you ARE that person!",
+      "hindi_rule": "उद्धरण चिह्न (\"...\") दिखाते हैं कि कोई बोल रहा है। वो इंसान बन जाओ!",
+      "instruction": "When you see speech marks, change your voice to sound like that character speaking.",
+      "hindi_instruction": "उद्धरण चिह्न देखो तो उस किरदार जैसी आवाज़ बनाओ जो बोल रहा है।",
+      "practice_sentences": [
+        {
+          "text": "Riya said, \"I love mangoes!\"",
+          "hindi_context": "रिया ने कहा, \"मुझे आम बहुत पसंद हैं!\""
+        },
+        {
+          "text": "The teacher said, \"Open your books.\"",
+          "hindi_context": "टीचर ने कहा, \"अपनी किताबें खोलो।\""
+        },
+        {
+          "text": "Rohan shouted, \"Look at that rainbow!\"",
+          "hindi_context": "रोहन ने चिल्लाया, \"उस इंद्रधनुष को देखो!\""
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "symbol": ". , ? ! \"...\"",
+      "name": "Mixed Practice",
+      "hindi_name": "मिश्रित अभ्यास",
+      "emoji": "⭐",
+      "rule": "Now use all the punctuation marks together! Read the full story.",
+      "hindi_rule": "अब सभी चिह्नों का साथ में अभ्यास करो! पूरी कहानी पढ़ो।",
+      "instruction": "Read the story carefully. Stop at full stops, pause at commas, go up at question marks, use energy at exclamation marks, and change your voice for speech marks.",
+      "hindi_instruction": "कहानी ध्यान से पढ़ो। पूर्ण विराम पर रुको, कॉमा पर छोटी सांस लो, प्रश्नचिह्न पर आवाज़ ऊपर करो, विस्मय चिह्न पर जोश दिखाओ, और उद्धरण में आवाज़ बदलो।",
+      "practice_sentences": [
+        {
+          "text": "One day, Riya found a small, green frog in the garden. She looked at it and said, \"Hello, little frog!\" The frog jumped up. Riya laughed and ran inside. She told her mother, \"I saw a frog today!\" Her mother asked, \"Was it big or small?\" Riya smiled. It was a happy day.",
+          "hindi_context": "एक दिन, रिया को बगीचे में एक छोटा, हरा मेंढक मिला। उसने उसे देखा और कहा, \"नमस्ते, छोटे मेंढक!\" मेंढक उछल पड़ा। रिया हँसी और अंदर दौड़ गई। उसने अपनी माँ को बताया, \"मैंने आज एक मेंढक देखा!\" माँ ने पूछा, \"वह बड़ा था या छोटा?\" रिया मुस्कुराई। वह एक खुशनुमा दिन था।"
+        }
+      ]
+    }
+  ]
+}

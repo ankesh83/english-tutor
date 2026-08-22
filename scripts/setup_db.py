@@ -53,6 +53,8 @@ def seed_level1(session: Session) -> int:
             hindi_hint=a.get("hindi_hint", ""),
             difficulty=1,
             tags=["alphabet"],
+            age_min=6,
+            age_max=16,
         )
         for i, a in enumerate(data)
     ]
@@ -71,6 +73,8 @@ def seed_level2(session: Session) -> int:
             hindi_hint=w.get("hindi_hint", ""),
             difficulty=w.get("difficulty", 1),
             tags=["word", f"letter_{w['letter']}"],
+            age_min=6,
+            age_max=10,
         )
         for i, w in enumerate(data)
     ]
@@ -79,10 +83,22 @@ def seed_level2(session: Session) -> int:
 
 def seed_level3(session: Session) -> int:
     tiers = json.loads((DATA_DIR / "level3_vocab.json").read_text())["tiers"]
+    # Tier-based age ranges:
+    # Tier 1 (Action Words): age_min=6, age_max=10
+    # Tier 2 (People):       age_min=6, age_max=10
+    # Tier 3 (Colors):       age_min=6, age_max=9
+    # Tier 4 (Numbers):      age_min=6, age_max=9
+    tier_age = {
+        1: (6, 10),
+        2: (6, 10),
+        3: (6, 9),
+        4: (6, 9),
+    }
     items = []
     order = 0
     for tier in tiers:
         tier_label = tier["label"].lower().replace(" ", "_")
+        age_min, age_max = tier_age.get(tier["tier"], (6, 16))
         for w in tier["words"]:
             items.append(dict(
                 level=3,
@@ -93,6 +109,8 @@ def seed_level3(session: Session) -> int:
                 hindi_hint=w.get("hindi", ""),
                 difficulty=tier["tier"],
                 tags=["vocab", tier_label],
+                age_min=age_min,
+                age_max=age_max,
             ))
             order += 1
     return _seed(session, items)
@@ -100,6 +118,12 @@ def seed_level3(session: Session) -> int:
 
 def seed_level4(session: Session) -> int:
     data = json.loads((DATA_DIR / "sentences.json").read_text())["sentences"]
+    def _l4_age_min(diff: int) -> int:
+        if diff <= 2:
+            return 6
+        if diff <= 4:
+            return 8
+        return 10
     items = [
         dict(
             level=4,
@@ -110,6 +134,8 @@ def seed_level4(session: Session) -> int:
             hindi_hint=s.get("hindi_hint", ""),
             difficulty=s.get("difficulty", 1),
             tags=["sentence"] + s.get("focus_phonemes", []),
+            age_min=_l4_age_min(s.get("difficulty", 1)),
+            age_max=16,
         )
         for i, s in enumerate(data)
     ]
@@ -118,6 +144,12 @@ def seed_level4(session: Session) -> int:
 
 def seed_level5(session: Session) -> int:
     stories = json.loads((DATA_DIR / "stories.json").read_text())["stories"]
+    def _l5_age_min(diff: int) -> int:
+        if diff == 1:
+            return 6
+        if diff == 2:
+            return 8
+        return 10
     items = [
         dict(
             level=5,
@@ -128,6 +160,8 @@ def seed_level5(session: Session) -> int:
             hindi_hint="",
             difficulty=s.get("difficulty", 1),
             tags=["story", s.get("theme", "")],
+            age_min=_l5_age_min(s.get("difficulty", 1)),
+            age_max=16,
         )
         for i, s in enumerate(stories)
     ]
@@ -146,6 +180,8 @@ def seed_level6(session: Session) -> int:
             hindi_hint=r.get("hindi_note", ""),
             difficulty=r.get("difficulty", 1),
             tags=["grammar"],
+            age_min=12,
+            age_max=16,
         )
         for i, r in enumerate(rules)
     ]
@@ -164,6 +200,8 @@ def seed_level7(session: Session) -> int:
             hindi_hint=p.get("hindi_prompt", ""),
             difficulty=p.get("difficulty", 1),
             tags=["paragraph"],
+            age_min=12,
+            age_max=16,
         )
         for i, p in enumerate(prompts)
     ]
@@ -182,6 +220,8 @@ def seed_level8(session: Session) -> int:
             hindi_hint="",
             difficulty=s.get("difficulty", 1),
             tags=["conversation", s.get("theme", "")],
+            age_min=12,
+            age_max=16,
         )
         for i, s in enumerate(scenarios)
     ]
