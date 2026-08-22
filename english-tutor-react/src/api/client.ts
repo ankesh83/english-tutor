@@ -268,12 +268,14 @@ export async function getPhonemeFeedback(
   }
 }
 
+// ── LLM Feedback ─────────────────────────────────────────────────────────────
+
 export async function getLLMFeedback(
   prompt: string,
   userAnswer: string,
   level = 7,
   scoreResult?: AssessResult | null,
-): Promise<{ feedback: string; llm_available: boolean } | null> {
+): Promise<{ feedback: string; llm_available: boolean; content_score: number } | null> {
   try {
     const form = new FormData();
     form.append('prompt', prompt);

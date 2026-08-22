@@ -82,17 +82,37 @@ function TaraChat({ initialFeedback }: { initialFeedback: string }) {
 }
 
 // ── AI Feedback button → chat ─────────────────────────────────────────────────
+function ContentScoreBadge({ score }: { score: number }) {
+  const color = score >= 80 ? '#4CAF50' : score >= 50 ? '#FF9800' : '#F44336'
+  const label = score >= 80 ? 'Great answer!' : score >= 50 ? 'Partial answer' : 'Needs improvement'
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 12, background: `${color}18`, border: `1px solid ${color}44`, borderRadius: 12, padding: '10px 14px', marginBottom: 12 }}>
+      <div style={{ textAlign: 'center', minWidth: 52 }}>
+        <div style={{ fontSize: '1.5rem', fontWeight: 900, color, lineHeight: 1 }}>{score}%</div>
+        <div style={{ fontSize: '0.65rem', color: 'rgba(255,255,255,0.5)', marginTop: 2 }}>Content</div>
+      </div>
+      <div style={{ flex: 1 }}>
+        <div style={{ fontWeight: 700, fontSize: '0.88rem', color }}>{label}</div>
+        <div style={{ height: 4, background: 'rgba(255,255,255,0.1)', borderRadius: 4, marginTop: 4 }}>
+          <div style={{ height: '100%', borderRadius: 4, width: `${score}%`, background: color, transition: 'width 0.6s ease' }} />
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function AIFeedbackSection({ prompt, transcribed, scoreResult }: { prompt: string; transcribed: string; scoreResult: AssessResult }) {
-  const [feedback, setFeedback] = useState<string | null>(null)
-  const [loading, setLoading]   = useState(false)
-  const [asked, setAsked]       = useState(false)
+  const [feedback, setFeedback]       = useState<string | null>(null)
+  const [contentScore, setContentScore] = useState<number>(0)
+  const [loading, setLoading]         = useState(false)
+  const [asked, setAsked]             = useState(false)
 
   const handleAsk = () => {
     setAsked(true)
     setLoading(true)
-    // Pass full scoreResult so backend gets phoneme + grammar + content all at once
     getLLMFeedback(prompt, transcribed, 7, scoreResult).then(res => {
       setFeedback(res?.feedback ?? null)
+      setContentScore(res?.content_score ?? 0)
       setLoading(false)
     })
   }
@@ -112,12 +132,17 @@ function AIFeedbackSection({ prompt, transcribed, scoreResult }: { prompt: strin
 
   if (loading) return (
     <div style={{ marginTop: 12, background: 'rgba(86,204,242,0.1)', borderRadius: 12, padding: '12px 16px', color: 'rgba(255,255,255,0.6)', fontSize: '0.9rem' }}>
-      🤖 Tara is reading your answer…
+      🤖 Tara is evaluating your answer…
     </div>
   )
 
   if (!feedback) return null
-  return <TaraChat initialFeedback={feedback} />
+  return (
+    <div style={{ marginTop: 12 }}>
+      {contentScore > 0 && <ContentScoreBadge score={contentScore} />}
+      <TaraChat initialFeedback={feedback} />
+    </div>
+  )
 }
 
 // ── Prompt card ───────────────────────────────────────────────────────────────

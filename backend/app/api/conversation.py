@@ -278,6 +278,7 @@ async def conversation_turn(
 class FeedbackResponse(BaseModel):
     feedback: str
     llm_available: bool
+    content_score: int = 0   # 0–100 content quality score from LLM
 
 
 @router.post("/feedback", response_model=FeedbackResponse)
@@ -307,33 +308,50 @@ async def get_llm_feedback(
     pronunciation_section = ""
     if has_scores:
         pronunciation_section = (
-            f"\nPRONUNCIATION DATA:\n"
-            f"- Accuracy: {round(accuracy_score)}%\n"
-            f"- Fluency: {round(fluency_score)}%\n"
-            f"- Completeness: {round(completeness)}%\n"
-            f"- Sounds needing practice: {weak_desc}\n"
-            f"- Sounds done well: {strong_desc}\n"
+            f"\n--- PRONUNCIATION DATA (from speech analysis) ---\n"
+            f"Accuracy: {round(accuracy_score)}%\n"
+            f"Fluency: {round(fluency_score)}%\n"
+            f"Completeness: {round(completeness)}%\n"
+            f"Sounds needing practice: {weak_desc}\n"
+            f"Sounds done well: {strong_desc}\n"
+            f"--- END PRONUNCIATION DATA ---\n"
         )
 
     feedback_prompt = (
         f"You are Tara, a friendly and direct English teacher for Hindi-speaking children aged 5–14.\n\n"
-        f"QUESTION asked to child: \"{prompt}\"\n"
-        f"CHILD ANSWERED: \"{user_answer}\"\n"
+        f"=== QUESTION (what was asked) ===\n"
+        f"{prompt}\n"
+        f"=== CHILD'S ANSWER (what the child actually said) ===\n"
+        f"{user_answer}\n"
+        f"=== END ===\n"
         f"{pronunciation_section}\n"
-        f"Give feedback in exactly 3 clear sections:\n\n"
-        f"1. 📝 CONTENT: Did they answer the question correctly? What did they get right or miss? "
-        f"Give a specific grammar correction if there is one (e.g. wrong tense, missing word).\n\n"
-        f"2. 🗣️ PRONUNCIATION: {'Name the weakest sound from the data and give a simple tip to fix it.' if has_scores else 'Encourage them to speak clearly and slowly.'}\n\n"
-        f"3. ⭐ ENCOURAGEMENT: One warm sentence to keep them going.\n\n"
-        f"Rules: simple English (Grade 2), honest but kind, total response under 6 sentences. "
-        f"Use emojis for each section heading. End with one Hindi word (शाबाश or बहुत अच्छा).\n"
+        f"Evaluate the child's answer and give feedback in exactly 4 parts:\n\n"
+        f"CONTENT_SCORE: [give a number 0-100 for how well the child answered the QUESTION above — "
+        f"100 = perfect answer, 50 = partial, 0 = didn't answer at all. "
+        f"Base this ONLY on the CHILD'S ANSWER vs the QUESTION. Do NOT confuse them.]\n\n"
+        f"📝 CONTENT: Did the CHILD'S ANSWER address the QUESTION? What was good? "
+        f"Give one specific grammar correction if needed.\n\n"
+        f"🗣️ PRONUNCIATION: {'Name the weakest sound (' + weak_desc + ') and give one simple tip to fix it.' if has_scores else 'Encourage clear, slow speech.'}\n\n"
+        f"⭐ ENCOURAGEMENT: One warm sentence. End with शाबाश or बहुत अच्छा.\n\n"
+        f"IMPORTANT: Output CONTENT_SCORE first as a plain number on its own line, "
+        f"then the 3 feedback sections. Keep total under 7 sentences. Simple English (Grade 2).\n"
         f"Tara:"
     )
 
-    feedback = _call_llm(feedback_prompt)
-    llm_available = feedback != "That is wonderful! Keep going — you are doing great! What would you like to say next?"
+    raw_feedback = _call_llm(feedback_prompt)
+    llm_available = raw_feedback != "That is wonderful! Keep going — you are doing great! What would you like to say next?"
 
-    return FeedbackResponse(feedback=feedback, llm_available=llm_available)
+    # Extract content_score from response
+    content_score = 0
+    feedback_text = raw_feedback
+    import re as _re  # noqa: PLC0415
+    score_match = _re.search(r'CONTENT_SCORE[:\s]*(\d{1,3})', raw_feedback, _re.IGNORECASE)
+    if score_match:
+        content_score = min(100, int(score_match.group(1)))
+        # Remove the score line from feedback shown to user
+        feedback_text = _re.sub(r'CONTENT_SCORE[:\s]*\d{1,3}\n?', '', raw_feedback).strip()
+
+    return FeedbackResponse(feedback=feedback_text, llm_available=llm_available, content_score=content_score)
 
 
 class FollowupResponse(BaseModel):
