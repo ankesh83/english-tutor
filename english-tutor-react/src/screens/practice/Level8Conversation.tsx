@@ -162,9 +162,11 @@ function ConversationView({ item, onBack }: ConversationViewProps) {
         </div>
       )}
 
-      {/* Mic input — only show when Tara just spoke */}
+      {/* Mic input — only show when Tara just spoke.
+          key={turnNumber} resets MicButton state each turn — prevents double-submit */}
       {taraIsLast && !loading && (
         <MicButton
+          key={turnNumber}
           targetText={lastMessage.text}
           level={8}
           onScore={handleScore}

@@ -3,11 +3,14 @@
 GET  /curriculum/level/{level}                     — items for a level
 GET  /curriculum/level/{level}/status/{user_id}    — per-item completion status
 POST /curriculum/unlock-check/{user_id}/{level}    — check and run unlock logic
+GET  /curriculum/stories                           — full stories with sentences (Level 5)
 """
 
 from __future__ import annotations
 
+import json
 import logging
+from pathlib import Path
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -22,6 +25,8 @@ from app.services.curriculum import CurriculumEngine
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
+
+_DATA_DIR = Path(__file__).resolve().parent.parent.parent.parent / "data"
 
 
 # ── Response models ───────────────────────────────────────────────────────────
@@ -185,3 +190,25 @@ async def unlock_check(
         avg_score=avg,
         next_level=next_level,
     )
+
+
+@router.get("/stories")
+async def get_stories() -> list[dict]:
+    """Return full stories with sentences from data/stories.json.
+
+    Used by Level 5 (Read Stories) — returns rich story objects with
+    per-sentence text, hindi context, and focus words.
+    Public endpoint — no auth required.
+    """
+    stories_file = _DATA_DIR / "stories.json"
+    if not stories_file.exists():
+        return []
+    try:
+        raw = json.loads(stories_file.read_text(encoding="utf-8"))
+        # File is either a list or {"stories": [...]}
+        if isinstance(raw, list):
+            return raw
+        return raw.get("stories", [])
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Failed to read stories.json: %s", exc)
+        return []

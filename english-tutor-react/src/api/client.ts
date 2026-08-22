@@ -182,6 +182,29 @@ export async function getCurriculumLevel(
   return res.ok ? res.json() : [];
 }
 
+export interface StorySentence {
+  order: number;
+  text: string;
+  pause_after: string;
+  focus_word: string;
+  hindi_context: string;
+}
+
+export interface Story {
+  id: string;
+  title: string;
+  image: string;
+  difficulty: number;
+  theme: string;
+  sentence_count: number;
+  sentences: StorySentence[];
+}
+
+export async function getStories(): Promise<Story[]> {
+  const res = await fetch(base('/curriculum/stories'));
+  return res.ok ? res.json() : [];
+}
+
 // ── Pronunciation ─────────────────────────────────────────────────────────────
 
 export interface PhonemeDetail {
