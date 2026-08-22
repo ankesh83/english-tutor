@@ -205,6 +205,45 @@ export async function getStories(): Promise<Story[]> {
   return res.ok ? res.json() : [];
 }
 
+export interface GrammarWordBank {
+  subject?: string[];
+  verb?: string[];
+  object?: string[];
+  [key: string]: string[] | undefined;
+}
+
+export interface GrammarRule {
+  id: string;
+  label: string;
+  example: string;
+  hindi_note: string;
+  slots: string[];
+  word_bank: GrammarWordBank;
+  difficulty: number;
+}
+
+export async function getGrammarRules(): Promise<GrammarRule[]> {
+  const res = await fetch(base('/curriculum/grammar'));
+  return res.ok ? res.json() : [];
+}
+
+export async function getLLMFeedback(
+  prompt: string,
+  userAnswer: string,
+  level = 7,
+): Promise<{ feedback: string; llm_available: boolean } | null> {
+  try {
+    const form = new FormData();
+    form.append('prompt', prompt);
+    form.append('user_answer', userAnswer);
+    form.append('level', String(level));
+    const res = await fetch(base('/conversation/feedback'), { method: 'POST', body: form });
+    return res.ok ? res.json() : null;
+  } catch {
+    return null;
+  }
+}
+
 // ── Pronunciation ─────────────────────────────────────────────────────────────
 
 export interface PhonemeDetail {

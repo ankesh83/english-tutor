@@ -20,8 +20,12 @@ from app.config import get_settings
 logger = logging.getLogger(__name__)
 router = APIRouter()
 
-# Path to scenario definitions (may not exist yet — handled gracefully)
-_DATA_DIR = Path(__file__).resolve().parent.parent.parent.parent / "data"
+# Resolve data dir: /app/data in Docker (mounted volume), or project root locally
+_DATA_DIR = (
+    Path("/app/data")
+    if Path("/app/data").exists()
+    else Path(__file__).resolve().parent.parent.parent.parent / "data"
+)
 _SCENARIOS_FILE = _DATA_DIR / "conversation_scenarios.json"
 
 # Default Tara persona used when no scenario is found
@@ -257,3 +261,37 @@ async def conversation_turn(
         suggestion=suggestion,
         turn_number=turn_number,
     )
+
+
+class FeedbackResponse(BaseModel):
+    feedback: str
+    llm_available: bool
+
+
+@router.post("/feedback", response_model=FeedbackResponse)
+async def get_llm_feedback(
+    prompt: str = Form(...),
+    user_answer: str = Form(...),
+    level: int = Form(7),
+) -> FeedbackResponse:
+    """Get LLM content feedback on a user's spoken answer (Level 7 Speak & Write).
+
+    Given the question/prompt and what the user said, returns 2-3 sentence
+    feedback on content quality, vocabulary, and encouragement — not pronunciation.
+    """
+    feedback_prompt = (
+        f"You are Tara, a friendly English teacher for Hindi-speaking children aged 5-14.\n"
+        f"The child was asked: \"{prompt}\"\n"
+        f"The child answered: \"{user_answer}\"\n\n"
+        f"Give 2-3 short sentences of warm, encouraging feedback on:\n"
+        f"1. Whether they answered the question (content)\n"
+        f"2. One specific vocabulary or grammar suggestion if needed\n"
+        f"3. Encouragement to keep going\n"
+        f"Keep it simple — Grade 2 reading level. Do NOT comment on pronunciation.\n"
+        f"Tara:"
+    )
+
+    feedback = _call_llm(feedback_prompt)
+    llm_available = feedback != "That is wonderful! Keep going — you are doing great! What would you like to say next?"
+
+    return FeedbackResponse(feedback=feedback, llm_available=llm_available)

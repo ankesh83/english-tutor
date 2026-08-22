@@ -26,7 +26,12 @@ from app.services.curriculum import CurriculumEngine
 logger = logging.getLogger(__name__)
 router = APIRouter()
 
-_DATA_DIR = Path(__file__).resolve().parent.parent.parent.parent / "data"
+# Resolve data dir: /app/data in Docker (mounted volume), or ../../../data locally
+_DATA_DIR = (
+    Path("/app/data")
+    if Path("/app/data").exists()
+    else Path(__file__).resolve().parent.parent.parent.parent / "data"
+)
 
 
 # ── Response models ───────────────────────────────────────────────────────────
@@ -190,6 +195,26 @@ async def unlock_check(
         avg_score=avg,
         next_level=next_level,
     )
+
+
+@router.get("/grammar")
+async def get_grammar_rules() -> list[dict]:
+    """Return grammar rules with word banks from data/grammar_rules.json.
+
+    Used by Level 6 (Grammar Game) — returns interactive sentence-building data.
+    Public endpoint — no auth required.
+    """
+    grammar_file = _DATA_DIR / "grammar_rules.json"
+    if not grammar_file.exists():
+        return []
+    try:
+        raw = json.loads(grammar_file.read_text(encoding="utf-8"))
+        if isinstance(raw, list):
+            return raw
+        return raw.get("rules", raw.get("grammar_rules", []))
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Failed to read grammar_rules.json: %s", exc)
+        return []
 
 
 @router.get("/stories")
