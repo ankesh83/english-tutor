@@ -4,17 +4,37 @@ import MicButton from '../../components/MicButton'
 import HearButton from '../../components/HearButton'
 import ScoreCard from '../../components/ScoreCard'
 
-// ── Tara's LLM feedback box ───────────────────────────────────────────────────
+// ── Tara's LLM feedback box — button triggered ───────────────────────────────
 function TaraFeedbackBox({ targetText, result }: { targetText: string; result: AssessResult }) {
   const [feedback, setFeedback] = useState<string | null>(null)
-  const [loading, setLoading]   = useState(true)
+  const [loading, setLoading]   = useState(false)
+  const [asked, setAsked]       = useState(false)
 
-  useEffect(() => {
+  const handleAsk = () => {
+    setAsked(true)
+    setLoading(true)
     getPhonemeFeedback(targetText, result, 5).then(res => {
       setFeedback(res?.feedback ?? null)
       setLoading(false)
     })
-  }, [targetText, result])
+  }
+
+  if (!asked) return (
+    <button
+      onClick={handleAsk}
+      style={{
+        width: '100%', padding: '13px 0', marginBottom: 14, borderRadius: 12,
+        border: '1.5px solid rgba(86,204,242,0.5)',
+        background: 'rgba(86,204,242,0.1)', color: '#56CCF2',
+        fontWeight: 700, fontSize: '0.95rem', cursor: 'pointer',
+        transition: 'all 0.2s',
+      }}
+      onMouseEnter={e => (e.currentTarget.style.background = 'rgba(86,204,242,0.2)')}
+      onMouseLeave={e => (e.currentTarget.style.background = 'rgba(86,204,242,0.1)')}
+    >
+      🤖 Ask Tara for AI Feedback
+    </button>
+  )
 
   if (loading) return (
     <div style={{ background: 'rgba(86,204,242,0.1)', border: '1px solid rgba(86,204,242,0.2)', borderRadius: 12, padding: '14px 16px', marginBottom: 14, color: 'rgba(255,255,255,0.6)', fontSize: '0.9rem' }}>
@@ -27,7 +47,7 @@ function TaraFeedbackBox({ targetText, result }: { targetText: string; result: A
   return (
     <div style={{ background: 'rgba(86,204,242,0.1)', border: '1px solid rgba(86,204,242,0.3)', borderRadius: 12, padding: '14px 16px', marginBottom: 14 }}>
       <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#56CCF2', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>
-        🤖 Tara's Feedback
+        🤖 Tara's AI Feedback
       </div>
       <div style={{ fontSize: '0.92rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.92)' }}>
         {feedback}
