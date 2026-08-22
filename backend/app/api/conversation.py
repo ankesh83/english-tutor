@@ -295,3 +295,69 @@ async def get_llm_feedback(
     llm_available = feedback != "That is wonderful! Keep going — you are doing great! What would you like to say next?"
 
     return FeedbackResponse(feedback=feedback, llm_available=llm_available)
+
+
+@router.post("/phoneme-feedback", response_model=FeedbackResponse)
+async def get_phoneme_feedback(
+    target_text: str = Form(...),
+    overall_score: float = Form(...),
+    accuracy_score: float = Form(0),
+    fluency_score: float = Form(0),
+    completeness: float = Form(0),
+    weak_sounds: str = Form("[]"),   # JSON: [{"phoneme":"æ","score":42,"error_type":"Mispronunciation"}]
+    strong_sounds: str = Form("[]"), # JSON: [{"phoneme":"l","score":95}]
+    level: int = Form(5),
+) -> FeedbackResponse:
+    """Convert phoneme analysis data into human-readable Tara feedback using LLM.
+
+    Sends the raw Azure phoneme scores to Ollama/OpenAI and gets back
+    warm, child-friendly feedback in simple English (with Hindi hints).
+    Used by Level 5 (Read Stories) after a full story reading.
+    """
+    try:
+        weak_list  = json.loads(weak_sounds)
+        strong_list = json.loads(strong_sounds)
+    except (json.JSONDecodeError, TypeError):
+        weak_list, strong_list = [], []
+
+    # Build a clear summary for the LLM
+    weak_desc = ", ".join(
+        f'"{p.get("phoneme","?")}\" ({round(p.get("score",0))}%)'
+        for p in weak_list[:5]
+    ) or "none"
+
+    strong_desc = ", ".join(
+        f'"{p.get("phoneme","?")}\"'
+        for p in strong_list[:4]
+    ) or "none"
+
+    level_context = {
+        5: "reading a story aloud",
+        7: "speaking their answer",
+        8: "having a conversation",
+    }.get(level, "practising English")
+
+    prompt = (
+        f"You are Tara, a warm and encouraging English teacher for Hindi-speaking children aged 5–14.\n"
+        f"A child just finished {level_context}.\n\n"
+        f"The text was: \"{target_text[:200]}{'...' if len(target_text)>200 else ''}\"\n\n"
+        f"Their results:\n"
+        f"- Overall pronunciation: {round(overall_score)}%\n"
+        f"- Accuracy: {round(accuracy_score)}%\n"
+        f"- Fluency (smoothness): {round(fluency_score)}%\n"
+        f"- Completeness (words read): {round(completeness)}%\n"
+        f"- Sounds that need practice: {weak_desc}\n"
+        f"- Sounds they did well: {strong_desc}\n\n"
+        f"Write 3–4 sentences of friendly feedback:\n"
+        f"1. Celebrate what they did well (mention a specific strong sound or score)\n"
+        f"2. Gently explain which sound(s) to practise next (use simple English words, not IPA symbols)\n"
+        f"3. Give one simple tip to improve that sound (mouth shape or comparison to Hindi)\n"
+        f"4. Encourage them to try again\n\n"
+        f"Keep it warm, simple (Grade 2 level), and in English. Add one Hindi word of encouragement at the end.\n"
+        f"Tara:"
+    )
+
+    feedback = _call_llm(prompt)
+    llm_available = feedback != "That is wonderful! Keep going — you are doing great! What would you like to say next?"
+
+    return FeedbackResponse(feedback=feedback, llm_available=llm_available)

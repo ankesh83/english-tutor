@@ -227,6 +227,30 @@ export async function getGrammarRules(): Promise<GrammarRule[]> {
   return res.ok ? res.json() : [];
 }
 
+export async function getPhonemeFeedback(
+  targetText: string,
+  result: AssessResult,
+  level = 5,
+): Promise<{ feedback: string; llm_available: boolean } | null> {
+  try {
+    const weak   = (result.phoneme_detail ?? []).filter(p => p.score < 80)
+    const strong = (result.phoneme_detail ?? []).filter(p => p.score >= 80)
+    const form = new FormData()
+    form.append('target_text',    targetText)
+    form.append('overall_score',  String(result.phoneme_score))
+    form.append('accuracy_score', String(result.accuracy_score ?? result.phoneme_score))
+    form.append('fluency_score',  String(result.fluency_score  ?? 0))
+    form.append('completeness',   String(result.completeness   ?? 0))
+    form.append('weak_sounds',    JSON.stringify(weak))
+    form.append('strong_sounds',  JSON.stringify(strong))
+    form.append('level',          String(level))
+    const res = await fetch(base('/conversation/phoneme-feedback'), { method: 'POST', body: form })
+    return res.ok ? res.json() : null
+  } catch {
+    return null
+  }
+}
+
 export async function getLLMFeedback(
   prompt: string,
   userAnswer: string,

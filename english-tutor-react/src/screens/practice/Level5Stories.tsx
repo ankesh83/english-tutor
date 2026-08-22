@@ -1,8 +1,40 @@
 import React, { useEffect, useState } from 'react'
-import { getStories, Story, AssessResult } from '../../api/client'
+import { getStories, Story, AssessResult, getPhonemeFeedback } from '../../api/client'
 import MicButton from '../../components/MicButton'
 import HearButton from '../../components/HearButton'
 import ScoreCard from '../../components/ScoreCard'
+
+// ── Tara's LLM feedback box ───────────────────────────────────────────────────
+function TaraFeedbackBox({ targetText, result }: { targetText: string; result: AssessResult }) {
+  const [feedback, setFeedback] = useState<string | null>(null)
+  const [loading, setLoading]   = useState(true)
+
+  useEffect(() => {
+    getPhonemeFeedback(targetText, result, 5).then(res => {
+      setFeedback(res?.feedback ?? null)
+      setLoading(false)
+    })
+  }, [targetText, result])
+
+  if (loading) return (
+    <div style={{ background: 'rgba(86,204,242,0.1)', border: '1px solid rgba(86,204,242,0.2)', borderRadius: 12, padding: '14px 16px', marginBottom: 14, color: 'rgba(255,255,255,0.6)', fontSize: '0.9rem' }}>
+      🤖 Tara is reading your results…
+    </div>
+  )
+
+  if (!feedback) return null
+
+  return (
+    <div style={{ background: 'rgba(86,204,242,0.1)', border: '1px solid rgba(86,204,242,0.3)', borderRadius: 12, padding: '14px 16px', marginBottom: 14 }}>
+      <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#56CCF2', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 8 }}>
+        🤖 Tara's Feedback
+      </div>
+      <div style={{ fontSize: '0.92rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.92)' }}>
+        {feedback}
+      </div>
+    </div>
+  )
+}
 
 // ── Difficulty badge ──────────────────────────────────────────────────────────
 const DIFF: Record<number, { label: string; color: string }> = {
@@ -196,6 +228,9 @@ function StoryReader({ story, onBack }: { story: Story; onBack: () => void }) {
         <>
           {/* Story analysis panel */}
           <StoryAnalysis result={scoreResult} />
+
+          {/* Tara's LLM feedback in human language */}
+          <TaraFeedbackBox targetText={fullText} result={scoreResult} />
 
           {/* Full ScoreCard with phoneme breakdown */}
           <ScoreCard result={scoreResult} onRetry={handleRetry} />
