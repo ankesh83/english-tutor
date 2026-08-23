@@ -54,7 +54,8 @@ services:
     environment:
       # These override .env values for the Docker environment
       DATABASE_URL: postgresql+asyncpg://et_user:et_pass@postgres:5432/english_tutor
-      OLLAMA_BASE_URL: http://ollama:11434
+      # host.docker.internal = your Mac's localhost — reaches Ollama running on your Mac
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
       APP_ENV: production
       # ALLOWED_ORIGINS — set in .env to match your React frontend URL
       # e.g. https://your-app.azurestaticapps.net,http://localhost:3000
